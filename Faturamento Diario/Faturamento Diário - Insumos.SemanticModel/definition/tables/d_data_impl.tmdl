@@ -1,0 +1,275 @@
+table d_data_impl
+	lineageTag: eb2a5c28-24b2-424a-ae03-18c8fe7ba384
+
+	column PERÍODO
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ffea2a4d-59e5-4bf5-8c34-449cbbb5d65e
+		summarizeBy: none
+		sourceColumn: PERÍODO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANO FISCAL'
+		dataType: int64
+		formatString: 0
+		lineageTag: 65882f59-d650-448b-b039-980dcabc3c7a
+		summarizeBy: sum
+		sourceColumn: ANO FISCAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_semestre
+		dataType: string
+		lineageTag: 94f07c92-7b49-4c5e-8ddb-942923314772
+		summarizeBy: none
+		sourceColumn: id_semestre
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column semestre
+		dataType: string
+		lineageTag: 7d1295e6-4c6c-4243-a3a6-4b9b114fd567
+		summarizeBy: none
+		sourceColumn: semestre
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'semestre abv'
+		dataType: string
+		lineageTag: 05cb6459-eff7-4600-84af-a3c82f3e5784
+		summarizeBy: none
+		sourceColumn: semestre abv
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column semester
+		dataType: string
+		lineageTag: b3e2af80-9d02-49c1-8c93-60f0b126d5cd
+		summarizeBy: none
+		sourceColumn: semester
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_trimestre
+		dataType: string
+		lineageTag: b8144fc4-23fb-4178-be1a-152774d3c920
+		summarizeBy: none
+		sourceColumn: id_trimestre
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre
+		dataType: string
+		lineageTag: 155b7af5-de8c-4229-8f14-9f5e6fdafa87
+		summarizeBy: none
+		sourceColumn: trimestre
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'trimestre abv'
+		dataType: string
+		lineageTag: e75dcced-43d0-4f69-b420-339096595539
+		summarizeBy: none
+		sourceColumn: trimestre abv
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: string
+		lineageTag: f9712325-5408-4501-bbb8-1850aed3842e
+		summarizeBy: none
+		sourceColumn: quarter
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'quarter abv'
+		dataType: string
+		lineageTag: 5119a9a8-32c9-4a13-8708-a2c8ad4df3f4
+		summarizeBy: none
+		sourceColumn: quarter abv
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_mes
+		dataType: double
+		lineageTag: ebce31ef-74b1-41e9-a985-fcf6ef49334f
+		summarizeBy: sum
+		sourceColumn: id_mes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MÊS
+		dataType: string
+		lineageTag: f23903db-b184-4763-aeb8-f90755d3dbf2
+		summarizeBy: none
+		sourceColumn: MÊS
+		sortByColumn: id_mes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: string
+		lineageTag: 22e3c8f6-038a-4464-8055-a5c7f372d508
+		summarizeBy: none
+		sourceColumn: month
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'month abv'
+		dataType: string
+		lineageTag: 7bbd3a25-3215-4bd6-8889-02730eb22af3
+		summarizeBy: none
+		sourceColumn: month abv
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_mes_ano
+		dataType: string
+		lineageTag: d8790cf6-448c-45fb-bd17-f1ee5e894ea8
+		summarizeBy: none
+		sourceColumn: id_mes_ano
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column MÊS&ANO
+		dataType: string
+		lineageTag: 6eb2fbf2-cdff-499b-b14b-c5c58d653199
+		summarizeBy: none
+		sourceColumn: MÊS&ANO
+		sortByColumn: id_mes_ano
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_graos
+		dataType: string
+		lineageTag: cb286307-9412-4884-bcb0-748d2adbfb00
+		summarizeBy: none
+		sourceColumn: ano_graos
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_sem_graos
+		dataType: string
+		lineageTag: 739741f9-b9f2-4713-a21f-fb0069575bbf
+		summarizeBy: none
+		sourceColumn: id_sem_graos
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sem_graos
+		dataType: string
+		lineageTag: 1dcf7166-acce-4840-ad42-4c32c2499f42
+		summarizeBy: none
+		sourceColumn: sem_graos
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANO COMERCIAL'
+		dataType: string
+		lineageTag: 20e80627-272e-4f3f-bb92-3f4bb805afb6
+		summarizeBy: none
+		sourceColumn: ANO COMERCIAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_sem_insumos
+		dataType: string
+		lineageTag: d84c6afc-c8ff-4111-bab3-5dce105f1070
+		summarizeBy: none
+		sourceColumn: id_sem_insumos
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sem_insumos
+		dataType: string
+		lineageTag: 4d619f2d-eef2-4967-9d09-f14be2ec5ec1
+		summarizeBy: none
+		sourceColumn: sem_insumos
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANO SF1' = IF(d_data_impl[semestre abv]="S1", d_data_impl[ANO FISCAL]-1,d_data_impl[ANO FISCAL])
+		formatString: 0
+		lineageTag: f77feac1-8fff-43d7-bb90-59cebc54be38
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANO SAFRA' = d_data_impl[ANO SF1] & "/" & d_data_impl[ANO SF1] + 1
+		lineageTag: 001f4eb2-7b62-44fa-8e10-a2741a33ff89
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_data_impl-47c98a30-0435-402c-b2f8-147183a5cb2a = m
+		mode: import
+		queryGroup: Dimensions\CO
+		source =
+				let
+				    Origem = Sql.Database("SQLBICC", "Controladoria", [Query="
+				SELECT * FROM d_data
+				WHERE id_data >= '2013-01-01' AND YEAR(id_data) <= YEAR(GETDATE())
+				"]),
+				    #"Colunas com Nome Mudado" = Table.RenameColumns(Origem,{{"id_data", "Período"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas com Nome Mudado",{{"ano", Int64.Type}}),
+				    #"Colunas com Nome Mudado1" = Table.RenameColumns(#"Tipo Alterado",{{"ano_insumos", "ANO COMERCIAL"}, {"ano", "ANO FISCAL"}, {"Período", "PERÍODO"}}),
+				    #"Linhas Ordenadas" = Table.Sort(#"Colunas com Nome Mudado1",{{"PERÍODO", Order.Descending}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Linhas Ordenadas",{{"mes", "MÊS"}, {"mes_ano", "MÊS&ANO"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_QueryRelationships = {"columnCount":23,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/d_data_impl/Origem.{id_data,0}","Section1/d_data_impl/Tipo Alterado.{ano,1}","Section1/d_data_impl/Origem.{id_semestre,2}","Section1/d_data_impl/Origem.{semestre,3}","Section1/d_data_impl/Origem.{semestre abv,4}","Section1/d_data_impl/Origem.{semester,5}","Section1/d_data_impl/Origem.{id_trimestre,6}","Section1/d_data_impl/Origem.{trimestre,7}","Section1/d_data_impl/Origem.{trimestre abv,8}","Section1/d_data_impl/Origem.{quarter,9}","Section1/d_data_impl/Origem.{quarter abv,10}","Section1/d_data_impl/Origem.{id_mes,11}","Section1/d_data_impl/Origem.{mes,12}","Section1/d_data_impl/Origem.{month,13}","Section1/d_data_impl/Origem.{month abv,14}","Section1/d_data_impl/Origem.{id_mes_ano,15}","Section1/d_data_impl/Origem.{mes_ano,16}","Section1/d_data_impl/Origem.{ano_graos,17}","Section1/d_data_impl/Origem.{id_sem_graos,18}","Section1/d_data_impl/Origem.{sem_graos,19}","Section1/d_data_impl/Origem.{ano_insumos,20}","Section1/d_data_impl/Origem.{id_sem_insumos,21}","Section1/d_data_impl/Origem.{sem_insumos,22}"],"ColumnCount":23,"KeyColumnNames":[],"ColumnIdentities":["Section1/d_data_impl/Origem.{id_data,0}","Section1/d_data_impl/Tipo Alterado.{ano,1}","Section1/d_data_impl/Origem.{id_semestre,2}","Section1/d_data_impl/Origem.{semestre,3}","Section1/d_data_impl/Origem.{semestre abv,4}","Section1/d_data_impl/Origem.{semester,5}","Section1/d_data_impl/Origem.{id_trimestre,6}","Section1/d_data_impl/Origem.{trimestre,7}","Section1/d_data_impl/Origem.{trimestre abv,8}","Section1/d_data_impl/Origem.{quarter,9}","Section1/d_data_impl/Origem.{quarter abv,10}","Section1/d_data_impl/Origem.{id_mes,11}","Section1/d_data_impl/Origem.{mes,12}","Section1/d_data_impl/Origem.{month,13}","Section1/d_data_impl/Origem.{month abv,14}","Section1/d_data_impl/Origem.{id_mes_ano,15}","Section1/d_data_impl/Origem.{mes_ano,16}","Section1/d_data_impl/Origem.{ano_graos,17}","Section1/d_data_impl/Origem.{id_sem_graos,18}","Section1/d_data_impl/Origem.{sem_graos,19}","Section1/d_data_impl/Origem.{ano_insumos,20}","Section1/d_data_impl/Origem.{id_sem_insumos,21}","Section1/d_data_impl/Origem.{sem_insumos,22}"],"RelationshipInfo":[]}
+
+	annotation PBI_ResultType = Table
+

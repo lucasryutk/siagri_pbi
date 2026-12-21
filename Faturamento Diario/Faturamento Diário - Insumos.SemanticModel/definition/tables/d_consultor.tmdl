@@ -1,0 +1,132 @@
+table d_consultor
+	lineageTag: aac1654f-765e-4173-a08d-5c70d3a622bd
+
+	measure TOTAL_CLIENTES = ```
+			
+			VAR CARTEIRA = 
+			CALCULATE(
+			    DISTINCTCOUNT(d_emitente[matriz]),
+			    d_emitente[origem] = "SAP",
+			    TREATAS( VALUES(d_consultor[id_vendedor]), d_emitente[id_vendedor] ),
+			    TREATAS( VALUES(d_filial[id_filial]), d_emitente[canal_venda] )
+			)
+			
+			RETURN
+			IF(CARTEIRA = 0, BLANK(), CARTEIRA)
+			
+			```
+		formatString: #,0
+		lineageTag: 055d5d72-24e1-4ae0-b053-ec298b09f7e5
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column id_vendedor
+		dataType: string
+		lineageTag: c13ca9c2-2d46-4569-9411-cf8020f6a234
+		summarizeBy: none
+		sourceColumn: id_vendedor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_vendedor
+		dataType: string
+		lineageTag: bd027a79-6cc3-4480-a659-0a0fd8258aee
+		summarizeBy: none
+		sourceColumn: nome_vendedor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column inicial_vend
+		dataType: string
+		lineageTag: c6055f66-929a-4531-a662-c2d00303c2a2
+		summarizeBy: none
+		sourceColumn: inicial_vend
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONSULTOR
+		dataType: string
+		lineageTag: edd1e539-9754-4b07-9467-674407005268
+		summarizeBy: none
+		sourceColumn: CONSULTOR
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem
+		dataType: string
+		lineageTag: a0257f2c-d2d8-4015-92c6-aac06badb796
+		summarizeBy: none
+		sourceColumn: origem
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_CUSTOMERS =
+			IF (
+			    d_consultor[CONSULTOR] = "LOJA",
+			    BLANK (),
+			    IFERROR (
+			        SUMX (
+			            DISTINCT ( d_consultor[id_vendedor] ),
+			            [NUMBER_CUSTOMERS]
+			        )
+			            / CALCULATE (
+			                COUNT ( vpm_customers[ID_VENDEDOR] ),
+			                vpm_customers[NUM_CLIENTES]
+			                    <> BLANK ()
+			            ),
+			        BLANK ()
+			    )
+			)
+		formatString: #,0
+		lineageTag: a0e53109-e606-4002-b348-f6dcfcb60a2b
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SITUACAO
+		dataType: string
+		lineageTag: eb2097aa-919c-4cd9-a25a-ae273a882963
+		summarizeBy: none
+		sourceColumn: SITUACAO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_consultor-a58a79f9-df20-4716-abd8-93dbddea99d0 = m
+		mode: import
+		queryGroup: Dimensions\CO
+		source =
+				let
+				    Origem = Sql.Database("SQLBICC", "Controladoria", [Query="
+				SELECT a.*, b.SITUACAO FROM d_vendedor a
+				left join DataWarehouse.dbo.DIM_VENDEDOR b
+					on a.id_vendedor = b.COD_VENDEDOR and b.COD_EMPRESA = 1000
+				UNION ALL
+				SELECT '', 'LOJA', 'L', 'SAP', 'LOJA'
+				    "]),
+				    #"Personalizado Adicionado" = Table.AddColumn(Origem, "nome_consultor", each if Text.Contains([nome_vendedor], "BELAGRICOLA") then "LOJA" else if Text.Contains([nome_vendedor], "GENERICO") then "GENERICO" else if Text.StartsWith([nome_vendedor], "REG ") then "REGIONAL" else if Text.Contains([nome_vendedor], "REGIONAL") then "REGIONAL" else if [nome_vendedor] = """""" then """""" else [nome_vendedor]),
+				    #"Colunas com Nome Mudado" = Table.RenameColumns(#"Personalizado Adicionado",{{"nome_consultor", "CONSULTOR"}})
+				in
+				    #"Colunas com Nome Mudado"
+
+	annotation PBI_QueryRelationships = {"columnCount":5,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/d_consultor/Origem.{id_vendedor,0}","Section1/d_consultor/Origem.{nome_vendedor,1}","Section1/d_consultor/Origem.{inicial_vend,2}","Section1/d_consultor/Origem.{origem,3}","Section1/d_consultor/Personalizado Adicionado.{nome_consultor,4}"],"ColumnCount":5,"KeyColumnNames":[],"ColumnIdentities":["Section1/d_consultor/Origem.{id_vendedor,0}","Section1/d_consultor/Origem.{nome_vendedor,1}","Section1/d_consultor/Origem.{inicial_vend,2}","Section1/d_consultor/Origem.{origem,3}","Section1/d_consultor/Personalizado Adicionado.{nome_consultor,4}"],"RelationshipInfo":[]}
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "dfdd76dc85d846fd4649",
+  "position": {
+    "x": 52.226198997852542,
+    "y": 0,
+    "z": 0,
+    "height": 80.629921259842533,
+    "width": 177.75232641374376,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "FATURAMENTO DIÁRIO",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "24px"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

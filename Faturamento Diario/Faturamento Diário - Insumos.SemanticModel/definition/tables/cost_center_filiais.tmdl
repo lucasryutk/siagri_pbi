@@ -1,0 +1,137 @@
+table cost_center_filiais
+	lineageTag: 56f7e42d-d5d1-494f-b678-03205ac47d8c
+
+	column chave_permissao
+		dataType: string
+		lineageTag: 36542802-7239-498d-bb73-1934340507b7
+		summarizeBy: none
+		sourceColumn: chave_permissao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_mail
+		dataType: string
+		lineageTag: 8935ca22-e0e8-4f55-85c0-7bd4778d576d
+		summarizeBy: none
+		sourceColumn: user_mail
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_chave_permissao
+		dataType: string
+		lineageTag: f0cb2606-10a8-4129-b6b1-2bbab7ec8f71
+		summarizeBy: none
+		sourceColumn: nome_chave_permissao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_divisao
+		dataType: string
+		lineageTag: b7779b51-0e5e-436c-a2b9-348fffd23dbe
+		summarizeBy: none
+		sourceColumn: id_divisao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_filial_sap
+		dataType: string
+		lineageTag: 72b47aa4-86a1-4d2b-97b1-b3587093c17e
+		summarizeBy: none
+		sourceColumn: nome_filial_sap
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_regional_sap
+		dataType: string
+		lineageTag: 31296a32-57f0-4e78-8793-1784bfcf6368
+		summarizeBy: none
+		sourceColumn: nome_regional_sap
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cargo_colaborador
+		dataType: string
+		lineageTag: 21f3a729-80a3-44df-ad7e-ad3680245e8b
+		summarizeBy: none
+		sourceColumn: cargo_colaborador
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_colaborador
+		dataType: string
+		lineageTag: 4ebf674f-3538-4d18-a610-ed8d93e54302
+		summarizeBy: none
+		sourceColumn: nome_colaborador
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_inicio
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ab934d92-7676-486e-bc9d-77eb28555bce
+		summarizeBy: none
+		sourceColumn: dt_inicio
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_acesso
+		dataType: string
+		lineageTag: 95675a2c-612b-4f4b-8300-419ab1ae9b24
+		summarizeBy: none
+		sourceColumn: tipo_acesso
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_painel_bi
+		dataType: string
+		lineageTag: 1fde7002-e9dc-464e-a5ff-946f6b6bdf2b
+		summarizeBy: none
+		sourceColumn: nome_painel_bi
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column filial_polo
+		dataType: string
+		lineageTag: 7e60f322-f128-4234-8b42-1e22e94036c7
+		summarizeBy: none
+		sourceColumn: filial_polo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cost_center_filiais-9c20de18-c989-4863-ad4f-5de9c81b5c5d = m
+		mode: import
+		queryGroup: Dimensions\CO
+		source =
+				let
+				    Fonte = Sql.Database("sqlbicc", "Controladoria"),
+				    dbo_cost_center_permissions = Fonte{[Schema="dbo",Item="cost_center_permissions"]}[Data],
+				    #"Linhas Filtradas" = Table.SelectRows(dbo_cost_center_permissions, each ([nome_painel_bi] = "FAT DIARIO - INSUMOS") and ([tipo_acesso] = "FILIAL"))
+				in
+				    #"Linhas Filtradas"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

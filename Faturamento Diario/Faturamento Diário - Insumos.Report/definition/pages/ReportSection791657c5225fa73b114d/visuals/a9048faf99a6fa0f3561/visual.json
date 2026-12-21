@@ -1,0 +1,677 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "a9048faf99a6fa0f3561",
+  "position": {
+    "x": 11.127746921033566,
+    "y": 153.31562424535136,
+    "z": 1000,
+    "height": 306.01304032842307,
+    "width": 660.24631731465831,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_emitente"
+                    }
+                  },
+                  "Property": "id_emitente"
+                }
+              },
+              "queryRef": "d_emitente.id_emitente",
+              "nativeQueryRef": "ID EMITENTE",
+              "displayName": "ID EMITENTE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_emitente"
+                    }
+                  },
+                  "Property": "nome_emitente"
+                }
+              },
+              "queryRef": "d_emitente.nome_emitente",
+              "nativeQueryRef": "EMITENTE",
+              "displayName": "EMITENTE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_emitente"
+                    }
+                  },
+                  "Property": "id_matriz"
+                }
+              },
+              "queryRef": "d_emitente.id_matriz",
+              "nativeQueryRef": "ID MATRIZ",
+              "displayName": "ID MATRIZ"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_emitente"
+                    }
+                  },
+                  "Property": "matriz"
+                }
+              },
+              "queryRef": "d_emitente.matriz",
+              "nativeQueryRef": "MATRIZ",
+              "displayName": "MATRIZ"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_emitente"
+                    }
+                  },
+                  "Property": "CONSULTOR"
+                }
+              },
+              "queryRef": "d_emitente.CONSULTOR",
+              "nativeQueryRef": "CONSULTOR"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_emitente"
+                    }
+                  },
+                  "Property": "CANAL DE VENDA"
+                }
+              },
+              "queryRef": "d_emitente.CANAL DE VENDA",
+              "nativeQueryRef": "CANAL DE VENDA"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_emitente"
+                    }
+                  },
+                  "Property": "APOIADOR RE"
+                }
+              },
+              "queryRef": "d_emitente.apoiador",
+              "nativeQueryRef": "APOIADOR RE",
+              "displayName": "APOIADOR RE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_emitente"
+                    }
+                  },
+                  "Property": "SEGMENTAÇÃO"
+                }
+              },
+              "queryRef": "d_emitente.SEGMENTAÇÃO",
+              "nativeQueryRef": "SEGMENTAÇÃO"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "d_vendedor.CONSULTOR"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.1
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "58.21915997780084D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_visao_fat.MB ATUAL (%)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "99D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_indicador.WALLET SHARE"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "132.86985074641896D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_visao_sld.Selected_Receita"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "136.80088457739333D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_visao_sld.Selected_Margem"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "126D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(vpm_customers.ID_MATRIZ)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_emitente.id_matriz"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "183.13151193445165D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_emitente.matriz"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95.98693446820042D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_emitente.apoiador"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "266D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_emitente.CONSULTOR"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "157D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_emitente.CANAL DE VENDA"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95.64745800807037D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_emitente.id_emitente"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "242D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_emitente.nome_emitente"
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": 0.6
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_visao_sld.Selected_Receita"
+          }
+        },
+        {
+          "properties": {
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": 0.6
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_visao_sld.Selected_Margem"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'None'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 7,
+                      "Percent": -0.5
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ANALÍTICO - CLIENTE'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "be9b5e125a9e81e41b16",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "vpm_customers"
+              }
+            },
+            "Property": "vpm_analitico"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "ff046bbb569db16ab57a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_emitente"
+              }
+            },
+            "Property": "id_emitente"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "aa3159f71a6920139608",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_emitente"
+              }
+            },
+            "Property": "nome_emitente"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "08f22b0e913e1cd970a3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_emitente"
+              }
+            },
+            "Property": "id_matriz"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "1e12ce0465b130ba0a92",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_emitente"
+              }
+            },
+            "Property": "matriz"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "133cfab657c7b56cbac2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_emitente"
+              }
+            },
+            "Property": "CONSULTOR"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d043192c200da4b66263",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_emitente"
+              }
+            },
+            "Property": "CANAL DE VENDA"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d2ade2ec9658993290e3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_emitente"
+              }
+            },
+            "Property": "APOIADOR RE"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "780293a06e26c36d3bab",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_emitente"
+              }
+            },
+            "Property": "SEGMENTAÇÃO"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+table RE_compra_insumos
+	lineageTag: 4a76775c-4a1a-4f80-a39e-a74a6653685d
+
+	column Priorização
+		dataType: string
+		lineageTag: b834cb4a-46e5-4b2b-8cac-faed3454e183
+		summarizeBy: none
+		sourceColumn: Priorização
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_MATRIZ
+		dataType: string
+		lineageTag: 1690b5fc-2e6d-43ee-ab49-0358ffbac46e
+		summarizeBy: none
+		sourceColumn: COD_MATRIZ
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compra Insumos 2024/2025'
+		dataType: double
+		formatString: #,0
+		lineageTag: 0a7e3705-8a61-4390-a91f-29b11b1bf6df
+		summarizeBy: none
+		sourceColumn: Compra Insumos 2024/2025
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	partition RE_compra_insumos = m
+		mode: import
+		source =
+				let
+				    Fonte = SharePoint.Files("https://belagricola.sharepoint.com/sites/planejamento.financeiro", [ApiVersion = 15]),
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each [Name] = "Matriz_compra_insumos_24_25_BI.xlsx"),
+				    #"Matriz_compra_insumos_24_25_BI xlsx_https://belagricola sharepoint com/sites/planejamento financeiro/File Server/Arquivos RE/Base Clientes Filiais/" = #"Linhas Filtradas"{[Name="Matriz_compra_insumos_24_25_BI.xlsx",#"Folder Path"="https://belagricola.sharepoint.com/sites/planejamento.financeiro/File Server/Arquivos RE/Base Clientes Filiais/"]}[Content],
+				    #"Pasta de Trabalho Importada do Excel" = Excel.Workbook(#"Matriz_compra_insumos_24_25_BI xlsx_https://belagricola sharepoint com/sites/planejamento financeiro/File Server/Arquivos RE/Base Clientes Filiais/"),
+				    Export_Sheet = #"Pasta de Trabalho Importada do Excel"{[Item="Export",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Export_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"d_emitente[id_matriz]", type text}, {"[QTDE_APLICADO]", type number}, {"[PREÇO_VENDA_NF]", type any}, {"[CUSTO_NF]", type number}, {"[VALOR_TOTAL_APLICADO]", type number}, {"[M_B__APLICADO____]", type any}, {"[MARGEM_BRUTA_APLICADO]", type number}}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Tipo Alterado", each ([#"d_emitente[id_matriz]"] <> null and [#"d_emitente[id_matriz]"] <> "0")),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Linhas Filtradas1",{{"d_emitente[id_matriz]", "COD_MATRIZ"}, {"[VALOR_TOTAL_APLICADO]", "Compra Insumos 2024/2025"}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Colunas Renomeadas",{"[QTDE_APLICADO]", "[PREÇO_VENDA_NF]", "[CUSTO_NF]", "[M_B__APLICADO____]", "[MARGEM_BRUTA_APLICADO]"}),
+				    #"Linhas Filtradas2" = Table.SelectRows(#"Colunas Removidas", each ([Priorização] <> "-")),
+				    #"Linhas Filtradas3" = Table.SelectRows(#"Linhas Filtradas2", each [#"Compra Insumos 2024/2025"] <> null and [#"Compra Insumos 2024/2025"] <> ""),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Linhas Filtradas3",{{"Compra Insumos 2024/2025", type number}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

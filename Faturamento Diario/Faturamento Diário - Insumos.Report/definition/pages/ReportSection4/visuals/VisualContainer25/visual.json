@@ -1,0 +1,717 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "VisualContainer25",
+  "position": {
+    "x": 952,
+    "y": 184,
+    "z": 29000,
+    "height": 240,
+    "width": 320,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_fat_diario_vendas"
+                    }
+                  },
+                  "Property": "istroca"
+                }
+              },
+              "queryRef": "f_ped_vda_emitido.istroca",
+              "active": false,
+              "displayName": "ISTROCA"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_filial"
+                    }
+                  },
+                  "Property": "REGIONAL"
+                }
+              },
+              "queryRef": "d_filial.REGIONAL",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_filial"
+                    }
+                  },
+                  "Property": "CANAL DE VENDA"
+                }
+              },
+              "queryRef": "d_filial.CANAL DE VENDA",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_safra"
+                    }
+                  },
+                  "Property": "SAFRA"
+                }
+              },
+              "queryRef": "d_safra.SAFRA",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_produtos"
+                    }
+                  },
+                  "Property": "FABRICANTE"
+                }
+              },
+              "queryRef": "d_produtos.FABRICANTE",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_c_lucro_sap"
+                    }
+                  },
+                  "Property": "nome_c_lucro"
+                }
+              },
+              "queryRef": "d_c_lucro_sap.nome_c_lucro",
+              "active": true,
+              "displayName": "MIX"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_consultor"
+                    }
+                  },
+                  "Property": "CONSULTOR"
+                }
+              },
+              "queryRef": "d_consultor.CONSULTOR",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_emitente"
+                    }
+                  },
+                  "Property": "CLIENTE MATRIZ"
+                }
+              },
+              "queryRef": "d_emitente.CLIENTE MATRIZ",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_fat_diario_vendas"
+                    }
+                  },
+                  "Property": "Nº PEDIDO"
+                }
+              },
+              "queryRef": "f_ped_vda_emitido.Nº PEDIDO",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_data_vcto"
+                    }
+                  },
+                  "Property": "VCTO"
+                }
+              },
+              "queryRef": "d_data_vcto.VCTO",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_produtos"
+                    }
+                  },
+                  "Property": "PRODUTO"
+                }
+              },
+              "queryRef": "d_produtos.PRODUTO",
+              "active": false
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "QTDE PED EMITIDO"
+                }
+              },
+              "queryRef": "f_ped_vda_emitido.QTDE"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "M.B. VENDAS"
+                }
+              },
+              "queryRef": "f_ped_vda_emitido.M.B. VENDAS"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "M.B. VENDAS (%)"
+                }
+              },
+              "queryRef": "f_ped_vda_emitido.M.B. VENDAS (%)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "M.B. VENDAS ANTERIOR"
+                }
+              },
+              "queryRef": "f_ped_vda_emitido.M.B. VENDAS ANTERIOR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "M.B. VENDAS ANTERIOR (%)"
+                }
+              },
+              "queryRef": "f_ped_vda_emitido.M.B. VENDAS ANTERIOR (%)"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "VENDAS TOTAL"
+                }
+              },
+              "queryRef": "f_ped_vda_emitido.VENDAS TOTAL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "VENDAS TOTAL ANO ANTERIOR"
+                }
+              },
+              "queryRef": "f_ped_vda_emitido.VENDAS TOTAL ANO ANTERIOR"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "MEDIDAS"
+                  }
+                },
+                "Property": "VENDAS TOTAL"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7f4b33'"
+                    }
+                  }
+                }
+              }
+            },
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 8,
+                      "Percent": -0.25
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#12B9AD'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "f_ped_vda_emitido.VENDAS TOTAL ANO ANTERIOR"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": -0.5
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "f_ped_vda_emitido.VENDAS TOTAL"
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#000000'"
+                    }
+                  }
+                }
+              }
+            },
+            "concatenateLabels": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ANALÍTICO VENDAS'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "'10'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8d24411080601e0c5e88",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "vw_fat_diario_vendas"
+              }
+            },
+            "Property": "istroca"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "372cf363061902ed0774",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_filial"
+              }
+            },
+            "Property": "REGIONAL"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "10f1963d012c206130d2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_filial"
+              }
+            },
+            "Property": "CANAL DE VENDA"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "15ac1ea3ab2670b4dd0c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_safra"
+              }
+            },
+            "Property": "SAFRA"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "bc35dd878de04911ddb2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_produtos"
+              }
+            },
+            "Property": "FABRICANTE"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "29cdbaf6e5b928c5d234",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_c_lucro_sap"
+              }
+            },
+            "Property": "nome_c_lucro"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "6a353e0e5896259117ed",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_consultor"
+              }
+            },
+            "Property": "CONSULTOR"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ba870b8805d4362c3067",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_emitente"
+              }
+            },
+            "Property": "CLIENTE MATRIZ"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "57e48d8b5be83d709862",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "vw_fat_diario_vendas"
+              }
+            },
+            "Property": "Nº PEDIDO"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9c393763ea987005b496",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_data_vcto"
+              }
+            },
+            "Property": "VCTO"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "16a06de7bd498306b151",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_produtos"
+              }
+            },
+            "Property": "PRODUTO"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ce83f635dd27253d51a9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "QTDE PED EMITIDO"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b1b7bc04a2cac8a96e96",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "M.B. VENDAS"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "97b0cb0e7c6e823686e3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "M.B. VENDAS (%)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "935bfd5c860820028ad9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "M.B. VENDAS ANTERIOR"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "48e8a00534010c8605d0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "M.B. VENDAS ANTERIOR (%)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1e70884548e776c07650",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "VENDAS TOTAL"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "799a1e6dc671c84a9eb0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "VENDAS TOTAL ANO ANTERIOR"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

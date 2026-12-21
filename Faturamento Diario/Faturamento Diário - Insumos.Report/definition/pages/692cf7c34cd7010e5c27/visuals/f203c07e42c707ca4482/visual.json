@@ -1,0 +1,938 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "f203c07e42c707ca4482",
+  "position": {
+    "x": 285.28902647040246,
+    "y": 375.53351443552975,
+    "z": 17000,
+    "height": 336.23349548297432,
+    "width": 627.344746983385,
+    "tabOrder": 17000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_filial"
+                    }
+                  },
+                  "Property": "filial_agrupada"
+                }
+              },
+              "queryRef": "d_filial.filial_agrupada",
+              "nativeQueryRef": "FILIAL",
+              "active": true,
+              "displayName": "FILIAL"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "VALOR ATUAL"
+                }
+              },
+              "queryRef": "MEDIDAS.VALOR ATUAL",
+              "nativeQueryRef": "Faturamento",
+              "displayName": "Faturamento"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "MARGEM_BRUTA_ATUAL"
+                }
+              },
+              "queryRef": "MEDIDAS.MARGEM_BRUTA_ATUAL",
+              "nativeQueryRef": "Margem Bruta",
+              "displayName": "Margem Bruta"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "MB ATUAL (%)"
+                }
+              },
+              "queryRef": "MEDIDAS.MB ATUAL (%)",
+              "nativeQueryRef": "% M.Bruta",
+              "displayName": "% M.Bruta"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_visao_liq"
+                    }
+                  },
+                  "Property": "total_value_expenses_II"
+                }
+              },
+              "queryRef": "d_visao_liq.total_value_expenses_II",
+              "nativeQueryRef": "Despesa",
+              "displayName": "Despesa"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_expenses_belag"
+                    }
+                  },
+                  "Property": "M_Liquida"
+                }
+              },
+              "queryRef": "f_expenses_belag.M_Liquida",
+              "nativeQueryRef": "Margem Liquida",
+              "displayName": "Margem Liquida"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_expenses_belag"
+                    }
+                  },
+                  "Property": "% M.Liquida"
+                }
+              },
+              "queryRef": "f_expenses_belag.% M.Liquida",
+              "nativeQueryRef": "% M.Liquida"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "% ESP"
+                }
+              },
+              "queryRef": "MEDIDAS.% ESP",
+              "nativeQueryRef": "% Especialidade",
+              "displayName": "% Especialidade"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "% INADIMPLÊNCIA"
+                }
+              },
+              "queryRef": "MEDIDAS.% INADIMPLÊNCIA",
+              "nativeQueryRef": "% Inadimplência",
+              "displayName": "% Inadimplência"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "% INADIMPLÊNCIA GERENTES"
+                }
+              },
+              "queryRef": "MEDIDAS.% INADIMPLÊNCIA GERENTES",
+              "nativeQueryRef": "% Inadimplência Gerentes",
+              "displayName": "% Inadimplência Gerentes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "TOTAL VENCIMENTO"
+                }
+              },
+              "queryRef": "MEDIDAS.TOTAL VENCIMENTO",
+              "nativeQueryRef": "Vencimentos",
+              "displayName": "Vencimentos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "sum_ft_meta_consultor"
+                }
+              },
+              "queryRef": "MEDIDAS.sum_ft_meta_consultor",
+              "nativeQueryRef": "Margem Bruta Meta",
+              "displayName": "Margem Bruta Meta"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_expenses_belag"
+                    }
+                  },
+                  "Property": "M.Liquida_Budget"
+                }
+              },
+              "queryRef": "f_expenses_belag.M.Liquida_Budget",
+              "nativeQueryRef": "Margem Líquida Meta",
+              "displayName": "Margem Líquida Meta"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "sum_ft_meta_consultor_receita"
+                }
+              },
+              "queryRef": "MEDIDAS.sum_ft_meta_consultor_receita",
+              "nativeQueryRef": "Faturamento Meta",
+              "displayName": "Faturamento Meta"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "VALOR TOTAL PEDIDO"
+                }
+              },
+              "queryRef": "MEDIDAS.VALOR TOTAL PEDIDO",
+              "nativeQueryRef": "Receita Saldo",
+              "displayName": "Receita Saldo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "MARGEM BRUTA PEDIDO"
+                }
+              },
+              "queryRef": "MEDIDAS.MARGEM BRUTA PEDIDO",
+              "nativeQueryRef": "Margem Bruta Saldo",
+              "displayName": "Margem Bruta Saldo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "PROJEÇÃO"
+                }
+              },
+              "queryRef": "MEDIDAS.PROJEÇÃO",
+              "nativeQueryRef": "Faturamento Projetado",
+              "displayName": "Faturamento Projetado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "MB PROJ"
+                }
+              },
+              "queryRef": "MEDIDAS.MB PROJ",
+              "nativeQueryRef": "Margem Bruta Projetado",
+              "displayName": "Margem Bruta Projetado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_visao_liq"
+                    }
+                  },
+                  "Property": "total_value_expenses_II_FC"
+                }
+              },
+              "queryRef": "d_visao_liq.total_value_expenses_II_FC",
+              "nativeQueryRef": "Despesas Projetado",
+              "displayName": "Despesas Projetado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "ML PROJ"
+                }
+              },
+              "queryRef": "MEDIDAS.ML PROJ",
+              "nativeQueryRef": "Margem Liquida Projetado",
+              "displayName": "Margem Liquida Projetado"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "f_expenses_belag"
+                  }
+                },
+                "Property": "M_Liquida"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnFormatting": [
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_visao_fat.MARGEM BRUTA APLICADO"
+          }
+        },
+        {
+          "properties": {
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "MEDIDAS.MARGEM_BRUTA_ATUAL"
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.1
+                    }
+                  }
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "f_expenses_belag.M_Liquida"
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 7,
+                      "Percent": 0.6
+                    }
+                  }
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "MEDIDAS.VALOR TOTAL PEDIDO"
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D0EEF7'"
+                    }
+                  }
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "MEDIDAS.MARGEM BRUTA PEDIDO"
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "154.8811279772551D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_filial.filial_agrupada"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 3,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "MEDIDAS"
+                                    }
+                                  },
+                                  "Property": "ML PROJ"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#FD625E'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "MEDIDAS.ML PROJ"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 7,
+                      "Percent": -0.5
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ANALÍTICO'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Minimal'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b560a7908aca2ada4616",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_filial"
+              }
+            },
+            "Property": "filial_agrupada"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a0a1d8bbe7095cb35315",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "VALOR ATUAL"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "aea50502ef70a56cc440",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "MARGEM_BRUTA_ATUAL"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d88610635b0e14de535e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "MB ATUAL (%)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7265415a011943454d02",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_visao_liq"
+              }
+            },
+            "Property": "total_value_expenses_II"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b105e925a2538e25e3ae",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "f_expenses_belag"
+              }
+            },
+            "Property": "M_Liquida"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "744e055c25cf88c1f450",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "f_expenses_belag"
+              }
+            },
+            "Property": "% M.Liquida"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5aa9d42fe612d0612876",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "% ESP"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8e5574831026e15d41b9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "% INADIMPLÊNCIA"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "62aff7e1fc670b1214de",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "% INADIMPLÊNCIA GERENTES"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a33ce58fd920db842879",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "TOTAL VENCIMENTO"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4ba84ae3e5f680cef381",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "sum_ft_meta_consultor"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c5c73536b3ab5ac68943",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "f_expenses_belag"
+              }
+            },
+            "Property": "M.Liquida_Budget"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "99baa0313ea90ecbfbd7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "sum_ft_meta_consultor_receita"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5bf8ef7633813aa6fad6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "VALOR TOTAL PEDIDO"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "06a7ff634ad86cee3e82",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "PROJEÇÃO"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5de87327b6652298f141",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "MARGEM BRUTA PEDIDO"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a7f14bba832eefc50c98",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_visao_liq"
+              }
+            },
+            "Property": "total_value_expenses_II_FC"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "470a726a6d501a2b0469",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "MB PROJ"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "cb00c799da3b3ce782b9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "ML PROJ"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

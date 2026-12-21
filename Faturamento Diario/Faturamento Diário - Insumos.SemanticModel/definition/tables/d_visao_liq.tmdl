@@ -1,0 +1,72 @@
+table d_visao_liq
+	lineageTag: c52b43ea-4be5-49d1-a56d-5a2a0aaac463
+
+	measure total_value_expenses_II =
+			
+			VAR _Visao = SELECTEDVALUE(d_visao_liq[id_visao_liq])
+			RETURN
+			IF(
+			    _Visao = "RECORRENTE",
+			    CALCULATE(
+			        [total_value_f_expenses],
+			        f_expenses_belag[ordem_interna] <> "B0011RBL2501"
+			    ),
+			    [total_value_f_expenses]
+			)
+		formatString: #,0
+		lineageTag: 7b845614-4302-4633-a1b6-a97decd955d6
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure total_value_f_expenses_fc =
+			VAR VALOR =
+			ROUND(
+			CALCULATE(-SUM('f_expenses_belag'[ft_valor]),
+			    --FILTER('f_expenses_belag','f_expenses_belag'[origem] = "REALIZADO_DTS"||'f_expenses_belag'[origem] = "REALIZADO_SAP"||'f_expenses_belag'[origem] = "AJUSTE"),
+			    FILTER('f_expenses_belag','f_expenses_belag'[Considera?] = "CONSIDERAR"),
+			    FILTER('d_segmento_aj_bu',d_segmento_aj_bu[name_bu] = "INPUTS"),
+			    FILTER('f_expenses_belag',f_expenses_belag[id_cenario] = "34")
+			)
+			,2)
+			RETURN
+			IF(VALOR = 0,BLANK(),VALOR)
+		lineageTag: 29a13142-c931-43df-a763-524e8ecc3272
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure total_value_expenses_II_FC =
+			
+			VAR _Visao = SELECTEDVALUE(d_visao_liq[id_visao_liq])
+			RETURN
+			IF(
+			    _Visao = "RECORRENTE",
+			    CALCULATE(
+			        [total_value_f_expenses_fc],
+			        f_expenses_belag[ordem_interna] <> "B0011RBL2501"
+			    ),
+			    [total_value_f_expenses_fc]
+			)*-1
+		formatString: #,0
+		lineageTag: b236612b-a7cf-444f-8498-1aab10a1255a
+
+	column id_visao_liq
+		dataType: string
+		lineageTag: 72dfe613-9d00-4e6b-8bbc-17f04c796d9b
+		summarizeBy: none
+		sourceColumn: id_visao_liq
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_visao_liq = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCnJ19g8KcvULcVWK1YlW8jvc7K+ALBYLAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [id_visao_liq = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"id_visao_liq", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

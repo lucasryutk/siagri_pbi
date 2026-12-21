@@ -1,0 +1,39 @@
+table d_tipo_doc
+	lineageTag: 448975d0-3e93-4fde-852a-06d6e7c669e0
+
+	column tipo_doc
+		dataType: string
+		lineageTag: ec0e0e8c-5d59-4d89-b386-0f5db80787c4
+		summarizeBy: none
+		sourceColumn: tipo_doc
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column desc_doc
+		dataType: string
+		lineageTag: de817844-4850-43fa-a7d0-e423ca0212f7
+		summarizeBy: none
+		sourceColumn: desc_doc
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_tipo_doc-713ac6a5-3103-4602-b5bd-b4e301055eaa = m
+		mode: import
+		queryGroup: Factors
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("bZK7boNAEEV/ZUXt4GfS2zyaJAYtDopiWdYar5WVgEHL4sK/k8JVqnwCP5bhsWCcFDScnTt37sx2a3xMJlNjZAQQi4hQfmLKJBZ+G8s3dqOaz5Hb/AyxSd5yIJxYkOZFApovkFOuQKbmv/wRecjTIyO+hAQiASmLNXzqIbXbn9NJrRjxg0mWMmEXtMNlZGo87RpCywd41vg1165pxcJEYW98Iz6/qb5Di/skQvTlFqrls94Xtm2aEvt5RTVvjdWuL3/4ylsjX0EqTiJi5bX8aiOizqqPeO2SKBY8VVxDS7sS1W4gVZIpIKGreTAoxpFJPq4G0HwzqFcSx3L7/VJv2DyT5U8mBdN0qI4bzFC+U98s35FbkGTIRZJBrqoLOMey4aFjI/fkkSekWbMtJFeNuu0E1j5wXusOecSk4iTgSTV7Xj/A2ffVeurUIf4UFYPuUnzvZW95VbkPcfmtMFXMJ8HYhT4w36EV5vLIRoRCcQACBQlEKnIl2/gDx+uO8AENyLMor8h2vw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [tipo_doc = _t, desc_doc = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"tipo_doc", type text}, {"desc_doc", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_QueryRelationships = {"columnCount":2,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/d_tipo_doc/Tipo Alterado.{tipo_doc,0}","Section1/d_tipo_doc/Tipo Alterado.{desc_doc,1}"],"ColumnCount":2,"KeyColumnNames":[],"ColumnIdentities":["Section1/d_tipo_doc/Tipo Alterado.{tipo_doc,0}","Section1/d_tipo_doc/Tipo Alterado.{desc_doc,1}"],"RelationshipInfo":[]}
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

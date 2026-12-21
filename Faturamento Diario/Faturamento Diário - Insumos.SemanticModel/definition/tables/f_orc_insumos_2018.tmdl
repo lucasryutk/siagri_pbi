@@ -1,0 +1,180 @@
+table f_orc_insumos_2018
+	lineageTag: f42e3813-ee68-421d-b4ca-0ee09e8dd1b7
+
+	column fonte
+		dataType: string
+		lineageTag: 043e84ea-5eb6-4989-b536-d95c92e1799f
+		summarizeBy: none
+		sourceColumn: fonte
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_filial
+		dataType: string
+		lineageTag: 9af54d43-8095-4b46-9094-f304bbc7e6e1
+		summarizeBy: none
+		sourceColumn: id_filial
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_prod
+		dataType: string
+		lineageTag: 946c4e66-1e50-44bc-9599-8ab5e3d64696
+		summarizeBy: none
+		sourceColumn: id_prod
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cta_ctbl
+		dataType: int64
+		formatString: 0
+		lineageTag: 5afd637b-3137-4ad9-a05c-d6185bc2d34d
+		summarizeBy: sum
+		sourceColumn: id_cta_ctbl
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_segmento
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e5e4e46-8c8f-4c57-9cf0-1d6438097641
+		summarizeBy: sum
+		sourceColumn: id_segmento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cenario
+		dataType: int64
+		formatString: 0
+		lineageTag: 695ef86d-4a11-4842-958a-f86aac770c5c
+		summarizeBy: none
+		sourceColumn: id_cenario
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_visao
+		dataType: int64
+		formatString: 0
+		lineageTag: d39c4ecf-fb97-4b53-ba58-c886c3ef998b
+		summarizeBy: sum
+		sourceColumn: id_visao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_data
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 569d5a09-3cd6-4cce-b229-c37aa6fdf5f1
+		summarizeBy: none
+		sourceColumn: id_data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ft_qtde
+		dataType: double
+		lineageTag: 495b78f1-28a9-4160-978b-ea6390ad95e3
+		summarizeBy: sum
+		sourceColumn: ft_qtde
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ft_valor
+		dataType: double
+		lineageTag: 9167a034-2196-4d08-8dee-072f5c89a402
+		summarizeBy: sum
+		sourceColumn: ft_valor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_safra
+		dataType: string
+		lineageTag: 23169eff-50d6-413b-ba1c-aaab5b62b391
+		summarizeBy: none
+		sourceColumn: id_safra
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column istroca
+		dataType: string
+		lineageTag: 43c4a834-a281-47a8-8ff6-ae1aa99b9b4e
+		summarizeBy: none
+		sourceColumn: istroca
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_centro_lucro
+		dataType: string
+		lineageTag: 9a680d5a-4454-4bb4-8354-39b05362fa75
+		summarizeBy: none
+		sourceColumn: id_centro_lucro
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ft_qtde_aj =
+			
+			// IF (
+			//     AND (
+			//         OR (
+			//             [id_centro_lucro] = "IN100002",
+			//             [id_centro_lucro] = "IN100004"
+			//         ),
+			//         RELATED ( d_produtos[un] ) = "T"
+			//     ),
+			//     [ft_qtde] * 1000,
+			//     [ft_qtde]
+			// )
+			f_orc_insumos_2018[ft_qtde]
+		lineageTag: aa430e32-0fcb-4abb-8229-9343ae88d948
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition f_orc_insumos_2018-72813b7a-eecc-42c8-9f8a-c125ee7849a1 = m
+		mode: import
+		queryGroup: DataBases\CO
+		source =
+				let
+				    Fonte = Sql.Database("sqlbicc", "Controladoria", [Query="select#(lf) fonte#(lf),id_filial#(lf),id_prod#(lf),id_cta_ctbl#(lf),id_segmento#(lf),id_cenario#(lf),id_visao#(lf),id_data#(lf),ft_qtde#(lf),ft_valor#(lf),id_safra#(lf),istroca#(lf),id_centro_lucro#(lf)from f_orc_insumos_2018#(lf)where id_data >= '2025-07-01' and id_cenario in(29)"])
+				in
+				    Fonte
+
+	annotation PBI_QueryRelationships = {"columnCount":15,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/f_orc_insumos_2018/Fonte.{fonte,0}","Section1/f_orc_insumos_2018/Fonte.{id_filial,1}","Section1/f_orc_insumos_2018/Fonte.{id_mix,2}","Section1/f_orc_insumos_2018/Fonte.{id_prod,3}","Section1/f_orc_insumos_2018/Fonte.{id_cta_ctbl,4}","Section1/f_orc_insumos_2018/Fonte.{id_segmento,5}","Section1/f_orc_insumos_2018/Fonte.{id_cenario,6}","Section1/f_orc_insumos_2018/Fonte.{id_visao,7}","Section1/f_orc_insumos_2018/Fonte.{id_data,8}","Section1/f_orc_insumos_2018/Fonte.{ft_qtde,9}","Section1/f_orc_insumos_2018/Fonte.{ft_valor_unit,10}","Section1/f_orc_insumos_2018/Fonte.{ft_valor,11}","Section1/f_orc_insumos_2018/Fonte.{id_safra,12}","Section1/f_orc_insumos_2018/Fonte.{istroca,13}","Section1/f_orc_insumos_2018/Fonte.{id_centro_lucro,14}"],"ColumnCount":15,"KeyColumnNames":[],"ColumnIdentities":["Section1/f_orc_insumos_2018/Fonte.{fonte,0}","Section1/f_orc_insumos_2018/Fonte.{id_filial,1}","Section1/f_orc_insumos_2018/Fonte.{id_mix,2}","Section1/f_orc_insumos_2018/Fonte.{id_prod,3}","Section1/f_orc_insumos_2018/Fonte.{id_cta_ctbl,4}","Section1/f_orc_insumos_2018/Fonte.{id_segmento,5}","Section1/f_orc_insumos_2018/Fonte.{id_cenario,6}","Section1/f_orc_insumos_2018/Fonte.{id_visao,7}","Section1/f_orc_insumos_2018/Fonte.{id_data,8}","Section1/f_orc_insumos_2018/Fonte.{ft_qtde,9}","Section1/f_orc_insumos_2018/Fonte.{ft_valor_unit,10}","Section1/f_orc_insumos_2018/Fonte.{ft_valor,11}","Section1/f_orc_insumos_2018/Fonte.{id_safra,12}","Section1/f_orc_insumos_2018/Fonte.{istroca,13}","Section1/f_orc_insumos_2018/Fonte.{id_centro_lucro,14}"],"RelationshipInfo":[]}
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

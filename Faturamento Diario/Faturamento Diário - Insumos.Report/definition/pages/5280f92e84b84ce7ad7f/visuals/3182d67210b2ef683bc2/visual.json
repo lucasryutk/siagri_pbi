@@ -1,0 +1,238 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "3182d67210b2ef683bc2",
+  "position": {
+    "x": 585.95555555555552,
+    "y": 270.22222222222223,
+    "z": 35000,
+    "height": 83.437037037037044,
+    "width": 331.85185185185185,
+    "tabOrder": 35000
+  },
+  "visual": {
+    "visualType": "zebraBiCards2C860CFAA9944091B75F0DBD117F20FA",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RE_base"
+                    }
+                  },
+                  "Property": "Potencial_Faturamento_Assigned"
+                }
+              },
+              "queryRef": "RE_base.Potencial_Faturamento_Assigned",
+              "nativeQueryRef": "Projeção Faturamento R$ ↓",
+              "displayName": "Projeção Faturamento R$ ↓"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "RE_base"
+                  }
+                },
+                "Property": "Potencial_Faturamento_Assigned"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "licenseSettings": [
+        {
+          "properties": {
+            "licenseKey": {
+              "expr": {
+                "Literal": {
+                  "Value": "'zcaF94HnDDG4xKBsRBWwALuFJUN3wXYuzUJIsn7eXtw9+JWJhrBNgaJ30w+5J2EcXx3ExE7C+4t46Hh9TcCqA3siY29tcGFueSI6IkJlbGFncmljb2xhIiwiZXhwaXJ5RGF0ZSI6IjIwMjYtMDQtMTUiLCJuT2ZVc2VycyI6IjUwIiwibGljZW5zZVR5cGUiOiJQYWlkIiwidmlzdWFsVHlwZSI6IkFsbCJ9'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "license": [
+        {
+          "properties": {
+            "licenseKey": {
+              "expr": {
+                "Literal": {
+                  "Value": "'zcaF94HnDDG4xKBsRBWwALuFJUN3wXYuzUJIsn7eXtw9+JWJhrBNgaJ30w+5J2EcXx3ExE7C+4t46Hh9TcCqA3siY29tcGFueSI6IkJlbGFncmljb2xhIiwiZXhwaXJ5RGF0ZSI6IjIwMjYtMDQtMTUiLCJuT2ZVc2VycyI6IjUwIiwibGljZW5zZVR5cGUiOiJQYWlkIiwidmlzdWFsVHlwZSI6IkFsbCJ9'"
+                }
+              }
+            },
+            "licensedTo": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Belagricola'"
+                }
+              }
+            },
+            "validUntil": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2026-04-15T00:00:00.000Z'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "customData": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'7.5.1.45'"
+                }
+              }
+            },
+            "migrations": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"dataMigrationVersion\":\"7.5.1.45\"}'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataLabels": [
+        {
+          "properties": {
+            "numberFormat": {
+              "expr": {
+                "Literal": {
+                  "Value": "'None'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "card": [
+        {
+          "properties": {
+            "cardPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "cardTitleFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "17D"
+                }
+              }
+            },
+            "cardValueFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "30D"
+                }
+              }
+            },
+            "cardShadow": {
+              "expr": {
+                "Literal": {
+                  "Value": "'regular-shadow'"
+                }
+              }
+            },
+            "cardBackgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4CAF5047'"
+                    }
+                  }
+                }
+              }
+            },
+            "cardTitleFontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Light'', wf_segoe-ui_light, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "cardVarianceCap": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "cardsInRow": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "gutterSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "design": [
+        {
+          "properties": {
+            "style": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

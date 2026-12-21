@@ -1,0 +1,55 @@
+table 1501_d_cta_bu
+	lineageTag: 56acd862-e6ff-4907-b6a3-51cc22daf7db
+
+	column CONTA
+		dataType: int64
+		formatString: 0
+		lineageTag: 31e0f408-d469-496d-881c-4003273fdff1
+		summarizeBy: none
+		sourceColumn: CONTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BU ATUAL'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b094b84-70e6-433f-ab5c-99d0f5bfd454
+		summarizeBy: none
+		sourceColumn: BU ATUAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BU AJUSTADA'
+		dataType: int64
+		formatString: 0
+		lineageTag: 52616ce2-9a8b-4338-950b-81bb9ed5cee4
+		summarizeBy: none
+		sourceColumn: BU AJUSTADA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHAVE_CTA_BU = '1501_d_cta_bu'[CONTA]&"_"&'1501_d_cta_bu'[BU ATUAL]
+		lineageTag: 129f2344-b835-456e-b641-f63bdc185319
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 1501_d_cta_bu = m
+		mode: import
+		source =
+				let
+				    Fonte = SharePoint.Files("https://belagricola.sharepoint.com/sites/DataManagement", [ApiVersion = 15]),
+				    #"d_ajuste_class_despesa xlsx_https://belagricola sharepoint com/sites/DataManagement/Power BI/Controladoria/Dados/Expenses & GMD/" = Fonte{[Name="d_ajuste_class_despesa.xlsx",#"Folder Path"="https://belagricola.sharepoint.com/sites/DataManagement/Power BI/Controladoria/Dados/Expenses & GMD/"]}[Content],
+				    #"Pasta de Trabalho Importada do Excel" = Excel.Workbook(#"d_ajuste_class_despesa xlsx_https://belagricola sharepoint com/sites/DataManagement/Power BI/Controladoria/Dados/Expenses & GMD/"),
+				    #"Conta x BU_Sheet" = #"Pasta de Trabalho Importada do Excel"{[Item="Conta x BU",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Conta x BU_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"surrogate_id_cta_ctbl", Int64.Type}, {"CONTA", Int64.Type}, {"BU ATUAL", Int64.Type}, {"BU AJUSTADA", Int64.Type}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"surrogate_id_cta_ctbl"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Removidas")
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

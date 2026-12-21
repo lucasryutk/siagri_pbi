@@ -1,0 +1,126 @@
+table Descarte|Rec_PRD
+	lineageTag: 969cc285-2fd9-4eb3-9fa5-3855448d4584
+
+	column id_data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 299f290e-5e78-422f-bd2c-b1200d6e656b
+		summarizeBy: none
+		sourceColumn: id_data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column id_safra
+		dataType: string
+		lineageTag: ce6e966e-fd11-4781-bd7d-e997ca1c5298
+		summarizeBy: none
+		sourceColumn: id_safra
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_produto
+		dataType: string
+		lineageTag: d1845e57-dc09-4cde-8825-f33875a4c4e9
+		summarizeBy: none
+		sourceColumn: cod_produto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cta_ctbl
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b841c1f-be5c-48eb-97c1-5d4525790633
+		summarizeBy: sum
+		sourceColumn: id_cta_ctbl
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_filial
+		dataType: string
+		lineageTag: 1a4c962e-3c0f-4b3b-9b40-6d803777bd35
+		summarizeBy: none
+		sourceColumn: id_filial
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ft_valor
+		dataType: double
+		formatString: 0.00
+		lineageTag: 3873a9f7-4bcb-461e-b037-28b3d09f42df
+		summarizeBy: sum
+		sourceColumn: ft_valor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_centro_lucro
+		dataType: string
+		lineageTag: 86179095-f6c0-49ac-8104-ef45ee5b212d
+		summarizeBy: none
+		sourceColumn: id_centro_lucro
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_doc
+		dataType: string
+		lineageTag: efdd3b7a-3ab6-4f0a-a3b5-fe4e5ad142bd
+		summarizeBy: none
+		sourceColumn: tipo_doc
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_FATURAMENTO
+		dataType: string
+		lineageTag: 36aeca1a-ae4f-4da5-9d74-e29795ceccb4
+		summarizeBy: none
+		sourceColumn: GRUPO_FATURAMENTO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cenario
+		dataType: int64
+		formatString: 0
+		lineageTag: f9df2b53-e34e-43ab-86af-b353441ecb8d
+		summarizeBy: sum
+		sourceColumn: id_cenario
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Descarte|Rec_PRD-93a45fd1-e0cd-4189-8674-285b54b42e23 = m
+		mode: import
+		queryGroup: DataBases\DW
+		source =
+				let
+				    Origem = Sql.Database("sqlbicc", "Datawarehouse", [Query="select#(lf) DT_DOCTO as id_data#(lf),COD_SAFRA as id_safra#(lf),COD_ITEM as cod_produto#(lf),case#(lf)#(tab)when TIPO_DOCUMENTO = 'REC_PRD' then 510101008#(lf)#(tab)else 510101004#(lf) end as id_cta_ctbl#(lf),COD_CANAL_VENDA as id_filial#(lf),VALOR_MOVIMENTO as ft_valor#(lf),case#(lf)#(tab)when GRUPO_MIX = 'BIOLOGICOS' then 'IN100009'#(lf)#(tab)else CENTRO_LUCRO#(lf) end as id_centro_lucro#(lf),TIPO_DOCUMENTO as tipo_doc#(lf),case#(lf)#(tab)when TIPO_DOCUMENTO = 'REC_PRD' then 'RECOLHIMENTO PRD'#(lf)#(tab)else 'DESCARTE SEMENTES'#(lf) end as GRUPO_FATURAMENTO#(lf),1 as id_cenario#(lf)from FATO_DESCARTE_PRD a#(lf)#(tab)inner join DIM_ITEM_REFERENCIA b on a.SURROGATE_ID_ITEM_REF = b.SURROGATE_ID_ITEM_REF"]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Origem,{{"id_data", type date}, {"ft_valor", type number}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado","","IN100001",Replacer.ReplaceValue,{"id_centro_lucro"})
+				in
+				    #"Valor Substituído"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

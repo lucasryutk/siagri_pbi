@@ -1,0 +1,459 @@
+table RE_base
+	lineageTag: 0096afba-2410-428d-91c8-5a7a3c94f0a5
+
+	measure Status_Completed = CALCULATE(DISTINCTCOUNT(RE_base[id_term]),RE_base[status]="COMPLETED",RE_base[file_type]="SUPPORTING_CREDITOR",RE_base[apoiador]=TRUE(),RE_base[nivel]=2)
+		formatString: #,0
+		lineageTag: f5148125-7dc7-40e6-9a2c-6b6ce014769d
+
+	measure 'Fixed_Value Completed' = CALCULATE(sum(RE_base[total_fixed_value_aj_confirmed]),RE_base[status_aj]="COMPLETED",RE_base[apoiador]=TRUE(),RE_base[nivel]=2,RE_base[group_owner]=TRUE())
+		formatString: #,0
+		lineageTag: 46b59b24-431b-41a3-81d0-2f3db9647f90
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Status_General =
+			CALCULATE(DISTINCTCOUNT(RE_base[id_term])--,RE_base[apoiador]=TRUE()
+			)
+		formatString: #,0
+		lineageTag: b68ab593-325c-4163-951f-07c450900411
+
+	measure 'Fixed_Value General' = CALCULATE(sum(RE_base[total_fixed_general]),RE_base[group_owner]=TRUE())
+		formatString: #,0
+		lineageTag: c8e2a203-e91d-4b5c-890f-7234df8bc91b
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure num_apoiadores = CALCULATE(DISTINCTCOUNT(RE_base[id_term]),RE_base[apoiador]=TRUE())
+		formatString: #,0
+		lineageTag: 29f6db83-f444-4ac9-bde3-18407f4fd4d7
+
+	measure 'Fixed_Value Assigned' = CALCULATE(sum(RE_base[total_value]),RE_base[file_type]="SUPPORTING_CREDITOR",RE_base[apoiador]=TRUE(),RE_base[nivel]=1)
+		formatString: #,0
+		lineageTag: c81d4d57-9428-4475-8fce-89ff47dad8a1
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Status_Assgined = CALCULATE(DISTINCTCOUNT(RE_base[id_term]),RE_base[file_type]="SUPPORTING_CREDITOR",RE_base[apoiador]=TRUE(),RE_base[nivel]=1)
+		formatString: #,0
+		lineageTag: 146aa4d3-5e5e-49cb-8cf2-4cee22ce7a40
+
+	measure ticket_avg_general = DIVIDE([Fixed_Value General],[Status_General])
+		formatString: #,0.00
+		lineageTag: ea46ef9d-48ac-459c-85df-2e8041b8b3fd
+
+	measure ticket_avg_assigned = DIVIDE([Fixed_Value Assigned],[Status_Assgined])
+		lineageTag: d3790f0e-0133-4646-8e7e-87abd32e3a1a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ticket_avg_completed = DIVIDE([Fixed_Value Completed],[Status_Completed])
+		lineageTag: 1ab4fe28-1ba8-4d1f-a060-8e2f510f77b4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure num_nao_apoiadores = CALCULATE(DISTINCTCOUNT(RE_base[id_term]),RE_base[apoiador]=FALSE())
+		formatString: #,0
+		lineageTag: 88e19aae-b676-4af3-9905-8d6e7b1fcc48
+
+	measure 'Fixed_Value General (nao apoiadores)' = CALCULATE(sum(RE_base[total_fixed_general]),RE_base[apoiador]=FALSE())
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		lineageTag: 2d549e70-d4ad-45cf-ad80-c14687046a04
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Potencial_Faturamento_Assigned =
+			
+			SUMX (
+			    VALUES ( d_emitente[CLIENTE MATRIZ] ),
+			    VAR fvG =
+			        [Fixed_Value Assigned]
+			    VAR compraA =
+			        CALCULATE (
+			            SUM ( RE_compra_insumos[Compra Insumos 2024/2025] ),
+			            KEEPFILTERS ( RE_base[payment_option] = "A" )
+			        )
+			    VAR fvAssignedA =
+			        CALCULATE (
+			            [Fixed_Value Assigned],
+			            KEEPFILTERS ( RE_base[payment_option] = "A" )
+			        )
+			    VAR fvGApoioA =
+			        CALCULATE (
+			            [Fixed_Value Assigned],
+			            KEEPFILTERS ( RE_base[payment_option] = "A" ),
+			            KEEPFILTERS ( RE_base[apoiador] = TRUE () )
+			        )
+			    VAR parcela_cliente =
+			        IF ( fvG >= 3000000, compraA, fvAssignedA * 0.18 * 2.5 )
+			    VAR meia_cliente =
+			        IF (
+			            fvG >= 3000000,
+			            compraA,
+			            IF ( ISBLANK ( fvGApoioA ), BLANK (), compraA * 0.5 )
+			        )
+			    RETURN
+			        MAX(parcela_cliente,meia_cliente)
+			)
+		formatString: #,0
+		lineageTag: f2514050-0924-42d5-a9f0-225ffe782bed
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Potencial_Faturamento_General =
+			
+			SUMX (
+			    VALUES ( d_emitente[CLIENTE MATRIZ] ),
+			    VAR fv =
+			        [Fixed_Value General]
+			    VAR fvApoioA =
+			        CALCULATE (
+			            [Fixed_Value General],
+			            KEEPFILTERS ( RE_base[payment_option] = "A" ),
+			            KEEPFILTERS ( RE_base[apoiador] = TRUE () )
+			        )
+			    VAR compraA =
+			        CALCULATE (
+			            SUM ( RE_compra_insumos[Compra Insumos 2024/2025] ),
+			            KEEPFILTERS ( RE_base[payment_option] = "A" )
+			        )
+			    VAR parcela_cliente =
+			        IF ( fv >= 3000000, compraA, fvApoioA * 0.18 * 2.5 )
+			    VAR meia_cliente =
+			        IF (
+			            fv >= 3000000,
+			            compraA,
+			            IF ( ISBLANK ( fvApoioA ), BLANK (), compraA * 0.5 )
+			        )
+			    RETURN
+			        MAX ( parcela_cliente, meia_cliente ))
+		formatString: #,0
+		lineageTag: 04374006-abf3-4e17-a045-a330849eaeb0
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Potencial_Faturamento_Completed =
+			
+			SUMX (
+			    VALUES ( d_emitente[CLIENTE MATRIZ] ),
+			    VAR fvG =
+			        [Fixed_Value Completed]
+			    VAR compraA =
+			        CALCULATE (
+			            SUM ( RE_compra_insumos[Compra Insumos 2024/2025] ),
+			            KEEPFILTERS ( RE_base[payment_option] = "A" )
+			        )
+			    VAR fvCompletedA =
+			        CALCULATE (
+			            [Fixed_Value Completed],
+			            KEEPFILTERS ( RE_base[payment_option] = "A" )
+			        )
+			    VAR fvGApoioA =
+			        CALCULATE (
+			            [Fixed_Value Completed],
+			            KEEPFILTERS ( RE_base[payment_option] = "A" ),
+			            KEEPFILTERS ( RE_base[apoiador] = TRUE () )
+			        )
+			    VAR parcela_cliente =
+			        IF ( fvG >= 3000000, compraA, fvCompletedA * 0.18 * 2.5 )
+			    VAR meia_cliente =
+			        IF (
+			            fvG >= 3000000,
+			            compraA,
+			            IF ( ISBLANK ( fvGApoioA ), BLANK (), compraA * 0.5 )
+			        )
+			    RETURN
+			        MAX ( parcela_cliente, meia_cliente )
+			)
+		formatString: #,0
+		lineageTag: 69d121ec-8cd3-4e80-8f17-461023e20cb9
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure %Termo_completo = DIVIDE([Fixed_Value Completed],SUM(RE_total_credito[Total]),BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1eae95cd-3b4f-41c0-9712-a6998e2973d2
+
+	column id_term
+		dataType: int64
+		formatString: 0
+		lineageTag: bc3e5a0d-192a-4e5a-aae5-39b22e5b953f
+		summarizeBy: sum
+		sourceColumn: id_term
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 99034e3f-1641-4ddd-a1aa-a5874ed0bf91
+		summarizeBy: none
+		sourceColumn: status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column signature_type
+		dataType: string
+		lineageTag: 7138530f-0938-4e86-bf11-71daf12a80ba
+		summarizeBy: none
+		sourceColumn: signature_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_option
+		dataType: string
+		lineageTag: 128f8586-e6db-492b-a992-46aaddcab668
+		summarizeBy: none
+		sourceColumn: payment_option
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_canal_venda
+		dataType: string
+		lineageTag: 7cc8590a-3de4-4b63-bd52-475d6cea7af9
+		summarizeBy: none
+		sourceColumn: id_canal_venda
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column apoiador
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ca19f84c-48f6-453a-a709-0466e37ec854
+		summarizeBy: none
+		sourceColumn: apoiador
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column creation_date_time
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 89d09559-6fec-4b27-8f41-2499439f1671
+		summarizeBy: none
+		sourceColumn: creation_date_time
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column id_emitente
+		dataType: string
+		lineageTag: 1b7040ab-2c36-407d-a11b-1b7e17ef0ef7
+		summarizeBy: none
+		sourceColumn: id_emitente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column group_owner
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 734e470c-fe8b-4236-a04c-791288b646bd
+		summarizeBy: none
+		sourceColumn: group_owner
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column fixed_value
+		dataType: double
+		lineageTag: 89989760-02b3-4570-9865-76d31da2cfca
+		summarizeBy: sum
+		sourceColumn: fixed_value
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column commodity
+		dataType: string
+		lineageTag: f3b4e983-2928-4a3d-989b-adec15a27142
+		summarizeBy: none
+		sourceColumn: commodity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: double
+		lineageTag: b37411ca-dea3-48a7-9d6c-b3961231a93c
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_price
+		dataType: double
+		lineageTag: ae3dd132-0c9b-46ea-b47a-13dd9804c91e
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_value
+		dataType: double
+		lineageTag: 6016022a-2f42-4cb0-ad79-d880d0d647fc
+		summarizeBy: sum
+		sourceColumn: total_value
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column signer
+		dataType: string
+		lineageTag: e2a2339f-653d-4fac-a564-332c3210bb89
+		summarizeBy: none
+		sourceColumn: signer
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_matriz = RELATED(d_emitente[CLIENTE MATRIZ])
+		lineageTag: 351a486f-86e5-44ba-af4c-fb77eb1d8b7c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_fixed_value
+		dataType: double
+		lineageTag: f5b5d8fb-e153-4a89-95ee-831462f5921b
+		summarizeBy: sum
+		sourceColumn: total_fixed_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nome_opcao = IF(RE_base[payment_option]="A","A - ELEGIBILIDADE POR VALOR","B - ATÉ 5.000 R$")
+		lineageTag: 438ede8c-df54-4c00-b311-702d5a82d4e5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column file_type
+		dataType: string
+		lineageTag: f103ffd2-2b7f-4783-8a4d-725a9fabaa5f
+		summarizeBy: none
+		sourceColumn: file_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_fixed_value_aj_confirmed =
+			
+			DIVIDE(
+			    RE_base[total_fixed_value],
+			    CALCULATE(COUNT(RE_base[id_term]),
+			        ALLEXCEPT(RE_base,RE_base[cliente_matriz],RE_base[id_canal_venda]),
+			    RE_base[nivel]=2,RE_base[group_owner]=TRUE()
+			    ),
+			    BLANK())
+		lineageTag: 2a7ee46e-bf85-473a-84fe-473f57b64a3d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column status_aj
+		dataType: string
+		lineageTag: 00649376-1de8-48c5-ab8c-9d35aab21b3c
+		summarizeBy: none
+		sourceColumn: status_aj
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel
+		dataType: int64
+		formatString: 0
+		lineageTag: 90e7fec2-cdd9-4189-8e49-b3533266d307
+		summarizeBy: sum
+		sourceColumn: nivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_fixed_general =
+			
+			DIVIDE(RE_base[total_fixed_value],
+			    CALCULATE(COUNT(RE_base[id_term]),
+			        ALLEXCEPT(RE_base,RE_base[cliente_matriz],RE_base[id_canal_venda]),
+			        RE_base[group_owner]=TRUE()
+			            ),
+			            BLANK()
+			    )
+		formatString: 0
+		lineageTag: 9edab543-f91b-41c1-af3a-868d847d4615
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column completed_date_time
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: d125c36d-d1e3-4841-9a23-20f63c5e5102
+		summarizeBy: none
+		sourceColumn: completed_date_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column check_apoiador = IF(RE_base[apoiador]=TRUE(),"SIM","NÃO")
+		lineageTag: 9f1b85f7-b264-4144-b263-3479f42c74b9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_canal_venda_aj = IF(RE_base[id_canal_venda]=BLANK(),"Z001",RE_base[id_canal_venda])
+		lineageTag: 0e58509b-038c-4efb-a595-04224eae43ad
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RE_base = m
+		mode: import
+		source =
+				let
+				    Fonte = Value.NativeQuery(PostgreSQL.Database("192.168.0.211:5432", "postgres"), "--ASSINADOS#(lf)select#(lf) a.id as id_term#(lf),1 nivel#(lf),a.status#(lf),'SUPPORTING_CREDITOR' as status_aj#(lf),a.signature_type #(lf),a.payment_option #(lf),case#(lf)#(tab)when sc.integration_sap_id = '1000022879' then 'Z001'#(lf)#(tab)else a.branch_id#(lf) end as id_canal_venda#(lf),a.adhered as apoiador#(lf),a.creation_date_time#(lf),sc.integration_sap_id as id_emitente#(lf),sc.group_owner#(lf),sc.fixed_value#(lf),a.total_fixed_value#(lf),scc.commodity#(lf),scc.quantity#(lf),scc.unit_price #(lf),scc.total_value #(lf),scs.name as signer#(lf),scf.file_type#(lf),a.completed_date_time#(lf)from portal.supporting_creditor_term a#(lf)left join portal.supporting_creditor sc#(lf)on a.id = sc.term_id#(lf)left join portal.supporting_creditor_commodity scc#(lf)on sc.id = scc.supporting_creditor_id #(lf)left join portal.supporting_creditor_signer scs --QUEM TA ASSINANDO#(lf)on a.id = scs.term_id#(lf)left join portal.supporting_creditor_file scf --ANEXOS (saber se o termo anexo foi assinado) | SUPPORTING_CREDITOR = Termo assinado (esta na coluna file type) (pode acontecer de o termo estar assinado pelo cliente e nao dado baixa pela filial belagricola)#(lf)on a.id = scf.term_id #(lf)where a.deletion_date_time is null#(lf)and scf.file_type = 'SUPPORTING_CREDITOR'#(lf)#(lf)union all#(lf)#(lf)--CONCLUIDOS#(lf)select#(lf) a.id as id_term#(lf),2 nivel#(lf),a.status#(lf),'COMPLETED' as status_aj#(lf),a.signature_type #(lf),a.payment_option #(lf),case#(lf)#(tab)when sc.integration_sap_id = '1000022879' then 'Z001'#(lf)#(tab)else a.branch_id#(lf) end as id_canal_venda#(lf),a.adhered as apoiador#(lf),a.creation_date_time#(lf),sc.integration_sap_id as id_emitente#(lf),sc.group_owner#(lf),sc.fixed_value#(lf),a.total_fixed_value#(lf),scc.commodity#(lf),scc.quantity#(lf),scc.unit_price #(lf),scc.total_value #(lf),scs.name as signer#(lf),scf.file_type#(lf),a.completed_date_time#(lf)from portal.supporting_creditor_term a#(lf)left join portal.supporting_creditor sc#(lf)on a.id = sc.term_id#(lf)left join portal.supporting_creditor_commodity scc#(lf)on sc.id = scc.supporting_creditor_id #(lf)left join portal.supporting_creditor_signer scs --QUEM TA ASSINANDO#(lf)on a.id = scs.term_id#(lf)left join portal.supporting_creditor_file scf --ANEXOS (saber se o termo anexo foi assinado) | SUPPORTING_CREDITOR = Termo assinado (esta na coluna file type) (pode acontecer de o termo estar assinado pelo cliente e nao dado baixa pela filial belagricola)#(lf)on a.id = scf.term_id #(lf)where a.deletion_date_time is null#(lf)--and scf.file_type = 'SUPPORTING_CREDITOR'#(lf)and a.status = 'COMPLETED'#(lf)#(lf)union all#(lf)#(lf)--RESTANTES#(lf)select#(lf) a.id as id_term#(lf),3 nivel#(lf),a.status#(lf),a.status as status_aj#(lf),a.signature_type #(lf),a.payment_option #(lf),case#(lf)#(tab)when sc.integration_sap_id = '1000022879' then 'Z001'#(lf)#(tab)else a.branch_id#(lf) end as id_canal_venda#(lf),a.adhered as apoiador#(lf),a.creation_date_time#(lf),sc.integration_sap_id as id_emitente#(lf),sc.group_owner#(lf),sc.fixed_value#(lf),a.total_fixed_value#(lf),scc.commodity#(lf),scc.quantity#(lf),scc.unit_price #(lf),scc.total_value #(lf),scs.name as signer#(lf),scf.file_type#(lf),a.completed_date_time#(lf)from portal.supporting_creditor_term a#(lf)left join portal.supporting_creditor sc#(lf)on a.id = sc.term_id#(lf)left join portal.supporting_creditor_commodity scc#(lf)on sc.id = scc.supporting_creditor_id #(lf)left join portal.supporting_creditor_signer scs --QUEM TA ASSINANDO#(lf)on a.id = scs.term_id#(lf)left join portal.supporting_creditor_file scf --ANEXOS (saber se o termo anexo foi assinado) | SUPPORTING_CREDITOR = Termo assinado (esta na coluna file type) (pode acontecer de o termo estar assinado pelo cliente e nao dado baixa pela filial belagricola)#(lf)on a.id = scf.term_id #(lf)where a.deletion_date_time is null#(lf)and a.status <> 'COMPLETED'", null, [EnableFolding=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"creation_date_time", type date}, {"completed_date_time", type date}})
+				in
+				    #"Tipo Alterado"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

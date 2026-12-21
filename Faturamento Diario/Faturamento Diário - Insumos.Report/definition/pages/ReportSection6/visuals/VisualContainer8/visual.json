@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "VisualContainer8",
+  "position": {
+    "x": 16.129612961296129,
+    "y": 448.17281728172821,
+    "z": 5000,
+    "height": 48.38883888388839,
+    "width": 1247.7407740774079,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "ABA: PEDIDOS",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "28px"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

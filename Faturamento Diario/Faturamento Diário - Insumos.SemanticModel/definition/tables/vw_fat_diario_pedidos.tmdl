@@ -1,0 +1,538 @@
+table vw_fat_diario_pedidos
+	lineageTag: 996e8f08-23d6-4c9f-8f5e-9c350d873970
+
+	column tipo_venda
+		dataType: string
+		lineageTag: 04d94277-1b33-4896-84f0-3d9da5297436
+		summarizeBy: none
+		sourceColumn: tipo_venda
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_pedido
+		dataType: string
+		lineageTag: 0604974e-6b4b-4a07-885f-ed2c5105f7fd
+		summarizeBy: none
+		sourceColumn: id_pedido
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_ped_origem
+		dataType: string
+		lineageTag: cb75443a-9eb5-43d2-b32e-a496fbe11758
+		summarizeBy: none
+		sourceColumn: id_ped_origem
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_est
+		dataType: string
+		lineageTag: 3f6a679c-59c5-4721-b1ec-3bedb781299e
+		summarizeBy: none
+		sourceColumn: id_est
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_filial
+		dataType: string
+		lineageTag: 442ac07c-8981-491e-9338-61dabf8cf6dd
+		summarizeBy: none
+		sourceColumn: id_filial
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_emitente
+		dataType: string
+		lineageTag: 673f7825-87ad-48f5-842a-71c54801b216
+		summarizeBy: none
+		sourceColumn: id_emitente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_vendedor
+		dataType: string
+		lineageTag: b20dfe55-ce76-40f7-b7dd-0a2ea16aa853
+		summarizeBy: none
+		sourceColumn: id_vendedor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_doc
+		dataType: string
+		lineageTag: 2d859742-d423-4124-a5c9-65f299f68b5d
+		summarizeBy: none
+		sourceColumn: id_doc
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao_credito
+		dataType: string
+		lineageTag: cef3701b-19c0-420d-b188-5d1291bc56d5
+		summarizeBy: none
+		sourceColumn: situacao_credito
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao_pedido
+		dataType: string
+		lineageTag: f3376cb6-9952-45eb-8835-ad3622d7790c
+		summarizeBy: none
+		sourceColumn: situacao_pedido
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_safra
+		dataType: string
+		lineageTag: a7581135-38e5-4b86-a4fc-43b1c05d460e
+		summarizeBy: none
+		sourceColumn: id_safra
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cenario
+		dataType: int64
+		formatString: 0
+		lineageTag: f8866290-cc2e-4e19-9e4f-b1b5c575c98a
+		summarizeBy: sum
+		sourceColumn: id_cenario
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_data
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f95766d8-3331-4078-b840-ad4c33bb031a
+		summarizeBy: none
+		sourceColumn: id_data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_emissao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 069e4eda-88c2-4bfe-92a7-fd5c5790f620
+		summarizeBy: none
+		sourceColumn: dt_emissao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_segmento
+		dataType: double
+		formatString: 0
+		lineageTag: 30fcea95-2302-4ce1-83e2-36518713f956
+		summarizeBy: sum
+		sourceColumn: id_segmento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_mix
+		dataType: double
+		lineageTag: 477146a5-7fa6-4e20-891c-03382f86a19d
+		summarizeBy: sum
+		sourceColumn: id_mix
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column familia_com
+		dataType: string
+		lineageTag: daa891c7-7290-4b30-8111-f6d6cde294b3
+		summarizeBy: none
+		sourceColumn: familia_com
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column referencia
+		dataType: string
+		lineageTag: adf96f34-b91a-425d-afd1-be7922aabd09
+		summarizeBy: none
+		sourceColumn: referencia
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ft_qtde
+		dataType: double
+		lineageTag: 3f6ea638-fa6b-4501-8193-e5f2f5306e88
+		summarizeBy: sum
+		sourceColumn: ft_qtde
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ft_valor
+		dataType: double
+		lineageTag: 24567547-9e83-47b4-b182-f63e3f870c54
+		summarizeBy: sum
+		sourceColumn: ft_valor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ft_valor_combinado
+		dataType: double
+		lineageTag: cc14bbf9-0f58-4f73-87bf-5640305c5370
+		summarizeBy: sum
+		sourceColumn: ft_valor_combinado
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ft_custo_gerencial_total
+		dataType: double
+		lineageTag: 41936555-1d60-4b13-b3ba-151307acb13f
+		summarizeBy: sum
+		sourceColumn: ft_custo_gerencial_total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PEDIDO
+		dataType: string
+		lineageTag: 740d2801-4678-4d02-83c8-c7d83db58cf3
+		summarizeBy: none
+		sourceColumn: PEDIDO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ft_qtde_aj
+		dataType: double
+		lineageTag: 1431f124-aca0-4176-8df7-4b3b52f689ee
+		summarizeBy: sum
+		sourceColumn: ft_qtde_aj
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dt_vcto
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 651b1281-d734-4b54-8bfc-a543e3a3075f
+		summarizeBy: none
+		sourceColumn: dt_vcto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_planejamento
+		dataType: string
+		lineageTag: bebb3cc9-98f9-4c06-b9ee-c708896cc01c
+		summarizeBy: none
+		sourceColumn: id_planejamento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_ped_origem_dts
+		dataType: string
+		lineageTag: b2032223-274e-4728-87b8-675cd4cd5a7a
+		summarizeBy: none
+		sourceColumn: id_ped_origem_dts
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem
+		dataType: string
+		lineageTag: 047b2fa9-1909-4b49-9ec0-da3936ca90f7
+		summarizeBy: none
+		sourceColumn: origem
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_produto
+		dataType: string
+		lineageTag: 9309ef80-8e22-4d63-8e50-540615286df4
+		summarizeBy: none
+		sourceColumn: cod_produto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_venda_aj
+		dataType: string
+		lineageTag: c94fae53-8d54-4bf7-9e90-05687e2dfbb2
+		summarizeBy: none
+		sourceColumn: tipo_venda_aj
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column istroca
+		dataType: string
+		lineageTag: 01d5e71a-3798-4a81-896b-98c1bc5533a2
+		summarizeBy: none
+		sourceColumn: istroca
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_pedido
+		dataType: string
+		lineageTag: a38317a7-6696-4175-bc3b-ec7280e6e36a
+		summarizeBy: none
+		sourceColumn: status_pedido
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column surrogate_id_item_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 32a13442-1a56-49f7-b39b-c59ee28f2c59
+		summarizeBy: none
+		sourceColumn: surrogate_id_item_ref
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_pedido
+		dataType: string
+		lineageTag: 56d4e910-a589-409c-9424-a580a580ceea
+		summarizeBy: none
+		sourceColumn: tipo_pedido
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_documento
+		dataType: string
+		lineageTag: 4e64a247-fb6a-4f78-80e6-51e4974c48d1
+		summarizeBy: none
+		sourceColumn: tipo_documento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao_credito_resumo
+		dataType: string
+		lineageTag: 77a70250-247e-4d3f-b73b-b023f538fc53
+		summarizeBy: none
+		sourceColumn: situacao_credito_resumo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column endofMonth_vw_ped =
+			IF (
+			    CONCATENATE (
+			        YEAR (
+			            TODAY ()
+			        ),
+			        MONTH (
+			            TODAY ()
+			        )
+			    )
+			        = CONCATENATE (
+			            YEAR ( vw_fat_diario_pedidos[id_data] ),
+			            MONTH ( vw_fat_diario_pedidos[id_data] )
+			        ),
+			    BLANK (),
+			    EOMONTH (
+			        vw_fat_diario_pedidos[id_data],
+			        -1
+			    )
+			)
+		formatString: General Date
+		lineageTag: 53aea8c9-2f26-4433-a66a-00ee4c33ecd8
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ft_imposto
+		dataType: double
+		lineageTag: 109c700b-ac56-498b-917e-46286d1c8ffe
+		summarizeBy: sum
+		sourceColumn: ft_imposto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column serie
+		dataType: string
+		lineageTag: 43a273b7-25f8-42d2-8db3-7b6ba082ef24
+		summarizeBy: none
+		sourceColumn: serie
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_vendedor_new
+		dataType: string
+		lineageTag: 5958414e-e7aa-4832-ad2a-7eee73f8b0f7
+		summarizeBy: none
+		sourceColumn: id_vendedor_new
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column taxa_aplicacao
+		dataType: double
+		lineageTag: 96455971-b371-417d-85e2-1cba95f2e624
+		summarizeBy: sum
+		sourceColumn: taxa_aplicacao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column área_trat_pedidos = IFERROR(vw_fat_diario_pedidos[ft_qtde] / calculate('MEDIDAS'[DOSE],vw_fat_diario_pedidos[cod_produto]),vw_fat_diario_pedidos[ft_qtde])
+		formatString: 0.000
+		lineageTag: 9160dac4-94bd-49dc-a94a-aee6179b17cb
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano_Emissao
+		dataType: int64
+		formatString: 0
+		lineageTag: ac57e9cd-9fd6-4a66-8fc4-904b2bc53d9f
+		summarizeBy: sum
+		sourceColumn: Ano_Emissao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano_Movimento
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b29a8f6-7d85-4892-8704-9ad653007ccb
+		summarizeBy: sum
+		sourceColumn: Ano_Movimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origem_Pedido
+		dataType: string
+		lineageTag: 63b567b3-07a9-4de1-bc7b-e10120b110eb
+		summarizeBy: none
+		sourceColumn: Origem_Pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoMovimento
+		dataType: string
+		lineageTag: 4e0af75d-4862-4d47-9fb2-a271b819ae91
+		summarizeBy: none
+		sourceColumn: TipoMovimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_condicao_pagamento
+		dataType: string
+		lineageTag: 1ae12b81-5f56-47df-a511-d68ac0985876
+		summarizeBy: none
+		sourceColumn: cod_condicao_pagamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_centro_lucro
+		dataType: string
+		lineageTag: f94f0bf8-1ced-486e-a852-165e2a1e7c67
+		summarizeBy: none
+		sourceColumn: id_centro_lucro
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_fat_diario_pedidos-8d8cbb1f-41ed-4629-9df9-d65832196942 = m
+		mode: import
+		queryGroup: DataBases\CO
+		source =
+				let
+				    Origem = Sql.Database("sqlbicc", "Controladoria", [Query="SELECT#(lf)tipo_venda, tipo_venda_aj, id_contrato, id_pedido, id_ped_origem, id_planejamento, vw.id_ped_origem_dts, id_est, id_filial#(lf),id_emitente, id_vendedor, id_vendedor_new, id_doc, serie, situacao_credito, situacao_pedido, id_safra, id_cenario, id_data#(lf),dt_emissao, dt_vcto, id_segmento, id_mix, familia_com, vw.cod_produto, referencia, vw.ft_qtde, ft_qtde_aj, ft_valor#(lf),ft_valor_combinado, ft_custo_gerencial_total, vw.origem, istroca, status_pedido, vw.surrogate_id_item_ref, tipo_pedido#(lf)-- ,case#(lf)-- #(tab)when TIPO_CONTRATO_AJ = 'ZRFT' then 'Refat. Ctr. VF TCP'#(lf)-- #(tab)when TIPO_CONTRATO_AJ = 'ZRFC' then#(tab)'Refat. Vda Futura'#(lf)--  else tipo_pedido#(lf)--  end as tipo_pedido#(lf),case#(lf)#(tab)when condicao_pagamento = 'Pagamento antecipado'  then 'Z001'#(lf)#(tab)when condicao_pagamento = 'Pagamento à Vista'     then 'Z002'#(lf)#(tab)when condicao_pagamento = 'Pagamento Curto Prazo' then 'Z003'#(lf)#(tab)when condicao_pagamento = 'Pagamento a prazo'#(tab)  then 'Z004'#(lf)#(tab)when condicao_pagamento = '10 dias'#(tab)#(tab)#(tab)#(tab)  then 'Z006'#(lf)#(tab)when condicao_pagamento = '30 dias'#(tab)#(tab)#(tab)#(tab)  then 'Z009'#(lf)#(tab)when condicao_pagamento = '90 dias'#(tab)#(tab)#(tab)#(tab)  then 'Z013'#(lf)#(tab)when condicao_pagamento = '30/60/90 dias'#(tab)#(tab)  then 'Z015'#(lf)#(tab)when vw.ORIGEM in('DTS','CORTE_CARGA_DTS')#(tab)#(tab)  then 'DTS'#(lf) end as cod_condicao_pagamento#(lf),tipo_documento#(lf),case#(lf)#(tab)when GRUPO_MIX = 'BIOLOGICOS' then 'IN100009'#(lf)#(tab)else id_centro_lucro#(lf) end as id_centro_lucro#(lf),ft_imposto, taxa_aplicacao#(lf),CASE#(lf)#(tab)WHEN vw.serie IN ('DIT','CAN','PED') THEN 'Emissao'#(lf)#(tab)WHEN vw.serie = '11'#(tab)#(tab)#(tab)#(tab) THEN 'Aplicacao'#(lf)#(tab)ELSE null#(lf)END AS TipoMovimento#(lf)#(lf)FROM vw_fat_diario_pedidos vw#(lf)#(lf)left join Datawarehouse.dbo.DIM_ITEM_REFERENCIA dir#(lf)#(tab)on vw.SURROGATE_ID_ITEM_REF = dir.SURROGATE_ID_ITEM_REF#(lf)#(lf)-- left join (#(lf)-- #(tab)#(tab)#(tab)select distinct#(lf)-- #(tab)#(tab)#(tab) NUMERO_CONTRATO#(lf)-- #(tab)#(tab)#(tab),TIPO_CONTRATO#(lf)-- #(tab)#(tab)#(tab),NUMERO_PLANEJAMENTO#(lf)-- #(tab)#(tab)#(tab),case#(lf)-- #(tab)#(tab)#(tab)#(tab)when TIPO_CONTRATO = 'ZVFT' then 'ZRFT'#(lf)-- #(tab)#(tab)#(tab)#(tab)when TIPO_CONTRATO = 'ZVFC' then 'ZRFC'#(lf)-- #(tab)#(tab)#(tab) end as TIPO_CONTRATO_AJ#(lf)#(tab)#(tab)#(tab)#(lf)-- #(tab)#(tab)#(tab)from Datawarehouse.dbo.FATO_FATURAMENTO a#(lf)-- #(tab)#(tab)#(tab)where origem = 'SAP'#(lf)-- #(tab)#(tab)#(tab)and movimento_contabil = 'NAO'#(lf)-- #(tab)#(tab)#(tab)and left(numero_planejamento,3) = '004'#(lf)-- #(tab)#(tab)#(tab)and tipo_contrato <> 'ZRFT'#(lf)-- #(tab)#(tab)#(tab)) ff#(lf)-- #(tab)on id_ped_origem_dts = NUMERO_CONTRATO#(lf)#(lf)WHERE#(lf)#(tab)dt_emissao >= '2022-01-01'#(lf)and not (dir.CENTRO_LUCRO = 'IN100006' and (DESC_ITEM_SAN like '%PLANO%' or DESC_ITEM_SAN like '%BELAPRECIS%'))#(lf)and ID_ITEM not in('000000000002509522','000000000002503023','000000000002503024','000000000002502731','000000000002503411')"]),
+				    #"Renamed Columns" = Table.RenameColumns(Origem,{{"id_contrato", "PEDIDO"}}),
+				    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "Custom", each if [situacao_credito] = "Não aprovado" then "Não Aprovado" else "Aprovado"),
+				    #"Ano Inserido" = Table.AddColumn(#"Added Custom", "Ano", each Date.Year([dt_emissao]), Int64.Type),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Ano Inserido",{{"Ano", "Ano_Emissao"}}),
+				    #"Ano Inserido1" = Table.AddColumn(#"Colunas Renomeadas", "Ano", each Date.Year([id_data]), Int64.Type),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Ano Inserido1",{{"Ano", "Ano_Movimento"}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Colunas Renomeadas1", "Origem_Pedido", each if [Ano_Emissao] = [Ano_Movimento] then "Atual" else "Antigo"),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada",{{"Origem_Pedido", type text}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Tipo Alterado1",{{"Custom", "situacao_credito_resumo"}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Renamed Columns1", {"cod_produto"}, d_produtos, {"chave_item"}, "d_produtos", JoinKind.LeftOuter),
+				    #"d_produtos Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "d_produtos", {"centro_de_lucro"}, {"d_produtos.centro_de_lucro"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"d_produtos Expandido",{"id_centro_lucro"}),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Colunas Removidas",{{"d_produtos.centro_de_lucro", "id_centro_lucro"}})
+				in
+				    #"Colunas Renomeadas2"
+
+	annotation PBI_QueryRelationships = {"columnCount":49,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/vw_fat_diario_pedidos/Origem.{tipo_venda,0}","Section1/vw_fat_diario_pedidos/Origem.{tipo_venda_aj,1}","Section1/vw_fat_diario_pedidos/Origem.{id_contrato,2}","Section1/vw_fat_diario_pedidos/Origem.{id_pedido,3}","Section1/vw_fat_diario_pedidos/Origem.{id_ped_origem,4}","Section1/vw_fat_diario_pedidos/Origem.{id_planejamento,5}","Section1/vw_fat_diario_pedidos/Origem.{id_ped_origem_dts,6}","Section1/vw_fat_diario_pedidos/Origem.{id_est,7}","Section1/vw_fat_diario_pedidos/Origem.{id_filial,8}","Section1/vw_fat_diario_pedidos/Origem.{id_emitente,9}","Section1/vw_fat_diario_pedidos/Origem.{id_vendedor,10}","Section1/vw_fat_diario_pedidos/Origem.{id_vendedor_new,11}","Section1/vw_fat_diario_pedidos/Origem.{id_doc,12}","Section1/vw_fat_diario_pedidos/Origem.{serie,13}","Section1/vw_fat_diario_pedidos/Origem.{natureza,14}","Section1/vw_fat_diario_pedidos/Origem.{situacao_credito,15}","Section1/vw_fat_diario_pedidos/Origem.{situacao_pedido,16}","Section1/vw_fat_diario_pedidos/Origem.{id_safra,17}","Section1/vw_fat_diario_pedidos/Origem.{id_cenario,18}","Section1/vw_fat_diario_pedidos/Origem.{id_data,19}","Section1/vw_fat_diario_pedidos/Origem.{dt_emissao,20}","Section1/vw_fat_diario_pedidos/Origem.{dt_vcto,21}","Section1/vw_fat_diario_pedidos/Origem.{cidade_entrega,22}","Section1/vw_fat_diario_pedidos/Origem.{uf_entrega,23}","Section1/vw_fat_diario_pedidos/Origem.{id_segmento,24}","Section1/vw_fat_diario_pedidos/Origem.{id_mix,25}","Section1/vw_fat_diario_pedidos/Origem.{id_centro_lucro,26}","Section1/vw_fat_diario_pedidos/Origem.{id_familia,27}","Section1/vw_fat_diario_pedidos/Origem.{familia_com,28}","Section1/vw_fat_diario_pedidos/Origem.{cod_produto,29}","Section1/vw_fat_diario_pedidos/Origem.{referencia,30}","Section1/vw_fat_diario_pedidos/Origem.{ft_qtde,31}","Section1/vw_fat_diario_pedidos/Origem.{ft_qtde_aj,32}","Section1/vw_fat_diario_pedidos/Origem.{ft_valor,33}","Section1/vw_fat_diario_pedidos/Origem.{ft_valor_combinado,34}","Section1/vw_fat_diario_pedidos/Origem.{ft_custo_gerencial,35}","Section1/vw_fat_diario_pedidos/Origem.{ft_frete_gerencial,36}","Section1/vw_fat_diario_pedidos/Origem.{ft_custo_gerencial_total,37}","Section1/vw_fat_diario_pedidos/Origem.{origem_custo,38}","Section1/vw_fat_diario_pedidos/Origem.{iscustogerencial,39}","Section1/vw_fat_diario_pedidos/Origem.{origem,40}","Section1/vw_fat_diario_pedidos/Origem.{numero_ordem,41}","Section1/vw_fat_diario_pedidos/Origem.{istroca,42}","Section1/vw_fat_diario_pedidos/Origem.{status_pedido,43}","Section1/vw_fat_diario_pedidos/Origem.{surrogate_id_item_ref,44}","Section1/vw_fat_diario_pedidos/Origem.{tipo_pedido,45}","Section1/vw_fat_diario_pedidos/Origem.{tipo_documento,46}","Section1/vw_fat_diario_pedidos/Origem.{condicao_pagamento,47}","Section1/vw_fat_diario_pedidos/Added Custom.{Custom,48}"],"ColumnCount":49,"KeyColumnNames":[],"ColumnIdentities":["Section1/vw_fat_diario_pedidos/Origem.{tipo_venda,0}","Section1/vw_fat_diario_pedidos/Origem.{tipo_venda_aj,1}","Section1/vw_fat_diario_pedidos/Origem.{id_contrato,2}","Section1/vw_fat_diario_pedidos/Origem.{id_pedido,3}","Section1/vw_fat_diario_pedidos/Origem.{id_ped_origem,4}","Section1/vw_fat_diario_pedidos/Origem.{id_planejamento,5}","Section1/vw_fat_diario_pedidos/Origem.{id_ped_origem_dts,6}","Section1/vw_fat_diario_pedidos/Origem.{id_est,7}","Section1/vw_fat_diario_pedidos/Origem.{id_filial,8}","Section1/vw_fat_diario_pedidos/Origem.{id_emitente,9}","Section1/vw_fat_diario_pedidos/Origem.{id_vendedor,10}","Section1/vw_fat_diario_pedidos/Origem.{id_vendedor_new,11}","Section1/vw_fat_diario_pedidos/Origem.{id_doc,12}","Section1/vw_fat_diario_pedidos/Origem.{serie,13}","Section1/vw_fat_diario_pedidos/Origem.{natureza,14}","Section1/vw_fat_diario_pedidos/Origem.{situacao_credito,15}","Section1/vw_fat_diario_pedidos/Origem.{situacao_pedido,16}","Section1/vw_fat_diario_pedidos/Origem.{id_safra,17}","Section1/vw_fat_diario_pedidos/Origem.{id_cenario,18}","Section1/vw_fat_diario_pedidos/Origem.{id_data,19}","Section1/vw_fat_diario_pedidos/Origem.{dt_emissao,20}","Section1/vw_fat_diario_pedidos/Origem.{dt_vcto,21}","Section1/vw_fat_diario_pedidos/Origem.{cidade_entrega,22}","Section1/vw_fat_diario_pedidos/Origem.{uf_entrega,23}","Section1/vw_fat_diario_pedidos/Origem.{id_segmento,24}","Section1/vw_fat_diario_pedidos/Origem.{id_mix,25}","Section1/vw_fat_diario_pedidos/Origem.{id_centro_lucro,26}","Section1/vw_fat_diario_pedidos/Origem.{id_familia,27}","Section1/vw_fat_diario_pedidos/Origem.{familia_com,28}","Section1/vw_fat_diario_pedidos/Origem.{cod_produto,29}","Section1/vw_fat_diario_pedidos/Origem.{referencia,30}","Section1/vw_fat_diario_pedidos/Origem.{ft_qtde,31}","Section1/vw_fat_diario_pedidos/Origem.{ft_qtde_aj,32}","Section1/vw_fat_diario_pedidos/Origem.{ft_valor,33}","Section1/vw_fat_diario_pedidos/Origem.{ft_valor_combinado,34}","Section1/vw_fat_diario_pedidos/Origem.{ft_custo_gerencial,35}","Section1/vw_fat_diario_pedidos/Origem.{ft_frete_gerencial,36}","Section1/vw_fat_diario_pedidos/Origem.{ft_custo_gerencial_total,37}","Section1/vw_fat_diario_pedidos/Origem.{origem_custo,38}","Section1/vw_fat_diario_pedidos/Origem.{iscustogerencial,39}","Section1/vw_fat_diario_pedidos/Origem.{origem,40}","Section1/vw_fat_diario_pedidos/Origem.{numero_ordem,41}","Section1/vw_fat_diario_pedidos/Origem.{istroca,42}","Section1/vw_fat_diario_pedidos/Origem.{status_pedido,43}","Section1/vw_fat_diario_pedidos/Origem.{surrogate_id_item_ref,44}","Section1/vw_fat_diario_pedidos/Origem.{tipo_pedido,45}","Section1/vw_fat_diario_pedidos/Origem.{tipo_documento,46}","Section1/vw_fat_diario_pedidos/Origem.{condicao_pagamento,47}","Section1/vw_fat_diario_pedidos/Added Custom.{Custom,48}"],"RelationshipInfo":[]}
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,437 @@
+table f_expenses_belag
+	lineageTag: a678cc82-1f1d-4cfe-8fd4-3c559c1864be
+
+	measure total_value_f_expenses =
+			VAR VALOR =
+			ROUND(
+			CALCULATE(-SUM('f_expenses_belag'[ft_valor]),
+			    FILTER('f_expenses_belag','f_expenses_belag'[origem] = "REALIZADO_DTS"||'f_expenses_belag'[origem] = "REALIZADO_SAP"||'f_expenses_belag'[origem] = "AJUSTE"),
+			    FILTER('f_expenses_belag','f_expenses_belag'[Considera?] = "CONSIDERAR"),
+			    FILTER('d_segmento_aj_bu',d_segmento_aj_bu[name_bu] = "INPUTS"),
+			    FILTER('f_expenses_belag',f_expenses_belag[id_cenario] = "1")
+			)
+			,2)
+			RETURN
+			IF(VALOR = 0,BLANK(),VALOR)
+		formatString: #,0
+		lineageTag: c9be2b4e-c1f0-4fe7-833a-8c7eff0b72f3
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure M_Liquida = [MARGEM_BRUTA_ATUAL]+[total_value_expenses_II]
+		formatString: #,0
+		lineageTag: 821dd944-402d-4e84-a7f9-2c57cd05b5b0
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '% M.Liquida' = DIVIDE(([MARGEM_BRUTA_ATUAL]+[total_value_expenses_II]),[VALOR ATUAL],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c73da46e-d3a0-457b-865e-a9acde77ea6d
+
+	measure 'Quartil Margem (Percentil)' = ```
+			
+			VAR MargemAtual = [% M.Liquida]
+			
+			VAR P25 = 
+			PERCENTILEX.INC(
+			    ALL(d_filial[filial_agrupada]),
+			    [% M.Liquida],
+			    0.25
+			)
+			
+			VAR P50 = 
+			PERCENTILEX.INC(
+			    ALL(d_filial[filial_agrupada]),
+			    [% M.Liquida],
+			    0.50
+			)
+			
+			VAR P75 = 
+			PERCENTILEX.INC(
+			    ALL(d_filial[filial_agrupada]),
+			    [% M.Liquida],
+			    0.75
+			)
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    MargemAtual >= P75, "Q1 ↑",
+			    MargemAtual >= P50, "Q2",
+			    MargemAtual >= P25, "Q3",
+			    "Q4 ↓"
+			)
+			```
+		lineageTag: 7ccf4d47-ae1a-4b18-bf5c-fc4d54009e6e
+
+	measure budget_expenses_in =
+			
+			CALCULATE(
+			    SUM('f_expenses_belag'[ft_valor]),
+			        FILTER('f_expenses_belag','f_expenses_belag'[id_cenario]="2"),
+			        FILTER('f_expenses_belag','f_expenses_belag'[COD_SEGMENTO_AJ]=1),
+			        FILTER('f_expenses_belag','f_expenses_belag'[Considera?] = "CONSIDERAR")
+			    )
+		formatString: #,0
+		lineageTag: 9c377abf-1210-4836-b256-6b28e1c028e0
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'M.Liquida_Budget' = f_expenses_belag[budget_expenses_in]+[sum_ft_meta_consultor]
+		formatString: #,0
+		lineageTag: 5fb63b62-5919-4bd3-8300-5c27fdf636eb
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '% M.Liquida_Budget' = DIVIDE([M.Liquida_Budget],[sum_ft_meta_consultor_receita],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 65617221-4b58-4014-8359-1677337283f0
+
+	measure despesas_ano_anterior_analitico =
+			CALCULATE (
+			    [total_value_f_expenses],
+			    SAMEPERIODLASTYEAR ( d_data[PERÍODO] )
+			)
+		formatString: #,0
+		lineageTag: 1eb1398b-a194-4ed8-86c3-21d3605b226d
+
+	measure 'M.Liquida_Ano_Anterior' = [despesas_ano_anterior_analitico]+[margem_bruta_ano_anterior_aplicado]
+		formatString: #,0
+		lineageTag: 10518b6d-d88f-41ea-b2ad-86b7ad4f56a6
+
+	measure '% M.Liquida_Ano_Anterior' = DIVIDE([M.Liquida_Ano_Anterior],[receita_líquida_analitico_ano_anterior],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e728c31d-dd30-46e9-b110-48bc793f67ad
+
+	measure SG&A = CALCULATE([total_value_expenses_II],d_accounts[CLASS_NVI_EN]="SG&A")
+		formatString: #,0
+		lineageTag: 12308b27-943a-4b69-850e-1fe98fd7ac6a
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure D&A = CALCULATE([total_value_expenses_II],d_accounts[CLASS_NVI_EN]="D&A")
+		formatString: #,0
+		lineageTag: 9f4ecb1a-6a23-4c7d-8d64-a1a3c4bc30fc
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure OI&E = CALCULATE([total_value_expenses_II],d_accounts[CLASS_NVI_EN]="OI&E")
+		formatString: #,0
+		lineageTag: 49f3fb05-61fe-4987-a93a-01f7dfdd7d16
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column cod_empresa
+		dataType: string
+		lineageTag: cdf02116-ce39-4ec6-95ac-216d6c4e66be
+		summarizeBy: none
+		sourceColumn: cod_empresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_filial
+		dataType: string
+		lineageTag: b239d4a3-3c10-4f72-9db5-c76febcbf470
+		summarizeBy: none
+		sourceColumn: id_filial
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_divisao
+		dataType: string
+		lineageTag: 84701985-a955-49f6-9f45-60b0a7cb9a58
+		summarizeBy: none
+		sourceColumn: id_divisao
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_centro_lucro
+		dataType: string
+		lineageTag: 15d92400-b950-479a-8cf7-e005d7fdc0a2
+		summarizeBy: none
+		sourceColumn: id_centro_lucro
+
+		annotation SummarizationSetBy = Automatic
+
+	column surrogate_id_cta_ctbl
+		dataType: string
+		lineageTag: 76b28981-7fe7-4214-b612-37e6c56c97a1
+		summarizeBy: none
+		sourceColumn: surrogate_id_cta_ctbl
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cta_ctbl
+		dataType: int64
+		formatString: 0
+		lineageTag: 0564d6bd-b98b-49d7-96ab-b2d4b2adfa64
+		summarizeBy: none
+		sourceColumn: id_cta_ctbl
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_visao
+		dataType: string
+		lineageTag: 35d4502c-64b1-4b0b-9eda-488f1796c2d7
+		summarizeBy: none
+		sourceColumn: id_visao
+
+		annotation SummarizationSetBy = Automatic
+
+	column surrogate_id_c_custo
+		dataType: string
+		lineageTag: 4e6ce902-1afb-4b4a-8ab7-1813d7227996
+		summarizeBy: none
+		sourceColumn: surrogate_id_c_custo
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_c_custo_sap
+		dataType: string
+		lineageTag: 7c394a66-69e5-4cd7-a0cc-801ee64e4ebf
+		summarizeBy: none
+		sourceColumn: id_c_custo_sap
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_emitente
+		dataType: string
+		lineageTag: f015587d-1cc7-4055-86f0-fea94ea51c40
+		summarizeBy: none
+		sourceColumn: id_emitente
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a64c1b20-27ce-432a-97f9-56531179aaf1
+		summarizeBy: none
+		sourceColumn: id_data
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ft_valor
+		dataType: double
+		lineageTag: 6672e88e-5608-482a-9bb2-f3a016db56fb
+		summarizeBy: sum
+		sourceColumn: ft_valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column historico
+		dataType: string
+		lineageTag: 59d9e01f-62be-4e21-b5d9-8b6fe9cc6b16
+		summarizeBy: none
+		sourceColumn: historico
+
+		annotation SummarizationSetBy = Automatic
+
+	column modulo
+		dataType: string
+		lineageTag: 8b9c1e53-bb2b-4d29-9ef0-002e2c29785f
+		summarizeBy: none
+		sourceColumn: modulo
+
+		annotation SummarizationSetBy = Automatic
+
+	column especie
+		dataType: string
+		lineageTag: eb89737f-645a-4322-875b-3a212a730009
+		summarizeBy: none
+		sourceColumn: especie
+
+		annotation SummarizationSetBy = Automatic
+
+	column deposito
+		dataType: string
+		lineageTag: d63161bf-baa1-452b-8d13-eb78e3cc4dd9
+		summarizeBy: none
+		sourceColumn: deposito
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_segmento
+		dataType: double
+		formatString: 0
+		lineageTag: 08bef9ce-02f6-432e-89cc-7c7e2be0cc1c
+		summarizeBy: sum
+		sourceColumn: id_segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_mix
+		dataType: double
+		formatString: 0
+		lineageTag: 552ec576-f536-4d15-a684-3008e148c702
+		summarizeBy: sum
+		sourceColumn: id_mix
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cenario
+		dataType: string
+		lineageTag: e904b9d9-ceac-44c7-938d-1cce5515a55d
+		summarizeBy: none
+		sourceColumn: id_cenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordem_interna
+		dataType: string
+		lineageTag: bb1baefb-119b-46ce-9ac7-23bddb7045d0
+		summarizeBy: none
+		sourceColumn: ordem_interna
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordem_origem
+		dataType: string
+		lineageTag: db6bcc09-71d8-40d9-bfe1-acf8f95b11d9
+		summarizeBy: none
+		sourceColumn: ordem_origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_doc
+		dataType: string
+		lineageTag: 42e5ad54-5f56-4961-861d-751e1ce7ef9d
+		summarizeBy: none
+		sourceColumn: id_doc
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem
+		dataType: string
+		lineageTag: de265e08-c074-4751-9d7c-982179341e4f
+		summarizeBy: none
+		sourceColumn: origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pedido
+		dataType: string
+		lineageTag: 3a3bf029-b55c-4cc8-b13a-a86daca7ecca
+		summarizeBy: none
+		sourceColumn: Pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column comentarios_pedido
+		dataType: string
+		lineageTag: 75e0ad6e-c549-4437-ac42-91787e079a9d
+		summarizeBy: none
+		sourceColumn: comentarios_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column seq_doc
+		dataType: string
+		lineageTag: 9c164cbb-c2c0-4e60-9b90-92d99140bf54
+		summarizeBy: none
+		sourceColumn: seq_doc
+
+		annotation SummarizationSetBy = Automatic
+
+	column centro_custo_ordem
+		dataType: string
+		lineageTag: ebc9df1e-b9e5-4572-a410-7e2c4c9c9bab
+		summarizeBy: none
+		sourceColumn: centro_custo_ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_lancto
+		dataType: string
+		lineageTag: c505b0b1-00ac-4cd9-bf3f-70d859984b75
+		summarizeBy: none
+		sourceColumn: tipo_lancto
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_solicitacao
+		dataType: string
+		lineageTag: d7325f54-c2a6-4808-bc01-7f8109eaaaf6
+		summarizeBy: none
+		sourceColumn: num_solicitacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column CRIADO_POR
+		dataType: string
+		lineageTag: f3ba1dce-2d04-494f-8a8a-ac52ae7e4e49
+		summarizeBy: none
+		sourceColumn: CRIADO_POR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Considera? =
+			VAR BU = RELATED('d_segmento_aj_bu'[name_bu])
+			Return
+			IF(BU="GRAINS",RELATED('d_accounts'[VISAO_DESP_FILIAL_GR]),
+			IF(BU="INPUTS",RELATED('d_accounts'[VISAO_DESP_FILIAL_IN]),
+			IF(BU="CORPORATE","CONSIDERAR",
+			"N/A")))
+		lineageTag: 8ff76cc4-543c-4d57-96d9-53d19685a6be
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHAVE_CTA_SEG = 'f_expenses_belag'[id_cta_ctbl]&"_"&'f_expenses_belag'[id_segmento]
+		lineageTag: 22c0425a-16da-489f-9c14-2e99fdd83df3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_c_custo_sap_aj = IF(AND('f_expenses_belag'[id_c_custo_sap]="ORDEM INTERNA",LEFT('f_expenses_belag'[ordem_interna],1)="B"),'f_expenses_belag'[ordem_interna],'f_expenses_belag'[id_c_custo_sap])
+		lineageTag: 390ba991-3909-4ae2-b9c8-94c0f7ef33b8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_SEGMENTO_AJ = ```
+			
+			VAR SEG_CTA   = RELATED('1501_d_cta_bu'[BU AJUSTADA])
+			VAR SEG_CC    = RELATED('1502_d_cnt_cst_bu'[BU AJUSTADA])
+			VAR SEG_LCT   = IF(ISBLANK('f_expenses_belag'[id_segmento]),11,'f_expenses_belag'[id_segmento])
+			VAR CLASS_NVI = RELATED('d_accounts'[CLASS_NVI_EN]) 
+			RETURN
+			IF('f_expenses_belag'[id_cta_ctbl]=610104001||'f_expenses_belag'[id_cta_ctbl]=610104011,'f_expenses_belag'[id_segmento], --regra especifica para frete interno devido a ajustes de conta 14/04/2026
+			    IF(CLASS_NVI="NET FINANCIAL RESULT",11,
+				    IF((   CLASS_NVI="SG&A"
+			             ||CLASS_NVI="OI&E"
+			            ||CLASS_NVI="D&A")=TRUE(),
+					    IF(SEG_CC<> BLANK(),SEG_CC,
+						    IF(SEG_CTA <> BLANK(),SEG_CTA,SEG_LCT)),
+						    SEG_LCT)))
+			```
+		lineageTag: b12b89a2-abdd-462b-a1e8-e8d0fa1f44b0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition f_expenses_belag = m
+		mode: import
+		queryGroup: DataBases\Despesas
+		source =
+				let
+				    Fonte = Sql.Database("sqlbicc", "Datawarehouse", [Query="WITH#(lf)#(tab)BASE_PED_EMIT AS (#(lf)#(tab)#(tab)#(tab)  SELECT DISTINCT FPC.NUMERO_PEDIDO   AS PEDIDO#(lf)#(tab)#(tab)#(tab)  #(tab)#(tab)#(tab)#(tab) ,FPC.COD_EMITENTE#(tab)  AS KEY_EMITENTE#(lf)#(tab)#(tab)#(tab)  FROM FATO_PEDIDO_COMPRA FPC#(lf)#(tab)#(tab)#(tab)  WHERE#(tab)   FPC.COD_EMPRESA = 1000#(lf)#(tab)#(tab)#(tab)  #(tab)   AND ISNUMERIC(FPC.COD_EMITENTE) = 1)#(lf)#(lf)SELECT  #(lf)#(tab) A.COD_EMPRESA#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS cod_empresa#(lf)#(tab),CASE#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I07607' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B027' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I07601' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B027' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I07606' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B027' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I07801' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B076' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I07802' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B076' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I07803' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B076' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I06401' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B085' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I06402' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B085' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I06403' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B085' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I10601' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B093' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I10602' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B093' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I10603' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B093' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B076' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B200' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B078' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B201' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B027' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B202' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B064' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B203' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B031' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B204' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B006' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B205' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B106' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B206' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_FILIAL = ''#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B001'#(lf)#(tab)#(tab)WHEN COD_FILIAL IS NULL#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B001'#(lf)#(tab)#(tab)WHEN COD_FILIAL = 'BO01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B001'#(lf)#(tab)#(tab)WHEN COD_FILIAL = 'B128'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B001'#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN IN ('10I07602','10I07603', '10I01106', '10I06106','10I12806','10I12906')#(tab)THEN 'B001'#(tab)#(tab)#(tab)#(tab)-- INCLUSÃO DE REGRA CONFORME E-MAIL LEANDRO Alterar Divisão centro de custo (24/05/2020). Alterado por: Guilherme de Almeida Gandin em 25/05/2020 // Adicionado os CCs '10I01106', '10I06106' (30/09/2020)#(lf)#(tab)#(tab)ELSE COD_FILIAL#(lf)#(tab)END#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)    AS id_filial#(lf)#(tab),CASE#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I07607' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B027' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I07601' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B027' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I07606' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B027' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I07801' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B076' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I07802' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B076' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I07803' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B076' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I06401' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B085' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I06402' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B085' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I06403' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B085' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I10601' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B093' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I10602' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B093' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN = '10I10603' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B093' --LANÇAMENTOS DE PROVISAO DO PERIODO DE 2026#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B076' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B200' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B078' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B201' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B027' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B202' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B064' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B203' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B031' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B204' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B006' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B205' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B106' AND DT_TRANSACAO >= '2026-07-01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B206' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = ''#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B001'#(lf)#(tab)#(tab)WHEN COD_DIVISAO IS NULL#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B001'#(lf)#(tab)#(tab)WHEN COD_FILIAL = 'BO01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B001'#(lf)#(tab)#(tab)WHEN COD_FILIAL = 'B128'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B001'#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN IN ('10I07602','10I07603', '10I01106', '10I06106','10I12806','10I12906')#(tab)THEN 'B001'#(tab)#(tab)#(tab)#(tab)-- INCLUSÃO DE REGRA CONFORME E-MAIL LEANDRO Alterar Divisão centro de custo (24/05/2020). Alterado por: Guilherme de Almeida Gandin em 25/05/2020 // Adicionado os CCs '10I01106', '10I06106' (30/09/2020)#(lf)#(tab)#(tab)ELSE COD_DIVISAO#(lf)#(tab)END#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)    AS id_divisao#(lf)#(tab),CASE #(lf)#(tab)#(tab)WHEN DF.regional IN ('PR NORTE','PR SUL','SÃO PAULO') AND LEFT(A.COD_CENTRO_LUCRO,2) = 'CO'#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'IN100099'#(tab)#(tab)-- INCLUSÃO DE REGRA, CONFORME E-MAIL BALECHE Ajuste Segmento BIs - Despesas (18/02/2021). Alterado por: Guilherme de Almeida Gandin em 19/02/2021#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN IN ('10COPS01','10COIT01','10COPG01','10COLD01','10COPN01','10COSP01','10COSU01') THEN 'IN100099'#(lf)#(tab) ELSE COD_CENTRO_LUCRO#(tab)END#(tab)AS#(tab)id_centro_lucro#(lf)#(tab),CASE #(lf)#(tab)#(tab)WHEN A.ORIGEM IN ('REALIZADO_DTS', 'ORCAMENTO_DESPESA_2018') THEN COD_CONTA_CONTABIL ++'1' #(lf)#(tab)#(tab)ELSE RIGHT(COD_CONTA_CONTABIL,9) #(lf)#(tab)END#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS surrogate_id_cta_ctbl#(lf)#(tab),CASE#(lf)#(tab)#(tab)WHEN RIGHT(COD_CONTA_CONTABIL,9) = 610104001 AND B.id_segmento_dts <> 1 THEN 610104011#(lf)#(tab)#(tab)ELSE RIGHT(COD_CONTA_CONTABIL,9)#(lf)#(tab) END#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS id_cta_ctbl#(lf)#(tab),CASE#(lf)#(tab)#(tab)WHEN B.id_segmento_dts = '2'#(tab)#(tab)#(tab)THEN#(tab)C.id_visao_graos#(lf)#(tab)#(tab)ELSE C.id_visao_insumos#(lf)#(tab)END#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS id_visao#(lf)#(tab),COD_CENTRO_CUSTO ++ '1'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS surrogate_id_c_custo#(lf)#(tab),COD_CENTRO_CUSTO_SAN#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS id_c_custo_sap#(lf)#(tab),IIF(DE1.ID_EMITENTE IS NULL,IIF(DE2.ID_EMITENTE IS NULL,LTRIM(A.COD_EMITENTE),DE2.ID_EMITENTE),DE1.ID_EMITENTE)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS id_emitente#(lf)#(tab),DT_TRANSACAO#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS id_data#(lf)#(tab),(VALOR_LANCTO)*-1#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS ft_valor#(lf)#(tab),HISTORICO#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS historico#(lf)#(tab),MODULO#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS modulo#(lf)#(tab),COD_ESPECIE#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS especie#(lf)#(tab),DEPOSITO#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS deposito#(lf)#(tab),CASE#(lf)#(tab)#(tab)WHEN COD_SEGMENTO = 99#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 11#(lf)#(tab)#(tab)WHEN COD_SEGMENTO = 0 AND LEFT(COD_CENTRO_LUCRO,2) = 'CM'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 1#(lf)#(tab)#(tab)WHEN DF.regional IN ('PR NORTE','PR SUL','SÃO PAULO') AND LEFT(A.COD_CENTRO_LUCRO,2) = 'CO'#(tab)#(tab)#(tab)#(tab)#(tab)THEN 1#(lf)#(tab)#(tab)-- Extorno da regra feita em 31/07/2023. Voltei ao que era antes INSUMOS (1). Solicitação feita por Tatiane e executada por Júlio em 07/08/2023#(lf)#(tab)#(tab)-- Substituida a regra onde todas as despesas que eram CO caiam em INSUMOS (1), passando a ser GRÃOS (2), solicitado por Renata e executada por Júlio em 31/07/2023#(lf)#(tab)#(tab)-- INCLUSÃO DE REGRA, CONFORME E-MAIL BALECHE Ajuste Segmento BIs - Despesas (18/02/2021). Alterado por: Guilherme de Almeida Gandin em 19/02/2021#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN IN ('10COPS01','10COIT01','10COPG01','10COLD01','10COPN01','10COSP01','10COSU01') THEN 1#(lf)#(tab)#(tab)ELSE B.id_segmento_dts#(tab)END#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS#(tab)id_segmento#(lf)#(tab),CASE #(lf)#(tab)#(tab)WHEN DF.regional IN ('PR NORTE','PR SUL','SÃO PAULO') AND LEFT(A.COD_CENTRO_LUCRO,2) = 'CO'#(tab)#(tab)#(tab)#(tab)    THEN 81#(tab)#(tab)#(tab)#(tab)#(tab)-- INCLUSÃO DE REGRA, CONFORME E-MAIL BALECHE Ajuste Segmento BIs - Despesas (18/02/2021). Alterado por: Guilherme de Almeida Gandin em 19/02/2021#(lf)#(tab)#(tab)WHEN COD_CENTRO_CUSTO_SAN IN ('10COPS01','10COIT01','10COPG01','10COLD01','10COPN01','10COSP01','10COSU01') THEN 81#(lf)#(tab) ELSE COD_GRUPO_MIX#(tab)END#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS#(tab)id_mix#(lf)#(tab),COD_CENARIO#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS id_cenario#(lf)#(tab),A.ORDEM_INTERNA#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS ordem_interna#(lf)#(tab),CASE #(lf)#(tab)#(tab)   WHEN A.ORDEM_FINAL <> '' AND A.ORDEM_INTERNA <> '' THEN A.ORDEM_INTERNA#(lf)#(tab)#(tab)   WHEN A.ORDEM_FINAL <> '' AND A.ORDEM_INTERNA = ''  THEN A.COLETOR_CUSTO_ORIGEM#(lf)#(tab)#(tab)   WHEN A.ORDEM_FINAL = ''#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)  THEN A.ORDEM_INTERNA#(lf)#(tab)   END#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS ordem_origem#(lf)#(tab),A.NUMERO_DOCUMENTO#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS id_doc#(lf)    ,A.ORIGEM#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS origem#(lf)    ,NUMERO_PEDIDO_COMPRA#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS Pedido#(lf)#(tab),COMENTARIOS_PEDIDO_COMPRA#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS comentarios_pedido#(lf)#(tab),SEQUENCIA_DOCUMENTO#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS seq_doc#(lf)#(tab),CASE #(lf)#(tab)        WHEN ORDEM_INTERNA <> ''#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN ORDEM_INTERNA#(tab)#(lf)#(tab)#(tab)#(tab)WHEN COLETOR_CUSTO_ORIGEM <> ''#(tab)#(tab)#(tab)#(tab)    THEN COLETOR_CUSTO_ORIGEM#(lf)#(tab)#(tab)#(tab)ELSE COD_CENTRO_CUSTO_SAN#(lf)#(tab) END#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS centro_custo_ordem#(lf)#(tab),CASE#(lf)#(tab)#(tab)#(tab)WHEN ORDEM_INTERNA <> ''#(tab)#(tab)AND TIPO_DOCUMENTO NOT IN ('AB','EB','SA','SB','YO','YQ')#(tab)#(tab)#(tab)THEN 'ORDEM INTERNA - LANC. ORIGINAL'#(lf)#(tab)#(tab)#(tab)WHEN COLETOR_CUSTO_ORIGEM <> ''#(tab)AND TIPO_DOCUMENTO IN ('AB','EB','SA','SB','YO','YQ') #(tab)#(tab)#(tab)#(tab)THEN 'ORDEM INTERNA - LANC. LIQUIDACAO'#(lf)#(tab)#(tab)#(tab)WHEN ORDEM_INTERNA <> ''#(tab)#(tab)AND TIPO_DOCUMENTO IN ('AB','EB','SA','SB','YO','YQ') #(tab)#(tab)#(tab)#(tab)THEN 'ORDEM INTERNA - LANC. MANUAL'#(lf)#(tab)#(tab)#(tab)WHEN ORDEM_INTERNA = ''#(tab)#(tab)#(tab)AND TIPO_DOCUMENTO IN ('AB','EB','SA','SB','YO','YQ')#(tab)#(tab)#(tab)#(tab)THEN 'LANÇAMENTO MANUAL'#(lf)#(tab)#(tab)#(tab)ELSE#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab) 'CENTRO CUSTO - DESPESAS'#(lf)#(tab)   END#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS tipo_lancto  #(lf)#(tab),NUMERO_DOCUMENTO_SOLICITACAO#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS num_solicitacao#(lf)#(tab),CRIADO_POR#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(lf)#(lf)FROM DataWarehouse.DBO.FATO_DESPESA A#(lf)LEFT JOIN Controladoria.DBO.d_c_lucro_sap#(tab)#(tab)#(tab) B   ON A.COD_CENTRO_LUCRO = B.id_centro_lucro#(lf)LEFT JOIN Controladoria.dbo.d_filial#(tab)#(tab)#(tab)#(tab) DF  ON A.COD_DIVISAO = DF.id_filial#(lf)LEFT JOIN BASE_PED_EMIT                              BP  ON A.NUMERO_PEDIDO_COMPRA = BP.PEDIDO#(lf)LEFT JOIN DIM_EMITENTE                               DE1 ON LTRIM(A.COD_EMITENTE)  = DE1.ID_EMITENTE  AND DE1.ORIGEM = 'SAP'#(lf)LEFT JOIN DIM_EMITENTE                               DE2 ON BP.KEY_EMITENTE#(tab)     = DE2.ID_EMITENTE    AND DE2.ORIGEM = 'SAP'#(lf)LEFT JOIN Controladoria.[prm].[DE_PARA_C_CONTABIL]   C#(tab) ON A.COD_CONTA_CONTABIL = C.COD_CONTA        AND C.cod_empresa IN ('1', '1000')#(lf)#(lf)WHERE   A.COD_EMPRESA IN ('1', '1000')#(lf)#(tab)AND YEAR(A.DT_TRANSACAO)+1 >= YEAR(GETDATE())-4#(lf)#(tab)AND A.VALOR_LANCTO <> 0#(lf)#(tab)AND A.COD_CENARIO IN (1)"]),
+				    #"Changed Type" = Table.TransformColumnTypes(Fonte,{{"id_cta_ctbl", Int64.Type}}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Changed Type",{{"id_filial", type text}, {"id_data", type date}, {"id_cenario", type text}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado2", each [id_cta_ctbl] <> 110405006),
+				    #"Consulta Acrescentada" = Table.Combine({#"Linhas Filtradas", f_expenses_budget})
+				in
+				    #"Consulta Acrescentada"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

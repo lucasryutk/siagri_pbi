@@ -1,0 +1,412 @@
+table d_conta_contabil_unificado
+	lineageTag: 780d0a0b-a27d-48b7-a5cf-1ebb4f942c70
+
+	column id_conta_contabil
+		dataType: double
+		formatString: 0
+		lineageTag: 58c95285-8072-4f43-827a-15f1e9517edf
+		summarizeBy: none
+		sourceColumn: id_conta_contabil
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column nome_conta_contabil
+		dataType: string
+		lineageTag: c0c881c7-f0bb-48c5-889c-00803f154174
+		summarizeBy: none
+		sourceColumn: nome_conta_contabil
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_visao_insumos
+		dataType: string
+		lineageTag: f567a30b-3b4b-4662-96b8-4ed8673562be
+		summarizeBy: none
+		sourceColumn: id_visao_insumos
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_visao_insumos
+		dataType: string
+		lineageTag: 900477af-8fc7-43fb-8636-ccbd0d0cc3e1
+		summarizeBy: none
+		sourceColumn: nome_visao_insumos
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_visao_graos
+		dataType: string
+		lineageTag: 192072b9-6d70-401f-9e4e-f99b06ec1892
+		summarizeBy: none
+		sourceColumn: id_visao_graos
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_visao_graos
+		dataType: string
+		lineageTag: 8fbe23de-0b23-4b3f-945b-b8395d4bf0e7
+		summarizeBy: none
+		sourceColumn: nome_visao_graos
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column class_contabilidade
+		dataType: string
+		lineageTag: 98567861-e68c-4b58-acab-590d74edf53d
+		summarizeBy: none
+		sourceColumn: class_contabilidade
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column entidade_gmd
+		dataType: string
+		lineageTag: 18ca511b-9448-43f3-a9d3-764c9ec7dca8
+		summarizeBy: none
+		sourceColumn: entidade_gmd
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_1st_class_bgt18
+		dataType: double
+		lineageTag: 31e06da9-b6a1-4258-a8c4-7deb31ef1bc5
+		summarizeBy: sum
+		sourceColumn: id_1st_class_bgt18
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cod_empresa
+		dataType: int64
+		formatString: 0
+		lineageTag: 816d78a6-e16a-4cc8-96aa-e8066d6bbc44
+		summarizeBy: sum
+		sourceColumn: cod_empresa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column surrogate_id_cta_ctbl
+		dataType: string
+		lineageTag: 98d591bc-e705-454a-9c4b-42d65d11b272
+		summarizeBy: none
+		sourceColumn: surrogate_id_cta_ctbl
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_conta_contabil_sap
+		dataType: int64
+		formatString: 0
+		lineageTag: 09c47968-ae53-4946-9b5b-dc6d0cbd94d2
+		summarizeBy: sum
+		sourceColumn: id_conta_contabil_sap
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_conta_contabil_sap
+		dataType: string
+		lineageTag: c32a25c9-0bd1-44fc-b1ee-ab5d706e4031
+		summarizeBy: none
+		sourceColumn: nome_conta_contabil_sap
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_empresa_sap
+		dataType: int64
+		formatString: 0
+		lineageTag: 09ab5e3c-e30d-49c8-aeee-2663f8d05e0e
+		summarizeBy: sum
+		sourceColumn: cod_empresa_sap
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_plano_conta
+		dataType: string
+		lineageTag: d688e7b1-8045-4695-a483-89eb9ab07ac0
+		summarizeBy: none
+		sourceColumn: cod_plano_conta
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_plano_conta_san
+		dataType: string
+		lineageTag: 041d69b3-00f7-4a9a-8cf7-d49e0d8c9382
+		summarizeBy: none
+		sourceColumn: cod_plano_conta_san
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column class_nvI_pt
+		dataType: string
+		lineageTag: 58a7b32f-c753-4c7b-8703-3ca3043951c4
+		summarizeBy: none
+		sourceColumn: class_nvI_pt
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_nvII
+		dataType: string
+		lineageTag: bde2ab99-04a6-4a1d-b209-257e73b1f843
+		summarizeBy: none
+		sourceColumn: id_nvII
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column class_nvII_pt
+		dataType: string
+		lineageTag: a420bef4-c2a2-495d-96a1-b423aeb5702f
+		summarizeBy: none
+		sourceColumn: class_nvII_pt
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASS_NVII_EN
+		dataType: string
+		lineageTag: 42bc5613-6be6-441d-ac20-3be137b16207
+		summarizeBy: none
+		sourceColumn: CLASS_NVII_EN
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_nvIII
+		dataType: string
+		lineageTag: 0a885b38-badb-480d-a7cf-4e03ca1e6fa0
+		summarizeBy: none
+		sourceColumn: id_nvIII
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column class_nvIII_pt
+		dataType: string
+		lineageTag: 9aa84fb3-97bd-41a3-a427-151c9b70865a
+		summarizeBy: none
+		sourceColumn: class_nvIII_pt
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASS_NVIII_EN
+		dataType: string
+		lineageTag: 60f57cbe-21a6-4289-907d-490a6c81e35c
+		summarizeBy: none
+		sourceColumn: CLASS_NVIII_EN
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column gestor_gmd_nvI
+		dataType: string
+		lineageTag: ff29b9dd-1ac7-4f97-b5b8-caaf2f2215e4
+		summarizeBy: none
+		sourceColumn: gestor_gmd_nvI
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column gestor_gmd_nvII
+		dataType: string
+		lineageTag: 4e2bd212-9a50-4e70-892d-92cd6d59ef74
+		summarizeBy: none
+		sourceColumn: gestor_gmd_nvII
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_nome_conta_sap
+		dataType: string
+		lineageTag: 00b69574-995f-47c8-8e2b-d30ec96b8d49
+		summarizeBy: none
+		sourceColumn: id_nome_conta_sap
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_nvI
+		dataType: string
+		lineageTag: dc70a005-1a49-4f2d-b543-6a722fa264d5
+		summarizeBy: none
+		sourceColumn: id_nvI
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_grupo
+		dataType: double
+		lineageTag: f3b0b0fc-e24b-4fda-a8fc-77495ac518cd
+		summarizeBy: sum
+		sourceColumn: id_grupo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_subgrupo
+		dataType: double
+		lineageTag: f4e49530-10a5-44b9-8013-7285c256111e
+		summarizeBy: sum
+		sourceColumn: id_subgrupo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_2nd_class_bgt18
+		dataType: int64
+		formatString: 0
+		lineageTag: 296437f9-4d0b-453b-80c0-c2019fee52aa
+		summarizeBy: sum
+		sourceColumn: id_2nd_class_bgt18
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_class_cont
+		dataType: double
+		lineageTag: 43a90566-c5b9-47bf-9a0b-c6e98218bbf7
+		summarizeBy: sum
+		sourceColumn: id_class_cont
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column class_contabilidade_pt
+		dataType: string
+		lineageTag: 8ea8e706-baa5-454b-b314-e3d03c3a2cce
+		summarizeBy: none
+		sourceColumn: class_contabilidade_pt
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_conta_contabil_unificado-e42e655c-b9e3-4019-84ce-edcb2de4bc90 = m
+		mode: import
+		queryGroup: Dimensions\CO
+		source = ```
+				let
+				    Origem = Sql.Database("sqlbicc", "Datawarehouse", [Query="
+				SELECT A.*, B.id_grupo, id_subgrupo, id_1st_class_bgt18, id_2nd_class_bgt18, id_class_cont,
+				case
+					when a.id_conta_contabil = '610107030' then 'VENDAS E ADMINISTRACAO GERAL'
+					else class_contabilidade_pt
+				end as class_contabilidade_pt
+				FROM (
+				SELECT
+				CASE
+					WHEN A.cod_empresa <> '1000' THEN CAST(CAST(A.COD_CONTA AS INT) AS varchar) + CAST(A.COD_EMPRESA AS varchar)
+					ELSE CAST(CAST(A.COD_CONTA AS INT) AS VARCHAR)
+				END AS surrogate_id_cta_ctbl
+				,A.cod_empresa
+				,CAST(CAST(A.COD_CONTA		 AS int) AS VARCHAR)	AS id_conta_contabil
+				,'BELA'												AS cod_plano_conta
+				,A.cod_empresa_san									AS cod_empresa_sap													
+				,A.COD_CONTA										AS id_conta_contabil_sap
+				,'BELA'												AS cod_plano_conta_san
+				,A.DESCRICAO_CONTA_CONTABIL							AS nome_conta_contabil
+				,A.DESCRICAO_CONTA_CONTABIL							AS nome_conta_contabil_sap
+				,A.id_nvI
+				,A.class_nvI_pt
+				,A.CLASS_NVI_EN as class_contabilidade
+				,A.id_nvII
+				,A.class_nvII_pt
+				,A.CLASS_NVII_EN
+				,A.id_nvIII
+				,A.class_nvIII_pt
+				,A.CLASS_NVIII_EN
+				,A.entidade_gmd
+				,A.gestor_gmd_nvI
+				,A.gestor_gmd_nvII
+				--,A.gestor_gmd_nvIII
+				,A.id_visao_graos
+				,A.nome_visao_graos
+				,A.id_visao_insumos
+				,A.nome_visao_insumos
+				,CONCAT(CAST(CAST(A.COD_CONTA AS int) AS varchar),' - ',A.DESCRICAO_CONTA_CONTABIL) AS id_nome_conta_sap
+				FROM DIM_CONTA_CONTABIL A
+				WHERE A.COD_EMPRESA_SAN IN ('1', '1000')
+				and CAST(CAST(A.COD_CONTA AS INT) AS varchar) + CAST(A.COD_EMPRESA AS varchar) <> '01'
+				) A
+				LEFT JOIN Controladoria.DBO.d_conta_contabil_unificado B
+					ON A.surrogate_id_cta_ctbl = B.surrogate_id_cta_ctbl
+				
+				WHERE A.id_conta_contabil NOT IN('61101007','61101008','61101009','61102006','61104001','62000000','72101049','73000000','74110650','79999884'
+												,'79999885','79999886','79999887','79999888','79999889','79999990','79999991','79999992','79999993','79999994'
+												,'79999995','12326002','12326003','12326004','75999999','78000000','79999996','79999997','79999998','79999999','75000000')
+				
+				UNION ALL
+				
+				SELECT
+				 surrogate_id_cta_ctbl, cod_empresa, id_conta_contabil, 'BELA', cod_empresa_sap, id_conta_contabil_sap, 'BELA', nome_conta_contabil, nome_conta_contabil_sap, null, '', class_contabilidade, null, '', '', null, '', '', '', '', '', null, '', null, ''
+				,CONCAT(CAST(CAST(id_conta_contabil AS int) AS varchar),' - ',nome_conta_contabil_sap), id_grupo, id_subgrupo, id_1st_class_bgt18, id_2nd_class_bgt18, id_class_cont, class_contabilidade_pt
+				FROM Controladoria.DBO.d_conta_contabil_unificado
+				WHERE id_subgrupo >= 100
+				"])
+				in
+				    Origem
+				```
+
+	changedProperty = IsHidden
+
+	annotation PBI_QueryRelationships = {"columnCount":58,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/d_conta_contabil_unificado/Origem.{id_conta_contabil,0}","Section1/d_conta_contabil_unificado/Origem.{nome_conta_contabil,1}","Section1/d_conta_contabil_unificado/Origem.{id_grupo,2}","Section1/d_conta_contabil_unificado/Origem.{nome_grupo,3}","Section1/d_conta_contabil_unificado/Origem.{id_subgrupo,4}","Section1/d_conta_contabil_unificado/Origem.{nome_subgrupo,5}","Section1/d_conta_contabil_unificado/Origem.{id_grupo_contabil,6}","Section1/d_conta_contabil_unificado/Origem.{nome_grupo_contabil,7}","Section1/d_conta_contabil_unificado/Origem.{id_visao_insumos,8}","Section1/d_conta_contabil_unificado/Origem.{nome_visao_insumos,9}","Section1/d_conta_contabil_unificado/Origem.{id_visao_graos,10}","Section1/d_conta_contabil_unificado/Origem.{nome_visao_graos,11}","Section1/d_conta_contabil_unificado/Origem.{id_natureza,12}","Section1/d_conta_contabil_unificado/Origem.{natureza,13}","Section1/d_conta_contabil_unificado/Origem.{gestor_gmd_lvII,14}","Section1/d_conta_contabil_unificado/Origem.{gestor_gmd_lvIII,15}","Section1/d_conta_contabil_unificado/Origem.{id_natureza_grupo,16}","Section1/d_conta_contabil_unificado/Origem.{grupo_despesas_graos,17}","Section1/d_conta_contabil_unificado/Origem.{classe_insumos,18}","Section1/d_conta_contabil_unificado/Origem.{classe_graos,19}","Section1/d_conta_contabil_unificado/Origem.{gestao,20}","Section1/d_conta_contabil_unificado/Origem.{periodicidade,21}","Section1/d_conta_contabil_unificado/Origem.{class_contabilidade,22}","Section1/d_conta_contabil_unificado/Origem.{gestor_gmd,23}","Section1/d_conta_contabil_unificado/Origem.{entidade_gmd,24}","Section1/d_conta_contabil_unificado/Origem.{class_cont_divulga,25}","Section1/d_conta_contabil_unificado/Origem.{class_contabil_subgrupo,26}","Section1/d_conta_contabil_unificado/Origem.{id_1st_class_bgt18_old,27}","Section1/d_conta_contabil_unificado/Origem.{name_1st_class_bgt18_old,28}","Section1/d_conta_contabil_unificado/Origem.{id_2nd_class_bgt18_old,29}","Section1/d_conta_contabil_unificado/Origem.{name_2nd_class_bgt18_old,30}","Section1/d_conta_contabil_unificado/Origem.{id_3rd_class_bgt18_old,31}","Section1/d_conta_contabil_unificado/Origem.{name_3rd_class_bgt18_old,32}","Section1/d_conta_contabil_unificado/Origem.{id_4th_class_bgt18_old,33}","Section1/d_conta_contabil_unificado/Origem.{name_4th_class_bgt18_old,34}","Section1/d_conta_contabil_unificado/Origem.{cod_empresa,35}","Section1/d_conta_contabil_unificado/Origem.{surrogate_id_cta_ctbl,36}","Section1/d_conta_contabil_unificado/Origem.{id_conta_contabil_sap,37}","Section1/d_conta_contabil_unificado/Origem.{nome_conta_contabil_sap,38}","Section1/d_conta_contabil_unificado/Origem.{destino_de_para,39}","Section1/d_conta_contabil_unificado/Origem.{cod_empresa_sap,40}","Section1/d_conta_contabil_unificado/Origem.{id_1st_class_bgt18,41}","Section1/d_conta_contabil_unificado/Origem.{name_1st_class_bgt18,42}","Section1/d_conta_contabil_unificado/Origem.{id_2nd_class_bgt18,43}","Section1/d_conta_contabil_unificado/Origem.{name_2nd_class_bgt18,44}","Section1/d_conta_contabil_unificado/Origem.{id_3rd_class_bgt18,45}","Section1/d_conta_contabil_unificado/Origem.{name_3rd_class_bgt18,46}","Section1/d_conta_contabil_unificado/Origem.{id_4th_class_bgt18,47}","Section1/d_conta_contabil_unificado/Origem.{name_4th_class_bgt18,48}","Section1/d_conta_contabil_unificado/Origem.{id_class_cont,49}","Section1/d_conta_contabil_unificado/Origem.{peso_desp_soja,50}","Section1/d_conta_contabil_unificado/Origem.{peso_desp_milho,51}","Section1/d_conta_contabil_unificado/Origem.{peso_desp_trigo,52}","Section1/d_conta_contabil_unificado/Origem.{class_contabilidade_pt,53}","Section1/d_conta_contabil_unificado/Origem.{name_1st_class_bgt18_pt,54}","Section1/d_conta_contabil_unificado/Origem.{name_2nd_class_bgt18_pt,55}","Section1/d_conta_contabil_unificado/Origem.{name_3rd_class_bgt18_pt,56}","Section1/d_conta_contabil_unificado/Origem.{name_4th_class_bgt18_pt,57}"],"ColumnCount":58,"KeyColumnNames":[],"ColumnIdentities":["Section1/d_conta_contabil_unificado/Origem.{id_conta_contabil,0}","Section1/d_conta_contabil_unificado/Origem.{nome_conta_contabil,1}","Section1/d_conta_contabil_unificado/Origem.{id_grupo,2}","Section1/d_conta_contabil_unificado/Origem.{nome_grupo,3}","Section1/d_conta_contabil_unificado/Origem.{id_subgrupo,4}","Section1/d_conta_contabil_unificado/Origem.{nome_subgrupo,5}","Section1/d_conta_contabil_unificado/Origem.{id_grupo_contabil,6}","Section1/d_conta_contabil_unificado/Origem.{nome_grupo_contabil,7}","Section1/d_conta_contabil_unificado/Origem.{id_visao_insumos,8}","Section1/d_conta_contabil_unificado/Origem.{nome_visao_insumos,9}","Section1/d_conta_contabil_unificado/Origem.{id_visao_graos,10}","Section1/d_conta_contabil_unificado/Origem.{nome_visao_graos,11}","Section1/d_conta_contabil_unificado/Origem.{id_natureza,12}","Section1/d_conta_contabil_unificado/Origem.{natureza,13}","Section1/d_conta_contabil_unificado/Origem.{gestor_gmd_lvII,14}","Section1/d_conta_contabil_unificado/Origem.{gestor_gmd_lvIII,15}","Section1/d_conta_contabil_unificado/Origem.{id_natureza_grupo,16}","Section1/d_conta_contabil_unificado/Origem.{grupo_despesas_graos,17}","Section1/d_conta_contabil_unificado/Origem.{classe_insumos,18}","Section1/d_conta_contabil_unificado/Origem.{classe_graos,19}","Section1/d_conta_contabil_unificado/Origem.{gestao,20}","Section1/d_conta_contabil_unificado/Origem.{periodicidade,21}","Section1/d_conta_contabil_unificado/Origem.{class_contabilidade,22}","Section1/d_conta_contabil_unificado/Origem.{gestor_gmd,23}","Section1/d_conta_contabil_unificado/Origem.{entidade_gmd,24}","Section1/d_conta_contabil_unificado/Origem.{class_cont_divulga,25}","Section1/d_conta_contabil_unificado/Origem.{class_contabil_subgrupo,26}","Section1/d_conta_contabil_unificado/Origem.{id_1st_class_bgt18_old,27}","Section1/d_conta_contabil_unificado/Origem.{name_1st_class_bgt18_old,28}","Section1/d_conta_contabil_unificado/Origem.{id_2nd_class_bgt18_old,29}","Section1/d_conta_contabil_unificado/Origem.{name_2nd_class_bgt18_old,30}","Section1/d_conta_contabil_unificado/Origem.{id_3rd_class_bgt18_old,31}","Section1/d_conta_contabil_unificado/Origem.{name_3rd_class_bgt18_old,32}","Section1/d_conta_contabil_unificado/Origem.{id_4th_class_bgt18_old,33}","Section1/d_conta_contabil_unificado/Origem.{name_4th_class_bgt18_old,34}","Section1/d_conta_contabil_unificado/Origem.{cod_empresa,35}","Section1/d_conta_contabil_unificado/Origem.{surrogate_id_cta_ctbl,36}","Section1/d_conta_contabil_unificado/Origem.{id_conta_contabil_sap,37}","Section1/d_conta_contabil_unificado/Origem.{nome_conta_contabil_sap,38}","Section1/d_conta_contabil_unificado/Origem.{destino_de_para,39}","Section1/d_conta_contabil_unificado/Origem.{cod_empresa_sap,40}","Section1/d_conta_contabil_unificado/Origem.{id_1st_class_bgt18,41}","Section1/d_conta_contabil_unificado/Origem.{name_1st_class_bgt18,42}","Section1/d_conta_contabil_unificado/Origem.{id_2nd_class_bgt18,43}","Section1/d_conta_contabil_unificado/Origem.{name_2nd_class_bgt18,44}","Section1/d_conta_contabil_unificado/Origem.{id_3rd_class_bgt18,45}","Section1/d_conta_contabil_unificado/Origem.{name_3rd_class_bgt18,46}","Section1/d_conta_contabil_unificado/Origem.{id_4th_class_bgt18,47}","Section1/d_conta_contabil_unificado/Origem.{name_4th_class_bgt18,48}","Section1/d_conta_contabil_unificado/Origem.{id_class_cont,49}","Section1/d_conta_contabil_unificado/Origem.{peso_desp_soja,50}","Section1/d_conta_contabil_unificado/Origem.{peso_desp_milho,51}","Section1/d_conta_contabil_unificado/Origem.{peso_desp_trigo,52}","Section1/d_conta_contabil_unificado/Origem.{class_contabilidade_pt,53}","Section1/d_conta_contabil_unificado/Origem.{name_1st_class_bgt18_pt,54}","Section1/d_conta_contabil_unificado/Origem.{name_2nd_class_bgt18_pt,55}","Section1/d_conta_contabil_unificado/Origem.{name_3rd_class_bgt18_pt,56}","Section1/d_conta_contabil_unificado/Origem.{name_4th_class_bgt18_pt,57}"],"RelationshipInfo":[]}
+
+	annotation PBI_ResultType = Table
+

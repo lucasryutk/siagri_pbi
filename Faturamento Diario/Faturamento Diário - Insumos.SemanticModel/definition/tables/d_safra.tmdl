@@ -1,0 +1,141 @@
+table d_safra
+	lineageTag: 4ae9ac20-271e-4dca-aa7f-4de8cd4f033c
+
+	column id_safra
+		dataType: string
+		lineageTag: a4f846d9-b1f8-472e-a104-26eaff167c13
+		summarizeBy: none
+		sourceColumn: id_safra
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column desc_safra
+		dataType: string
+		lineageTag: 2d0c26b1-f211-461d-993e-de0ccd2dea2c
+		summarizeBy: none
+		sourceColumn: desc_safra
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_safra
+		dataType: string
+		lineageTag: c48f68c1-1a92-45a8-affe-ba8e9bcc954c
+		summarizeBy: none
+		sourceColumn: ano_safra
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SAFRA
+		dataType: string
+		lineageTag: 56c23823-bf7b-4472-b52c-0d9251952e7a
+		summarizeBy: none
+		sourceColumn: SAFRA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column seq_safra
+		dataType: int64
+		formatString: 0
+		lineageTag: de124298-7554-463c-ad42-34bcb717fd6e
+		summarizeBy: sum
+		sourceColumn: seq_safra
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column seq_aj
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a2e820a-752e-4bf1-9de3-f1de04cb93c3
+		summarizeBy: sum
+		sourceColumn: seq_aj
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column safra_abv
+		dataType: string
+		lineageTag: 37d02c68-c73d-461b-96e9-b98aef043bf1
+		summarizeBy: none
+		sourceColumn: safra_abv
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_safra
+		dataType: string
+		lineageTag: ef85367b-d7fe-4503-8504-6279846c20ba
+		summarizeBy: none
+		sourceColumn: tipo_safra
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_safra_aj =
+			
+			IF(d_safra[id_safra]="SF-10/10","SF-22/22",
+			IF(d_safra[id_safra]<"SF-18/19",BLANK(),
+			d_safra[id_safra]))
+		lineageTag: de685ee4-5884-4741-8485-bf72d607b943
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estacao_Safra
+		dataType: string
+		lineageTag: 7ab2f855-a0a0-41be-884a-5b478224d4ac
+		summarizeBy: none
+		sourceColumn: Estacao_Safra
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_safra-37463ed0-4b55-4124-a39d-b87a7c0cc934 = m
+		mode: import
+		queryGroup: Dimensions\CO
+		source =
+				let
+				    Origem = Sql.Database("SQLBICC", "Controladoria", [Query="
+				SELECT *,
+						CASE
+							WHEN nome_safra LIKE '%inverno%' then 'SF-Inverno'
+							ELSE 'SF-Verão'
+						END AS tipo_safra
+				FROM (
+				SELECT
+				    *
+				    ,CASE
+				        WHEN nome_safra = 'N/A' THEN '1'
+				        ELSE seq_safra
+				    END AS seq_aj
+					,CASE
+						WHEN nome_safra LIKE 'Aplicação H%' then concat('HF-',(RIGHT(LEFT(ano_safra,4),2)),'/',RIGHT(ano_safra,2))
+						WHEN id_safra in('N/A','0') then 'N/A'
+						WHEN LEFT(ano_safra,4) <> RIGHT(ano_safra,4) THEN concat('SF-Verão ',(RIGHT(LEFT(ano_safra,4),2)),'/',RIGHT(ano_safra,2))
+						ELSE concat('SF-Inverno ',(RIGHT(LEFT(ano_safra,4),2)),'/',RIGHT(ano_safra,2))
+					 END safra_abv
+				FROM d_safra
+				) a
+				    "]),
+				    #"Renamed Columns" = Table.RenameColumns(Origem,{{"nome_safra", "SAFRA"}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Renamed Columns", "Estacao_Safra", each if [tipo_safra] = "SF-Verão" then "SAFRA VERÃO" else "SAFRA INVERNO")
+				in
+				    #"Personalização Adicionada"
+
+	annotation PBI_QueryRelationships = {"columnCount":5,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/d_safra/Origem.{id_safra,0}","Section1/d_safra/Origem.{desc_safra,1}","Section1/d_safra/Origem.{ano_safra,2}","Section1/d_safra/Origem.{nome_safra,3}","Section1/d_safra/Origem.{seq_safra,4}"],"ColumnCount":5,"KeyColumnNames":[],"ColumnIdentities":["Section1/d_safra/Origem.{id_safra,0}","Section1/d_safra/Origem.{desc_safra,1}","Section1/d_safra/Origem.{ano_safra,2}","Section1/d_safra/Origem.{nome_safra,3}","Section1/d_safra/Origem.{seq_safra,4}"],"RelationshipInfo":[]}
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

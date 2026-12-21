@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "dd07d875283c2acc9fba",
+  "position": {
+    "x": 88.831732141158568,
+    "y": 49.870446114334634,
+    "z": 2000,
+    "height": 31.169028821459147,
+    "width": 142.59830685817559,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "RESULTADO COMERCIAL",
+                    "textStyle": {
+                      "fontSize": "10px"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

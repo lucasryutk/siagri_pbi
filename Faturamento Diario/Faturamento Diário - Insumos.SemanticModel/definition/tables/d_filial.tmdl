@@ -1,0 +1,316 @@
+table d_filial
+	lineageTag: 96d3c1cc-d598-4919-94b4-39cc26a8fac1
+
+	column id_filial
+		dataType: string
+		lineageTag: 333223ff-c957-48b0-9cff-238069c47cfd
+		summarizeBy: none
+		sourceColumn: id_filial
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CANAL DE VENDA'
+		dataType: string
+		lineageTag: 874d24e1-52c1-45dc-b4ea-c2e233ee9fb0
+		summarizeBy: none
+		sourceColumn: CANAL DE VENDA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column atividade_pri
+		dataType: string
+		lineageTag: 489357a4-f895-4d32-b29e-753d2b1a2d2b
+		summarizeBy: none
+		sourceColumn: atividade_pri
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column atividade_sec
+		dataType: string
+		lineageTag: db101cf9-6516-4def-a870-34ba346a5ecb
+		summarizeBy: none
+		sourceColumn: atividade_sec
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao
+		dataType: string
+		lineageTag: da783969-aacc-484d-addd-1230d2db2236
+		summarizeBy: none
+		sourceColumn: situacao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cnpj
+		dataType: string
+		lineageTag: 0b922f91-9744-4f6f-b9f7-242540dedcb3
+		summarizeBy: none
+		sourceColumn: cnpj
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_regional
+		dataType: int64
+		formatString: 0
+		lineageTag: 56e4d864-57f2-4329-ae45-e669412f7529
+		summarizeBy: none
+		sourceColumn: id_regional
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGIONAL
+		dataType: string
+		lineageTag: 36ede4aa-b248-4c52-92ee-ab1a7d26af87
+		summarizeBy: none
+		sourceColumn: REGIONAL
+		sortByColumn: id_regional
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_regiao
+		dataType: int64
+		formatString: 0
+		lineageTag: a6b7f024-de8c-45f9-be06-bc13ef5aed48
+		summarizeBy: sum
+		sourceColumn: id_regiao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column regiao
+		dataType: string
+		lineageTag: fea7a183-9139-4ee9-bc2b-6753f1a9ec31
+		summarizeBy: none
+		sourceColumn: regiao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column gerente
+		dataType: string
+		lineageTag: 4d468118-ab90-4007-bcb7-12204cda63fd
+		summarizeBy: none
+		sourceColumn: gerente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column endereco
+		dataType: string
+		lineageTag: 4738da69-7c4a-49f6-bb07-ef0acb9c747e
+		summarizeBy: none
+		sourceColumn: endereco
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column bairro
+		dataType: string
+		lineageTag: 1566fbe7-362b-4982-8c0d-9f6479645f3d
+		summarizeBy: none
+		sourceColumn: bairro
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: 12045eb2-7767-4d7f-8c4b-8ecb7706bd15
+		summarizeBy: none
+		sourceColumn: cidade
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: 7bbc4b55-0547-4181-a188-cd08b873b6d0
+		summarizeBy: none
+		sourceColumn: uf
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cep
+		dataType: string
+		lineageTag: ab54ed9e-67e1-4d53-9ec7-b0034d0f148c
+		summarizeBy: none
+		sourceColumn: cep
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column lat
+		dataType: double
+		lineageTag: f22ac9a7-c557-48d1-a48f-4c38a56d8308
+		summarizeBy: sum
+		sourceColumn: lat
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lon
+		dataType: double
+		lineageTag: f194460b-69e2-41de-99c7-d0ff000ab9d6
+		summarizeBy: sum
+		sourceColumn: lon
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column diretor_regional
+		dataType: string
+		lineageTag: dff16241-f407-4f09-9a49-651d1901634f
+		summarizeBy: none
+		sourceColumn: diretor_regional
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_filial_sap
+		dataType: string
+		lineageTag: 3acabad0-f128-4887-9283-a8ffaaee6fe7
+		summarizeBy: none
+		sourceColumn: id_filial_sap
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_filial_sap
+		dataType: string
+		lineageTag: 0a278390-ec65-4a6d-81f2-17bcc94e8f29
+		summarizeBy: none
+		sourceColumn: nome_filial_sap
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column regional_new
+		dataType: string
+		lineageTag: d64e34a5-559c-469d-8314-191c456f8e67
+		summarizeBy: none
+		sourceColumn: regional_new
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column empresa
+		dataType: int64
+		formatString: 0
+		lineageTag: e4767893-70c8-4e10-adfc-6b4f049947c0
+		summarizeBy: sum
+		sourceColumn: empresa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 6112d2c4-36a2-4397-a551-89ce70983307
+		summarizeBy: none
+		sourceColumn: tipo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_criacao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 04d95865-ded3-4945-861a-f500642fe68c
+		summarizeBy: none
+		sourceColumn: dt_criacao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_estadual
+		dataType: string
+		lineageTag: 067131bd-70c0-422e-a4eb-99b99cfce690
+		summarizeBy: none
+		sourceColumn: in_estadual
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_municipal
+		dataType: string
+		lineageTag: 311a03a3-71d8-4345-9bc0-c1d1f6a94a7a
+		summarizeBy: none
+		sourceColumn: in_municipal
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column municipio
+		dataType: string
+		lineageTag: 75b2d18c-69f2-4e1e-a60a-0abba1b8d0fc
+		summarizeBy: none
+		sourceColumn: municipio
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column filial_agrupada
+		dataType: string
+		lineageTag: c7e14600-fbb9-4125-930b-aac79d27e37e
+		summarizeBy: none
+		sourceColumn: filial_agrupada
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_filial-98745498-4778-4bd3-bfb6-4660a795b80f = m
+		mode: import
+		queryGroup: Dimensions\CO
+		source =
+				let
+				    Origem = Sql.Database("SQLBICC", "Controladoria", [Query="SELECT#(lf) A.id_filial#(lf),nome_filial#(lf),atividade_pri#(lf),atividade_sec#(lf),situacao#(lf),cnpj#(lf),id_regional#(lf),regional#(lf),id_regiao#(lf),regiao#(lf),gerente#(lf),endereco#(lf),bairro#(lf),cidade#(lf),uf#(lf),cep#(lf),lat#(lf),lon#(lf),diretor_regional#(lf),CASE#(lf)#(tab)WHEN tipo = 'DIV' then A.id_filial#(lf)#(tab)ELSE A.id_filial_sap#(lf) END AS id_filial_sap#(lf),empresa#(lf),tipo#(lf),dt_criacao#(lf),in_estadual#(lf),in_municipal#(lf),municipio#(lf),regional AS regional_new#(lf),a.nome_filial as nome_filial_sap#(lf),regional_old as filial_agrupada#(lf)FROM d_filial A#(lf)#(lf)UNION ALL#(lf)#(lf)SELECT#(lf) '0' AS id_filial#(lf),nome_filial#(lf),atividade_pri#(lf),atividade_sec#(lf),situacao#(lf),cnpj#(lf),id_regional#(lf),regional#(lf),id_regiao#(lf),regiao#(lf),gerente#(lf),endereco#(lf),bairro#(lf),cidade#(lf),uf#(lf),cep#(lf),lat#(lf),lon#(lf),diretor_regional#(lf),CASE#(lf)#(tab)WHEN tipo = 'DIV' then A.id_filial#(lf)#(tab)ELSE A.id_filial_sap#(lf) END AS id_filial_sap#(lf),empresa#(lf),tipo#(lf),dt_criacao#(lf),in_estadual#(lf),in_municipal#(lf),municipio#(lf),regional AS regional_new#(lf),a.nome_filial as nome_filial_sap#(lf),regional_old as filial_agrupada#(lf)FROM d_filial A#(lf)WHERE ID_FILIAL = 'Z001'"]),
+				    #"Renamed Columns" = Table.RenameColumns(Origem,{{"regional", "REGIONAL"}, {"nome_filial", "CANAL DE VENDA"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_QueryRelationships = {"columnCount":24,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/d_filial/Origem.{id_filial,0}","Section1/d_filial/Origem.{nome_filial,1}","Section1/d_filial/Origem.{atividade_pri,2}","Section1/d_filial/Origem.{atividade_sec,3}","Section1/d_filial/Origem.{situacao,4}","Section1/d_filial/Origem.{cnpj,5}","Section1/d_filial/Origem.{id_regional,6}","Section1/d_filial/Origem.{regional,7}","Section1/d_filial/Origem.{id_regiao,8}","Section1/d_filial/Origem.{regiao,9}","Section1/d_filial/Origem.{gerente,10}","Section1/d_filial/Origem.{endereco,11}","Section1/d_filial/Origem.{bairro,12}","Section1/d_filial/Origem.{cidade,13}","Section1/d_filial/Origem.{uf,14}","Section1/d_filial/Origem.{cep,15}","Section1/d_filial/Origem.{lat,16}","Section1/d_filial/Origem.{lon,17}","Section1/d_filial/Origem.{diretor_regional,18}","Section1/d_filial/Origem.{id_filial_sap,19}","Section1/d_filial/Origem.{empresa,20}","Section1/d_filial/Origem.{tipo,21}","Section1/d_filial/Origem.{nome_filial_sap,22}","Section1/d_filial/Origem.{regional_new,23}"],"ColumnCount":24,"KeyColumnNames":[],"ColumnIdentities":["Section1/d_filial/Origem.{id_filial,0}","Section1/d_filial/Origem.{nome_filial,1}","Section1/d_filial/Origem.{atividade_pri,2}","Section1/d_filial/Origem.{atividade_sec,3}","Section1/d_filial/Origem.{situacao,4}","Section1/d_filial/Origem.{cnpj,5}","Section1/d_filial/Origem.{id_regional,6}","Section1/d_filial/Origem.{regional,7}","Section1/d_filial/Origem.{id_regiao,8}","Section1/d_filial/Origem.{regiao,9}","Section1/d_filial/Origem.{gerente,10}","Section1/d_filial/Origem.{endereco,11}","Section1/d_filial/Origem.{bairro,12}","Section1/d_filial/Origem.{cidade,13}","Section1/d_filial/Origem.{uf,14}","Section1/d_filial/Origem.{cep,15}","Section1/d_filial/Origem.{lat,16}","Section1/d_filial/Origem.{lon,17}","Section1/d_filial/Origem.{diretor_regional,18}","Section1/d_filial/Origem.{id_filial_sap,19}","Section1/d_filial/Origem.{empresa,20}","Section1/d_filial/Origem.{tipo,21}","Section1/d_filial/Origem.{nome_filial_sap,22}","Section1/d_filial/Origem.{regional_new,23}"],"RelationshipInfo":[]}
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "6a498642f77833e1cf3b",
+  "position": {
+    "x": 1043.4588563458856,
+    "y": 191.9107391910739,
+    "z": 24000,
+    "height": 69.6234309623431,
+    "width": 226.72245467224545,
+    "tabOrder": 24000
+  },
+  "visual": {
+    "visualType": "zebraBiCards2C860CFAA9944091B75F0DBD117F20FA",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RE_base"
+                    }
+                  },
+                  "Property": "ticket_avg_completed"
+                }
+              },
+              "queryRef": "RE_base.ticket_avg_completed",
+              "nativeQueryRef": "TICKET MEDIO (COMPLETOS) R$",
+              "displayName": "TICKET MEDIO (COMPLETOS) R$"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "RE_base"
+                  }
+                },
+                "Property": "ticket_avg_completed"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "licenseSettings": [
+        {
+          "properties": {
+            "licenseKey": {
+              "expr": {
+                "Literal": {
+                  "Value": "'zcaF94HnDDG4xKBsRBWwALuFJUN3wXYuzUJIsn7eXtw9+JWJhrBNgaJ30w+5J2EcXx3ExE7C+4t46Hh9TcCqA3siY29tcGFueSI6IkJlbGFncmljb2xhIiwiZXhwaXJ5RGF0ZSI6IjIwMjYtMDQtMTUiLCJuT2ZVc2VycyI6IjUwIiwibGljZW5zZVR5cGUiOiJQYWlkIiwidmlzdWFsVHlwZSI6IkFsbCJ9'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "license": [
+        {
+          "properties": {
+            "licenseKey": {
+              "expr": {
+                "Literal": {
+                  "Value": "'zcaF94HnDDG4xKBsRBWwALuFJUN3wXYuzUJIsn7eXtw9+JWJhrBNgaJ30w+5J2EcXx3ExE7C+4t46Hh9TcCqA3siY29tcGFueSI6IkJlbGFncmljb2xhIiwiZXhwaXJ5RGF0ZSI6IjIwMjYtMDQtMTUiLCJuT2ZVc2VycyI6IjUwIiwibGljZW5zZVR5cGUiOiJQYWlkIiwidmlzdWFsVHlwZSI6IkFsbCJ9'"
+                }
+              }
+            },
+            "licensedTo": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Belagricola'"
+                }
+              }
+            },
+            "validUntil": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2026-04-15T00:00:00.000Z'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "customData": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'7.5.1.45'"
+                }
+              }
+            },
+            "migrations": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"dataMigrationVersion\":\"7.5.1.45\"}'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataLabels": [
+        {
+          "properties": {
+            "numberFormat": {
+              "expr": {
+                "Literal": {
+                  "Value": "'None'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

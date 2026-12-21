@@ -1,0 +1,90 @@
+table d_c_lucro_sap
+	lineageTag: d406d0d1-b72f-42b8-b6f1-4c7b61c8106c
+
+	column id_centro_lucro
+		dataType: string
+		lineageTag: 6985690d-138b-430f-95f2-77b45defb5af
+		summarizeBy: none
+		sourceColumn: id_centro_lucro
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_c_lucro
+		dataType: string
+		lineageTag: 3f65d8f0-7e7b-4a90-89cd-85af5db849b5
+		summarizeBy: none
+		sourceColumn: nome_c_lucro
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_segmento
+		dataType: string
+		lineageTag: f09191ea-e536-45fe-8920-c109846848b5
+		summarizeBy: none
+		sourceColumn: nome_segmento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_segmento_sap
+		dataType: string
+		lineageTag: 01177579-1e98-43c2-87db-bee00fccf392
+		summarizeBy: none
+		sourceColumn: nome_segmento_sap
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_unit
+		dataType: string
+		lineageTag: 665d1b8e-a2d8-4efc-9630-0128246afcef
+		summarizeBy: none
+		sourceColumn: business_unit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column mix_name_sap
+		dataType: string
+		lineageTag: 27e591ff-06c4-45e5-9714-7a1931fe783b
+		summarizeBy: none
+		sourceColumn: mix_name_sap
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_segmento_dts
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d8ae30a-3a9b-4664-ba9c-cd8d2a198c7c
+		summarizeBy: sum
+		sourceColumn: id_segmento_dts
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_c_lucro_sap-9071bede-95cb-4a61-ae05-54f2b841aa33 = m
+		mode: import
+		queryGroup: Dimensions\CO
+		source =
+				let
+				    Fonte = Sql.Database("sqlbicc", "Controladoria", [Query="select * from d_c_lucro_sap#(lf)#(lf)union all#(lf)--INCLUSAO DO VPM DAS DEMAIS CULTURAS DE INSUMOS#(lf)select#(lf) 'IN100999'#(lf),'OUTROS INSUMOS'#(lf),'INSU'#(lf),'INSUMOS'#(lf),'INPUTS'#(lf),'INPUTS'#(lf),1#(lf)--FIM--#(lf)#(lf)union all#(lf)--INCLUSAO DO BIOLOGICOS 02/05/2024#(lf)select#(lf) 'IN100009'#(lf),'BIOLOGICOS'#(lf),'INSU'#(lf),'INSUMOS'#(lf),'INPUTS'#(lf),'INPUTS'#(lf),1#(lf)--FIM--#(lf)#(lf)union all#(lf)--INCLUSAO PARA ROYALTIES FRANQUIAS 10/09/2025#(lf)select#(lf) 'IN100010'#(lf),'ROYALTIES'#(lf),'INSU'#(lf),'INSUMOS'#(lf),'INPUTS'#(lf),'INPUTS'#(lf),1#(lf)--FIM--"]),
+				    #"Valor Substituído" = Table.ReplaceValue(Fonte,"SEMENTES - HF","SEMENTES",Replacer.ReplaceText,{"nome_c_lucro"})
+				in
+				    #"Valor Substituído"
+
+	annotation PBI_QueryRelationships = {"columnCount":8,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/d_c_lucro_sap/Fonte.{id_centro_lucro,0}","Section1/d_c_lucro_sap/Fonte.{nome_c_lucro,1}","Section1/d_c_lucro_sap/Fonte.{nome_segmento,2}","Section1/d_c_lucro_sap/Fonte.{nome_segmento_sap,3}","Section1/d_c_lucro_sap/Fonte.{business_unit,4}","Section1/d_c_lucro_sap/Fonte.{mix_name_sap,5}","Section1/d_c_lucro_sap/Fonte.{id_segmento_dts,6}","Section1/d_c_lucro_sap/Fonte.{id_order,7}"],"ColumnCount":8,"KeyColumnNames":[],"ColumnIdentities":["Section1/d_c_lucro_sap/Fonte.{id_centro_lucro,0}","Section1/d_c_lucro_sap/Fonte.{nome_c_lucro,1}","Section1/d_c_lucro_sap/Fonte.{nome_segmento,2}","Section1/d_c_lucro_sap/Fonte.{nome_segmento_sap,3}","Section1/d_c_lucro_sap/Fonte.{business_unit,4}","Section1/d_c_lucro_sap/Fonte.{mix_name_sap,5}","Section1/d_c_lucro_sap/Fonte.{id_segmento_dts,6}","Section1/d_c_lucro_sap/Fonte.{id_order,7}"],"RelationshipInfo":[]}
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,904 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "f5c30556d0570cc768b3",
+  "position": {
+    "x": 251.91489361702128,
+    "y": 144.92401215805472,
+    "z": 17000,
+    "height": 249.96960486322189,
+    "width": 1025.1671732522798,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_produtos"
+                    }
+                  },
+                  "Property": "FABRICANTE"
+                }
+              },
+              "queryRef": "d_produtos.FABRICANTE",
+              "nativeQueryRef": "FABRICANTE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_filial"
+                    }
+                  },
+                  "Property": "regional_new"
+                }
+              },
+              "queryRef": "d_filial.regional_new",
+              "nativeQueryRef": "REGIONAL",
+              "displayName": "REGIONAL"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_filial"
+                    }
+                  },
+                  "Property": "CANAL DE VENDA"
+                }
+              },
+              "queryRef": "d_filial.CANAL DE VENDA",
+              "nativeQueryRef": "CANAL VENDA",
+              "displayName": "CANAL VENDA"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_emitente"
+                    }
+                  },
+                  "Property": "nome_emitente"
+                }
+              },
+              "queryRef": "d_emitente.nome_emitente",
+              "nativeQueryRef": "CLIENTE EMISSOR",
+              "displayName": "CLIENTE EMISSOR"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_emitente"
+                    }
+                  },
+                  "Property": "id_emitente"
+                }
+              },
+              "queryRef": "d_emitente.id_emitente",
+              "nativeQueryRef": "COD CLIENTE EMISSOR",
+              "displayName": "COD CLIENTE EMISSOR"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_emitente"
+                    }
+                  },
+                  "Property": "CLIENTE MATRIZ"
+                }
+              },
+              "queryRef": "d_emitente.CLIENTE MATRIZ",
+              "nativeQueryRef": "CLIENTE MATRIZ",
+              "displayName": "CLIENTE MATRIZ"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_emitente"
+                    }
+                  },
+                  "Property": "id_matriz"
+                }
+              },
+              "queryRef": "d_emitente.id_matriz",
+              "nativeQueryRef": "COD CLIENTE MATRIZ",
+              "displayName": "COD CLIENTE MATRIZ"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_consultor"
+                    }
+                  },
+                  "Property": "CONSULTOR"
+                }
+              },
+              "queryRef": "d_consultor.CONSULTOR",
+              "nativeQueryRef": "CONSULTOR",
+              "displayName": "CONSULTOR"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_consultor"
+                    }
+                  },
+                  "Property": "id_vendedor"
+                }
+              },
+              "queryRef": "d_consultor.id_vendedor",
+              "nativeQueryRef": "COD CONSULTOR",
+              "displayName": "COD CONSULTOR"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_safra"
+                    }
+                  },
+                  "Property": "id_safra_aj"
+                }
+              },
+              "queryRef": "d_safra.id_safra_aj",
+              "nativeQueryRef": "SAFRA",
+              "displayName": "SAFRA"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_fat_diario_pedidos"
+                    }
+                  },
+                  "Property": "id_ped_origem_dts"
+                }
+              },
+              "queryRef": "vw_fat_diario_pedidos.id_ped_origem_dts",
+              "nativeQueryRef": "PEDIDO",
+              "displayName": "PEDIDO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_fat_diario_pedidos"
+                    }
+                  },
+                  "Property": "tipo_pedido"
+                }
+              },
+              "queryRef": "vw_fat_diario_pedidos.tipo_pedido",
+              "nativeQueryRef": "TIPO ORDEM",
+              "displayName": "TIPO ORDEM"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_fat_diario_pedidos"
+                    }
+                  },
+                  "Property": "istroca"
+                }
+              },
+              "queryRef": "vw_fat_diario_pedidos.istroca",
+              "nativeQueryRef": "TIPO PEDIDO",
+              "displayName": "TIPO PEDIDO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_condicao_pagamento"
+                    }
+                  },
+                  "Property": "condicao_pagamento"
+                }
+              },
+              "queryRef": "d_condicao_pagamento.condicao_pagamento",
+              "nativeQueryRef": "CONDICAO PAGAMENTO",
+              "displayName": "CONDICAO PAGAMENTO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_data_impl"
+                    }
+                  },
+                  "Property": "PERÍODO"
+                }
+              },
+              "queryRef": "d_data_impl.PERÍODO",
+              "nativeQueryRef": "DT EMISSÃO",
+              "displayName": "DT EMISSÃO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_data_vcto"
+                    }
+                  },
+                  "Property": "VCTO"
+                }
+              },
+              "queryRef": "d_data_vcto.VCTO",
+              "nativeQueryRef": "DT VCTO",
+              "displayName": "DT VCTO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_c_lucro_sap"
+                    }
+                  },
+                  "Property": "nome_c_lucro"
+                }
+              },
+              "queryRef": "d_c_lucro_sap.nome_c_lucro",
+              "nativeQueryRef": "MIX",
+              "displayName": "MIX"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_produtos"
+                    }
+                  },
+                  "Property": "SEGMENTO_AJ"
+                }
+              },
+              "queryRef": "d_produtos.SEGMENTO_AJ",
+              "nativeQueryRef": "SEGMENTO",
+              "displayName": "SEGMENTO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_produtos"
+                    }
+                  },
+                  "Property": "PRODUTO"
+                }
+              },
+              "queryRef": "d_produtos.PRODUTO",
+              "nativeQueryRef": "PRODUTO",
+              "displayName": "PRODUTO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_produtos"
+                    }
+                  },
+                  "Property": "CÓDIGO"
+                }
+              },
+              "queryRef": "d_produtos.CÓDIGO",
+              "nativeQueryRef": "COD PRODUTO",
+              "displayName": "COD PRODUTO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_produtos"
+                    }
+                  },
+                  "Property": "un"
+                }
+              },
+              "queryRef": "d_produtos.un",
+              "nativeQueryRef": "UN",
+              "displayName": "UN"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "QTDE PEDIDO"
+                }
+              },
+              "queryRef": "d_visao_fat.QTDE PEDIDO",
+              "nativeQueryRef": "QTDE PEDIDO"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "PREÇO VENDA PED"
+                }
+              },
+              "queryRef": "d_visao_fat.PREÇO VENDA PED",
+              "nativeQueryRef": "PREÇO VENDA PED"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "VALOR TOTAL PEDIDO"
+                }
+              },
+              "queryRef": "d_visao_fat.VALOR TOTAL PEDIDO",
+              "nativeQueryRef": "VALOR TOTAL PEDIDO"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "MARGEM BRUTA PEDIDO"
+                }
+              },
+              "queryRef": "d_visao_fat.MARGEM BRUTA PEDIDO",
+              "nativeQueryRef": "MARGEM BRUTA PEDIDO"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "M.B. PEDIDO (%)"
+                }
+              },
+              "queryRef": "d_visao_fat.M.B. PEDIDO (%)",
+              "nativeQueryRef": "M.B. PEDIDO (%)"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DYNAMIC TABLE_SALDO PEN"
+                    }
+                  },
+                  "Property": "CATEGORIA_NV_II"
+                }
+              },
+              "index": 1,
+              "length": 20
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "MEDIDAS"
+                  }
+                },
+                "Property": "VALOR TOTAL PEDIDO"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7A724C'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'SALDO PENDENTE DE ENTREGA'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'None'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "97c63e7c1bee6a080250",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_filial"
+              }
+            },
+            "Property": "CANAL DE VENDA"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "73f0058994b42b21e6e8",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_emitente"
+              }
+            },
+            "Property": "nome_emitente"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "408c48c3ccedec25a76e",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_emitente"
+              }
+            },
+            "Property": "CLIENTE MATRIZ"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5dafd7d62002dba759da",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_emitente"
+              }
+            },
+            "Property": "id_emitente"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ac90e37ff4243c24f772",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_emitente"
+              }
+            },
+            "Property": "id_matriz"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9d11b9c2b827f4ad8d62",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_consultor"
+              }
+            },
+            "Property": "id_vendedor"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4fcfb9fdcf5fa2062d59",
+        "ordinal": 6,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_produtos"
+              }
+            },
+            "Property": "CÓDIGO"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "592918d1d7a5993f62c2",
+        "ordinal": 7,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_consultor"
+              }
+            },
+            "Property": "CONSULTOR"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "742281276b9118621047",
+        "ordinal": 8,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_data_impl"
+              }
+            },
+            "Property": "PERÍODO"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "fef89d80d733d21f1c4f",
+        "ordinal": 9,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_data_vcto"
+              }
+            },
+            "Property": "VCTO"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "85254f7a705983ce4bb4",
+        "ordinal": 10,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "M.B. PEDIDO (%)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e61d7fb3e227a4476324",
+        "ordinal": 11,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "MARGEM BRUTA PEDIDO"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f29d64b7d1474215cad7",
+        "ordinal": 12,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_c_lucro_sap"
+              }
+            },
+            "Property": "nome_c_lucro"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3e038a7daba61d72ca8f",
+        "ordinal": 13,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "vw_fat_diario_pedidos"
+              }
+            },
+            "Property": "id_ped_origem_dts"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b8d1b510cf7366fa30e1",
+        "ordinal": 14,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "PREÇO VENDA PED"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8ecc075e18829ae43d36",
+        "ordinal": 15,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_produtos"
+              }
+            },
+            "Property": "PRODUTO"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e1aa2b8fd6ed592e2555",
+        "ordinal": 16,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "QTDE PEDIDO"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f85606e90f69cb0f8715",
+        "ordinal": 17,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_filial"
+              }
+            },
+            "Property": "regional_new"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9f65bfba512b8b804166",
+        "ordinal": 18,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_safra"
+              }
+            },
+            "Property": "id_safra_aj"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "dfd3b6599facc20b884e",
+        "ordinal": 19,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_produtos"
+              }
+            },
+            "Property": "SEGMENTO_AJ"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "613cd9fd1d10746e31f9",
+        "ordinal": 20,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "vw_fat_diario_pedidos"
+              }
+            },
+            "Property": "tipo_pedido"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "aa7bea040c70811aa8b0",
+        "ordinal": 21,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "vw_fat_diario_pedidos"
+              }
+            },
+            "Property": "istroca"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d42856c6eb51e63ff73c",
+        "ordinal": 22,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_produtos"
+              }
+            },
+            "Property": "un"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "389e6dd2c11d4c8d5ad4",
+        "ordinal": 23,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MEDIDAS"
+              }
+            },
+            "Property": "VALOR TOTAL PEDIDO"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ccf785da71419ba0f6b7",
+        "ordinal": 24,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_condicao_pagamento"
+              }
+            },
+            "Property": "condicao_pagamento"
+          }
+        },
+        "type": "Categorical"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

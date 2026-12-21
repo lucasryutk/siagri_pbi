@@ -1,0 +1,40 @@
+table d_cenario
+	lineageTag: 65e76b51-249d-4116-8035-b16a8ae49ade
+
+	column id_cenario
+		dataType: int64
+		formatString: 0
+		lineageTag: 381f6f90-06cf-4f35-88ad-12d9d753fca9
+		summarizeBy: none
+		sourceColumn: id_cenario
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cenario
+		dataType: string
+		lineageTag: fe880671-a7c2-4a45-9002-6a7dbd528205
+		summarizeBy: none
+		sourceColumn: cenario
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_cenario-e991a485-253a-4e7e-8ac1-5fefe8a1bae3 = m
+		mode: import
+		queryGroup: Factors
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMrJU0lEyPLRLwT/ocLujr6tfiL9SrE60kjFI3M0/yNXZMTgELGIEFHAKdXF3hXANgdwgV0cfzyhHF6gWExQtsQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [id_cenario = _t, cenario = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"id_cenario", Int64.Type}, {"cenario", type text}})
+				in
+				    #"Tipo Alterado"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

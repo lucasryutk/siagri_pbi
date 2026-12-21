@@ -1,0 +1,528 @@
+table FATO_FATURAMENTO
+	lineageTag: ee1a50d2-c8a5-47bc-bc14-96f89d6cef99
+
+	column id_emitente
+		dataType: string
+		lineageTag: e2d3499f-4fcc-4ae4-91ed-7611d70b8409
+		summarizeBy: none
+		sourceColumn: id_emitente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOTA FISCAL'
+		dataType: string
+		lineageTag: 7a0bf9f8-1637-41f5-9da0-dfc5f31ea26d
+		summarizeBy: none
+		sourceColumn: NOTA FISCAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_data
+		dataType: dateTime
+		lineageTag: 3b78bbd0-3995-4b83-83af-1f01f5b7356c
+		summarizeBy: none
+		sourceColumn: id_data
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column id_data_vcto
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c0290fa1-8ae0-4cd7-9547-43cfadc2de39
+		summarizeBy: none
+		sourceColumn: id_data_vcto
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column id_safra
+		dataType: string
+		lineageTag: c2bbacaf-bb3a-4fb5-bf2f-c2c163bc5d4c
+		summarizeBy: none
+		sourceColumn: id_safra
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column familia_com
+		dataType: string
+		lineageTag: 7fa56bed-6072-4cf5-9496-c3ce99fa34a9
+		summarizeBy: none
+		sourceColumn: familia_com
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_prod
+		dataType: string
+		lineageTag: 93966e87-7fee-434c-8f73-e1d5610642fe
+		summarizeBy: none
+		sourceColumn: id_prod
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ft_qtde
+		dataType: double
+		lineageTag: a0ddd2dc-8b91-43d4-bd78-d30aeb20c62f
+		summarizeBy: sum
+		sourceColumn: ft_qtde
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_vendedor
+		dataType: string
+		lineageTag: 43797d54-60e1-4477-ba69-b237aae0309c
+		summarizeBy: none
+		sourceColumn: id_vendedor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cta_ctbl
+		dataType: double
+		lineageTag: 0847bca1-b98c-4326-baf2-8eb6adf93888
+		summarizeBy: none
+		sourceColumn: id_cta_ctbl
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_filial
+		dataType: string
+		lineageTag: 8e22fd2b-18b2-4522-8dba-d1da22df3332
+		summarizeBy: none
+		sourceColumn: id_filial
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ft_valor
+		dataType: double
+		formatString: 0.00
+		lineageTag: 7c4efa48-9f41-4d4c-bb77-0fae88c2f52f
+		summarizeBy: sum
+		sourceColumn: ft_valor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ft_qtde_aj =
+			
+			// IF (
+			//     AND (
+			//         OR (
+			//             [id_centro_lucro] = "IN100002",
+			//             [id_centro_lucro] = "IN100004"
+			//         ),
+			//         RELATED(d_produtos[un]) = "T"
+			//     ),
+			//     [ft_qtde] * 1000,
+			//     [ft_qtde]
+			// )
+			FATO_FATURAMENTO[ft_qtde]
+		formatString: #,0
+		lineageTag: bc032ab7-726f-46dd-a705-2ae261af5d74
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_deposito
+		dataType: string
+		lineageTag: 17444cca-250a-4468-9330-dcbc07b55c07
+		summarizeBy: none
+		sourceColumn: nome_deposito
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column istroca
+		dataType: string
+		lineageTag: 18a9b097-cfe9-406d-ac17-76f0402c90e9
+		summarizeBy: none
+		sourceColumn: istroca
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_produto
+		dataType: string
+		lineageTag: c654f6a2-e34c-4b9d-b191-91d7600f1799
+		summarizeBy: none
+		sourceColumn: cod_produto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordem_venda
+		dataType: string
+		lineageTag: 67e03c27-08bd-4588-996b-42a8667f3dff
+		summarizeBy: none
+		sourceColumn: ordem_venda
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_pedido
+		dataType: string
+		lineageTag: 6935b98c-61d4-4b4e-945d-a64560081d4b
+		summarizeBy: none
+		sourceColumn: tipo_pedido
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column contrato
+		dataType: string
+		lineageTag: 25022bd7-3245-450a-8aa5-557d47726309
+		summarizeBy: none
+		sourceColumn: contrato
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_doc
+		dataType: string
+		lineageTag: be6deafb-2a25-4476-a021-5f4e59a2f256
+		summarizeBy: none
+		sourceColumn: tipo_doc
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_FATURAMENTO
+		dataType: string
+		lineageTag: 86a1913f-cc9e-44c7-a3ad-55da205b5cd6
+		summarizeBy: none
+		sourceColumn: GRUPO_FATURAMENTO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_EMPRESA
+		dataType: string
+		lineageTag: 4fd3e3f1-29cd-4b91-8c00-0e2d5fd18848
+		summarizeBy: none
+		sourceColumn: COD_EMPRESA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOC_FATURAMENTO
+		dataType: string
+		lineageTag: 9ebef2f6-32af-4278-aa62-1aaf2295c71b
+		summarizeBy: none
+		sourceColumn: DOC_FATURAMENTO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_EMISSAO
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 9f5b4307-0112-47d0-87d2-fd96348529d9
+		summarizeBy: none
+		sourceColumn: DT_EMISSAO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SURROGATE_ID_EMITENTE
+		dataType: double
+		formatString: 0
+		lineageTag: 38dd0020-2933-4495-8819-c6b9ed098914
+		summarizeBy: sum
+		sourceColumn: SURROGATE_ID_EMITENTE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SURROGATE_ID_VENDEDOR
+		dataType: double
+		formatString: 0
+		lineageTag: b928e0ca-4da5-426f-bb5d-5876a71ca1b4
+		summarizeBy: sum
+		sourceColumn: SURROGATE_ID_VENDEDOR
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUMERO_LOTE
+		dataType: string
+		lineageTag: d2e66d5d-0ae8-4a0e-944c-01b49d89d5cf
+		summarizeBy: none
+		sourceColumn: NUMERO_LOTE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_PROPRIEDADE
+		dataType: string
+		lineageTag: 8f9a6c77-4c34-4e4a-8df9-0326666f260b
+		summarizeBy: none
+		sourceColumn: COD_PROPRIEDADE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRICAO_PROPRIEDADE
+		dataType: string
+		lineageTag: 27f8966d-96d2-47d8-a180-8e00d78de51b
+		summarizeBy: none
+		sourceColumn: DESCRICAO_PROPRIEDADE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUMERO_PLANEJAMENTO
+		dataType: string
+		lineageTag: ca6f39e3-eef1-4057-a1e0-0525b7790b6a
+		summarizeBy: none
+		sourceColumn: NUMERO_PLANEJAMENTO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHAVE_DE_ACESSO
+		dataType: string
+		lineageTag: fb2f87a4-7b47-4d7d-a34f-93623ebcdf25
+		summarizeBy: none
+		sourceColumn: CHAVE_DE_ACESSO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column INCENTIVO_PRD
+		dataType: double
+		lineageTag: de9f9397-dd74-438b-9cbd-a39483624d84
+		summarizeBy: sum
+		sourceColumn: INCENTIVO_PRD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column endofMonth_fat =
+			IF (
+			    CONCATENATE (
+			        YEAR (
+			            TODAY ()
+			        ),
+			        MONTH (
+			            TODAY ()
+			        )
+			    )
+			        = CONCATENATE (
+			            YEAR ( FATO_FATURAMENTO[id_data] ),
+			            MONTH ( FATO_FATURAMENTO[id_data] )
+			        ),
+			    BLANK (),
+			    EOMONTH (
+			        FATO_FATURAMENTO[id_data],
+			        -1
+			    )
+			)
+		formatString: General Date
+		lineageTag: 38363b8e-13cb-43df-8f70-44528657fef7
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cenario
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ad21df9-a957-4444-a4b7-1d9ff816a5f5
+		summarizeBy: sum
+		sourceColumn: id_cenario
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column preco_combinado_zprc
+		dataType: double
+		lineageTag: e1bb85d0-0574-47aa-8f5b-45543359e261
+		summarizeBy: sum
+		sourceColumn: preco_combinado_zprc
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ZPRC_TOTAL
+		dataType: double
+		lineageTag: da4397c5-5374-4a45-8e04-b080376eb1d7
+		summarizeBy: sum
+		sourceColumn: ZPRC_TOTAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'área Trat' = IFERROR(FATO_FATURAMENTO[ft_qtde] / calculate(medidas[DOSE],FATO_FATURAMENTO[chave_item]),FATO_FATURAMENTO[ft_qtde])
+		formatString: 0.000
+		lineageTag: 3aeb4e1c-3677-406b-9fa2-c982d3dc04a6
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column referencia
+		dataType: string
+		lineageTag: dd6bab03-4a9c-404b-a837-5f7905c22cdf
+		summarizeBy: none
+		sourceColumn: referencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column chave_item
+		dataType: string
+		lineageTag: b0f01880-dfb7-490f-a3ba-62e95e55166e
+		summarizeBy: none
+		sourceColumn: chave_item
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_CONDICAO_PAGAMENTO
+		dataType: string
+		lineageTag: b33d243e-feb8-425c-baca-b5d2d4c2a4ac
+		summarizeBy: none
+		sourceColumn: COD_CONDICAO_PAGAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_centro_lucro
+		dataType: string
+		lineageTag: de1a9425-c2bd-4e5d-aba1-be05c606595f
+		summarizeBy: none
+		sourceColumn: id_centro_lucro
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOTE_FORNECEDOR
+		dataType: string
+		lineageTag: 9a461f5c-383c-44a2-b9bd-3f7238d62455
+		summarizeBy: none
+		sourceColumn: LOTE_FORNECEDOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRICAO_NATUREZA_OPERACAO
+		dataType: string
+		lineageTag: 9d4efe1d-8287-428f-ab1d-6d047c5ba334
+		summarizeBy: none
+		sourceColumn: DESCRICAO_NATUREZA_OPERACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CIDADE_NF
+		dataType: string
+		lineageTag: c25d82e0-cdbb-4a99-8798-3f9bf9fd76aa
+		summarizeBy: none
+		sourceColumn: CIDADE_NF
+
+		annotation SummarizationSetBy = Automatic
+
+	column ESTADO_NF
+		dataType: string
+		lineageTag: 5a436823-b9be-4059-9b8c-6e2b8809fa6a
+		summarizeBy: none
+		sourceColumn: ESTADO_NF
+
+		annotation SummarizationSetBy = Automatic
+
+	column CNPJ_CENTRO
+		dataType: string
+		lineageTag: 0fdd2fdb-b61c-40c5-97b7-612aec88d5a3
+		summarizeBy: none
+		sourceColumn: CNPJ_CENTRO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FATO_FATURAMENTO-d8698cc3-6335-4125-b6bc-d9d9b08baaad = m
+		mode: import
+		queryGroup: DataBases\DW
+		source =
+				let
+				    Origem = Sql.Database("sqlbicc", "Datawarehouse", [Query="SELECT#(lf) FF.COD_EMITENTE#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as id_emitente#(lf),NOTA_FISCAL#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as id_doc#(lf),CASE #(lf)#(tab)WHEN DT_DOCTO = '2023-07-06' and TIPO_DOCUMENTO = 'ZROB' and COD_CANAL_VENDA = 'Z045' THEN '2023-06-30' --ALTERACAO MOVIMENTOS DE DEVOLUCAO REALIZADOS POSTERIOR A JUNHO-23. SOLICITADO AJUSTE PARA A DATA 30-06-23 PELA AREA PLAN. INSUMOS PARA CORREÇÃO  DE PAGAMENTO DE PPR(ALTERADO DIA 31-08-2023)#(lf)#(tab)ELSE DT_DOCTO#(tab)END#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as id_data#(lf)#(lf),DT_VENCIMENTO#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as id_data_vcto#(lf),FF.COD_SAFRA#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as id_safra#(lf),DESCRICAO_MARCA#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as familia_com#(lf),FF.SURROGATE_ID_ITEM_REF#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as id_prod#(lf),COD_ITEM_MOVTO#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as cod_produto#(lf),REFERENCIA_ITEM_MOVTO#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as referencia#(lf),QUANTIDADE#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as ft_qtde#(lf),case#(lf)#(tab)when FF.COD_REPRESENTANTE like '00000%' then ''#(lf)#(tab)else FF.COD_REPRESENTANTE#(lf) end#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as id_vendedor#(lf),COD_CONTA_CONTABIL#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as id_cta_ctbl#(lf),FF.COD_CANAL_VENDA#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as id_filial#(lf),CASE#(lf)#(tab)WHEN DT_DOCTO > '2022-04-30' THEN VALOR_MOVIMENTO#(lf)#(tab)ELSE VALOR_MOVIMENTO + isnull(INCENTIVO_PRD,0)#(lf) END#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as ft_valor#(lf),CASE#(lf)#(tab)WHEN DT_DOCTO > '2022-04-30' THEN NULL#(lf)#(tab)ELSE INCENTIVO_PRD#(lf) END#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as INCENTIVO_PRD#(lf),COD_DEPOSITO#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as nome_deposito#(lf),NUMERO_PEDIDO#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as ordem_venda#(lf),TIPO_CONTRATO#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as tipo_pedido#(lf),NUMERO_CONTRATO#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as contrato#(lf),case#(lf)#(tab)when GRUPO_MIX = 'BIOLOGICOS' then 'IN100009'#(lf)#(tab)else FF.CENTRO_LUCRO end#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as id_centro_lucro#(lf),case#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)    #(lf)#(tab)when ISTROCA = 'NAO' then 'REAIS'#(tab)#(tab)#(tab)    #(lf)#(tab)else 'TROCA'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)    #(lf) end#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as istroca#(lf),TIPO_DOCUMENTO#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as tipo_doc#(lf),GRUPO_FATURAMENTO#(lf),FF.COD_EMPRESA#(lf),PRECO_COMBINADO#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as preco_combinado_zprc#(lf),PRECO_COMBINADO * QUANTIDADE#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as ZPRC_TOTAL#(lf),DOC_FATURAMENTO#(lf),DT_EMISSAO#(lf),FF.SURROGATE_ID_EMITENTE#(lf),SURROGATE_ID_VENDEDOR#(lf),NUMERO_LOTE#(lf),FE.LOTE_FORNECEDOR#(lf),COD_PROPRIEDADE#(lf),DESCRICAO_PROPRIEDADE#(lf),NUMERO_PLANEJAMENTO#(lf),CHAVE_DE_ACESSO#(lf),case#(lf)#(tab)when FF.ORIGEM = 'DTS' #(tab)#(tab)#(tab)#(tab)then 'DTS'#(lf)#(tab)when COD_CONDICAO_PAGAMENTO is null#(tab)then 'N/A'#(lf)#(tab)else COD_CONDICAO_PAGAMENTO#(lf) end #(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)as COD_CONDICAO_PAGAMENTO#(lf),DNO.DESCRICAO_NATUREZA_OPERACAO#(lf),CIDADE_NF#(lf),ESTADO_NF#(lf),DCEN.CGC AS CNPJ_CENTRO#(lf)#(lf)FROM FATO_FATURAMENTO FF#(lf)#(lf)LEFT JOIN (select distinct ID_EMITENTE, ID_EMITENTE_SAN, COD_MATRIZ, NOME_EMITENTE from DIM_EMITENTE where ORIGEM IN('SAP', 'DTS')) DE#(lf)#(tab)#(tab)   on FF.COD_EMITENTE = DE.ID_EMITENTE#(lf)#(lf)LEFT JOIN DIM_ITEM_REFERENCIA DIR#(lf)#(tab)on FF.COD_ITEM = DIR.ID_ITEM AND DIR.COD_EMPRESA = 1000#(lf)#(lf)LEFT JOIN DIM_NATUREZA_OPERACAO DNO#(lf)    ON FF.SURROGATE_ID_NATUREZA_OPERACAO = DNO.SURROGATE_ID_NATUREZA_OPERACAO#(lf)#(lf)-- Subconsulta para obter o peso bruto da embalagem por lote#(lf)LEFT JOIN (#(lf)    SELECT DISTINCT#(lf)        A.LOTE,#(lf)        A.COD_ITEM,#(lf)        A.LOTE_FORNECEDOR,#(lf)        A.PESO_BRUTO_EMBALAGEM_LOTE AS PESO_BRUTO_EMBALAGEM_UNIT#(lf)    FROM DATAWAREHOUSE.DBO.FATO_ESTOQUE A#(lf)    WHERE A.ORIGEM = 'SAP'#(lf)) FE#(lf)    ON FE.LOTE = FF.NUMERO_LOTE#(lf)    AND FE.COD_ITEM = FF.COD_ITEM_MOVTO#(lf)#(lf)LEFT JOIN DIM_CENTRO DCEN#(lf)    ON FF.SURROGATE_ID_CENTRO = DCEN.SURROGATE_ID_CENTRO#(lf)#(lf)WHERE MOVIMENTO_CONTABIL = 'SIM'#(lf)and DT_DOCTO >= '2022-01-01'#(lf)and not (COD_EMITENTE = '4000001165' and DT_DOCTO between '2022-01-01' and '2022-12-31') --FOI RETIRADO AS VENDAS DA MONTEPINHO, POIS OS DESCARTES DE NOV/DEZ DE 2022 FORAM INPUTADOS NA TABELA FATO_DESCARTE_PRD, PARA EVITAR DUPLICIDADE#(lf)and not (NOME_EMITENTE like 'MONTEPINHO%' and DT_DOCTO between '2023-07-01' and '2024-08-30') --FOI RETIRADO AS VENDAS DA MONTEPINHO, POIS OS DESCARTES DE NOV/DEZ DE 2022 FORAM INPUTADOS NA TABELA FATO_DESCARTE_PRD, PARA EVITAR DUPLICIDADE (ano safra 23/24)#(lf)#(lf)and not (DIR.CENTRO_LUCRO = 'IN100006' and (DESC_ITEM_SAN like '%PLANO%' or DESC_ITEM_SAN like '%BELAPRECIS%'))#(lf)and ID_ITEM not in('000000000002509522','000000000002503023','000000000002503024','000000000002502731','000000000002503411')#(lf)and NATUREZA_OPERACAO <> '5922AA'"]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Origem,{{"id_cta_ctbl", Int64.Type}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Tipo Alterado",620102008,510101001,Replacer.ReplaceValue,{"id_cta_ctbl"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Replaced Value",{{"id_doc", "NOTA FISCAL"}}),
+				    #"Consulta Acrescentada" = Table.Combine({#"Colunas Renomeadas", #"Descarte|Rec_PRD"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Consulta Acrescentada", each true),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Linhas Filtradas",null,"REAIS",Replacer.ReplaceValue,{"istroca"}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Valor Substituído", {"cod_produto"}, d_produtos, {"chave_item"}, "d_produtos", JoinKind.LeftOuter),
+				    #"d_produtos Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "d_produtos", {"centro_de_lucro"}, {"d_produtos.centro_de_lucro"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"d_produtos Expandido",{"id_centro_lucro"}),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Colunas Removidas",{{"d_produtos.centro_de_lucro", "id_centro_lucro"}}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Colunas Renomeadas2", each [cod_produto] <> "000000000002503411"),
+				    #"Consulta Acrescentada1" = Table.Combine({#"Linhas Filtradas1", #"f_nota_fiscal (servico)", #"f_royalties (franquias)"}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Consulta Acrescentada1", "chave_item", each [cod_produto]&[referencia])
+				in
+				    #"Personalização Adicionada"
+
+	changedProperty = IsHidden
+
+	annotation PBI_QueryRelationships = {"columnCount":62,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/FATO_FATURAMENTO/Origem.{id_emitente,0}","Section1/FATO_FATURAMENTO/Origem.{cfop,1}","Section1/FATO_FATURAMENTO/Origem.{id_doc,4}","Section1/FATO_FATURAMENTO/Origem.{serie,5}","Section1/FATO_FATURAMENTO/Origem.{id_data,6}","Section1/FATO_FATURAMENTO/Origem.{id_data_vcto,7}","Section1/FATO_FATURAMENTO/Origem.{id_safra,8}","Section1/FATO_FATURAMENTO/Tipo Alterado.{id_familia,9}","Section1/FATO_FATURAMENTO/Origem.{familia_com,10}","Section1/FATO_FATURAMENTO/Origem.{id_prod,11}","Section1/FATO_FATURAMENTO/Origem.{cod_produto,12}","Section1/FATO_FATURAMENTO/Origem.{referencia,13}","Section1/FATO_FATURAMENTO/Origem.{unid,14}","Section1/FATO_FATURAMENTO/Origem.{ft_qtde,15}","Section1/FATO_FATURAMENTO/Origem.{id_vendedor,16}","Section1/FATO_FATURAMENTO/Replaced Value.{id_cta_ctbl,17}","Section1/FATO_FATURAMENTO/Origem.{id_segmento,18}","Section1/FATO_FATURAMENTO/Origem.{id_mix,19}","Section1/FATO_FATURAMENTO/Origem.{id_mix_atual,20}","Section1/FATO_FATURAMENTO/Origem.{id_filial,21}","Section1/FATO_FATURAMENTO/Origem.{ft_valor,22}","Section1/FATO_FATURAMENTO/Origem.{INCENTIVO_PRD,23}","Section1/FATO_FATURAMENTO/Origem.{id_visao,24}","Section1/FATO_FATURAMENTO/Origem.{nome_deposito,25}","Section1/FATO_FATURAMENTO/Origem.{op_ref,26}","Section1/FATO_FATURAMENTO/Origem.{ordem_venda,27}","Section1/FATO_FATURAMENTO/Origem.{tipo_pedido,28}","Section1/FATO_FATURAMENTO/Origem.{tipo_custo,29}","Section1/FATO_FATURAMENTO/Origem.{contrato,30}","Section1/FATO_FATURAMENTO/Origem.{id_centro_lucro,31}","Section1/FATO_FATURAMENTO/Origem.{preco_sugerido,32}","Section1/FATO_FATURAMENTO/Origem.{preco_minimo,33}","Section1/FATO_FATURAMENTO/Origem.{preco_combinado,34}","Section1/FATO_FATURAMENTO/Origem.{preco_sugerido_contrato,35}","Section1/FATO_FATURAMENTO/Origem.{PRECO_SUGERIDO_LISTA,36}","Section1/FATO_FATURAMENTO/Origem.{istroca,37}","Section1/FATO_FATURAMENTO/Origem.{tipo_doc,38}","Section1/FATO_FATURAMENTO/Origem.{cidade_nf,39}","Section1/FATO_FATURAMENTO/Origem.{estado_nf,40}","Section1/FATO_FATURAMENTO/Origem.{GRUPO_FATURAMENTO,41}","Section1/FATO_FATURAMENTO/Origem.{CLASSIFICACAO_FATURAMENTO,42}","Section1/FATO_FATURAMENTO/Origem.{COD_EMPRESA,43}","Section1/FATO_FATURAMENTO/Origem.{SURROGATE_ID_FILIAL,45}","Section1/FATO_FATURAMENTO/Origem.{COD_FILIAL,46}","Section1/FATO_FATURAMENTO/Origem.{SURROGATE_ID_CENTRO,47}","Section1/FATO_FATURAMENTO/Origem.{COD_CENTRO,48}","Section1/FATO_FATURAMENTO/Origem.{SURROGATE_ID_CANAL_VENDA,49}","Section1/FATO_FATURAMENTO/Origem.{DOC_CONTABIL,50}","Section1/FATO_FATURAMENTO/Origem.{DOC_FATURAMENTO,51}","Section1/FATO_FATURAMENTO/Origem.{NATUREZA_OPERACAO,54}","Section1/FATO_FATURAMENTO/Origem.{DT_EMISSAO,57}","Section1/FATO_FATURAMENTO/Origem.{SURROGATE_ID_EMITENTE,66}","Section1/FATO_FATURAMENTO/Origem.{SURROGATE_ID_VENDEDOR,67}","Section1/FATO_FATURAMENTO/Origem.{NUMERO_LOTE,68}","Section1/FATO_FATURAMENTO/Origem.{COD_PROPRIEDADE,69}","Section1/FATO_FATURAMENTO/Origem.{DESCRICAO_PROPRIEDADE,70}","Section1/FATO_FATURAMENTO/Origem.{NUMERO_PLANEJAMENTO,72}","Section1/FATO_FATURAMENTO/Origem.{COD_GESTOR,74}","Section1/FATO_FATURAMENTO/Origem.{GESTOR,75}","Section1/FATO_FATURAMENTO/Origem.{CGC_GESTOR,76}","Section1/FATO_FATURAMENTO/Origem.{CHAVE_DE_ACESSO,78}","Section1/FATO_FATURAMENTO/Origem.{MOVIMENTO_CONTABIL,79}"],"ColumnCount":62,"KeyColumnNames":[],"ColumnIdentities":["Section1/FATO_FATURAMENTO/Origem.{id_emitente,0}","Section1/FATO_FATURAMENTO/Origem.{cfop,1}","Section1/FATO_FATURAMENTO/Origem.{id_doc,4}","Section1/FATO_FATURAMENTO/Origem.{serie,5}","Section1/FATO_FATURAMENTO/Origem.{id_data,6}","Section1/FATO_FATURAMENTO/Origem.{id_data_vcto,7}","Section1/FATO_FATURAMENTO/Origem.{id_safra,8}","Section1/FATO_FATURAMENTO/Tipo Alterado.{id_familia,9}","Section1/FATO_FATURAMENTO/Origem.{familia_com,10}","Section1/FATO_FATURAMENTO/Origem.{id_prod,11}","Section1/FATO_FATURAMENTO/Origem.{cod_produto,12}","Section1/FATO_FATURAMENTO/Origem.{referencia,13}","Section1/FATO_FATURAMENTO/Origem.{unid,14}","Section1/FATO_FATURAMENTO/Origem.{ft_qtde,15}","Section1/FATO_FATURAMENTO/Origem.{id_vendedor,16}","Section1/FATO_FATURAMENTO/Replaced Value.{id_cta_ctbl,17}","Section1/FATO_FATURAMENTO/Origem.{id_segmento,18}","Section1/FATO_FATURAMENTO/Origem.{id_mix,19}","Section1/FATO_FATURAMENTO/Origem.{id_mix_atual,20}","Section1/FATO_FATURAMENTO/Origem.{id_filial,21}","Section1/FATO_FATURAMENTO/Origem.{ft_valor,22}","Section1/FATO_FATURAMENTO/Origem.{INCENTIVO_PRD,23}","Section1/FATO_FATURAMENTO/Origem.{id_visao,24}","Section1/FATO_FATURAMENTO/Origem.{nome_deposito,25}","Section1/FATO_FATURAMENTO/Origem.{op_ref,26}","Section1/FATO_FATURAMENTO/Origem.{ordem_venda,27}","Section1/FATO_FATURAMENTO/Origem.{tipo_pedido,28}","Section1/FATO_FATURAMENTO/Origem.{tipo_custo,29}","Section1/FATO_FATURAMENTO/Origem.{contrato,30}","Section1/FATO_FATURAMENTO/Origem.{id_centro_lucro,31}","Section1/FATO_FATURAMENTO/Origem.{preco_sugerido,32}","Section1/FATO_FATURAMENTO/Origem.{preco_minimo,33}","Section1/FATO_FATURAMENTO/Origem.{preco_combinado,34}","Section1/FATO_FATURAMENTO/Origem.{preco_sugerido_contrato,35}","Section1/FATO_FATURAMENTO/Origem.{PRECO_SUGERIDO_LISTA,36}","Section1/FATO_FATURAMENTO/Origem.{istroca,37}","Section1/FATO_FATURAMENTO/Origem.{tipo_doc,38}","Section1/FATO_FATURAMENTO/Origem.{cidade_nf,39}","Section1/FATO_FATURAMENTO/Origem.{estado_nf,40}","Section1/FATO_FATURAMENTO/Origem.{GRUPO_FATURAMENTO,41}","Section1/FATO_FATURAMENTO/Origem.{CLASSIFICACAO_FATURAMENTO,42}","Section1/FATO_FATURAMENTO/Origem.{COD_EMPRESA,43}","Section1/FATO_FATURAMENTO/Origem.{SURROGATE_ID_FILIAL,45}","Section1/FATO_FATURAMENTO/Origem.{COD_FILIAL,46}","Section1/FATO_FATURAMENTO/Origem.{SURROGATE_ID_CENTRO,47}","Section1/FATO_FATURAMENTO/Origem.{COD_CENTRO,48}","Section1/FATO_FATURAMENTO/Origem.{SURROGATE_ID_CANAL_VENDA,49}","Section1/FATO_FATURAMENTO/Origem.{DOC_CONTABIL,50}","Section1/FATO_FATURAMENTO/Origem.{DOC_FATURAMENTO,51}","Section1/FATO_FATURAMENTO/Origem.{NATUREZA_OPERACAO,54}","Section1/FATO_FATURAMENTO/Origem.{DT_EMISSAO,57}","Section1/FATO_FATURAMENTO/Origem.{SURROGATE_ID_EMITENTE,66}","Section1/FATO_FATURAMENTO/Origem.{SURROGATE_ID_VENDEDOR,67}","Section1/FATO_FATURAMENTO/Origem.{NUMERO_LOTE,68}","Section1/FATO_FATURAMENTO/Origem.{COD_PROPRIEDADE,69}","Section1/FATO_FATURAMENTO/Origem.{DESCRICAO_PROPRIEDADE,70}","Section1/FATO_FATURAMENTO/Origem.{NUMERO_PLANEJAMENTO,72}","Section1/FATO_FATURAMENTO/Origem.{COD_GESTOR,74}","Section1/FATO_FATURAMENTO/Origem.{GESTOR,75}","Section1/FATO_FATURAMENTO/Origem.{CGC_GESTOR,76}","Section1/FATO_FATURAMENTO/Origem.{CHAVE_DE_ACESSO,78}","Section1/FATO_FATURAMENTO/Origem.{MOVIMENTO_CONTABIL,79}"],"RelationshipInfo":[]}
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,39 @@
+table d_descarte_sementes
+	lineageTag: 854bd198-678a-43da-bca4-539d6843cff7
+
+	column id_descarte
+		dataType: int64
+		formatString: 0
+		lineageTag: df5b7fa1-1608-45a8-b497-0c6f41c312f2
+		summarizeBy: sum
+		sourceColumn: id_descarte
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DESCARTE SEMENTES'
+		dataType: string
+		lineageTag: e1bbef43-1741-4f25-846c-d46e484e02f6
+		summarizeBy: none
+		sourceColumn: DESCARTE SEMENTES
+		sortByColumn: id_descarte
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_descarte_sementes-39f66581-04ee-4576-9370-665d4e6fb9d4 = m
+		mode: import
+		queryGroup: Factors
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUQr29FWK1YlWMgKy/Q43+yvFxgIA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [id_descarte = _t, #"DESCARTE SEMENTES" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"id_descarte", Int64.Type}, {"DESCARTE SEMENTES", type text}})
+				in
+				    #"Tipo Alterado"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

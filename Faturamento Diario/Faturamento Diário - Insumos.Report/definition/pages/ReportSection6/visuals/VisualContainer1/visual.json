@@ -1,0 +1,118 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "VisualContainer1",
+  "position": {
+    "x": 15.80246913580247,
+    "y": 507.65432098765433,
+    "z": 0,
+    "height": 176.79012345679013,
+    "width": 731.85185185185185,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "INFORMAÇÕES GERAIS",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16px",
+                      "textDecoration": "underline"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "PEDIDO:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16px"
+                    }
+                  },
+                  {
+                    "value": " Contratos de venda de insumos emitidos.",
+                    "textStyle": {
+                      "fontSize": "16px"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "DATA REFERÊNCIA:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16px"
+                    }
+                  },
+                  {
+                    "value": " Pedidos - Data de aprovação ou, quando esta for nula, a data de implantação do item.",
+                    "textStyle": {
+                      "fontSize": "16px"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\t\t\t\t\t\t\t   Vendas Futuras - Data de emissão da NF.",
+                    "textStyle": {
+                      "fontSize": "16px"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\t\t\t\t\t\t\t   Distratos - Data da aprovação (ou implantação) do pedido origem.",
+                    "textStyle": {
+                      "fontSize": "16px"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\t\t\t\t\t\t\t   Desfazimentos - Data de transação (implantação) da NF no sistema.",
+                    "textStyle": {
+                      "fontSize": "16px"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\t\t\t\t\t\t\t   ",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

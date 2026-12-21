@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "9031461320a7a860e4d5",
+  "position": {
+    "x": 617.98529564377463,
+    "y": 0,
+    "z": 24002,
+    "height": 300.16428645554765,
+    "width": 300.16428645554765,
+    "tabOrder": 52001
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "VALOR ATUAL"
+                }
+              },
+              "queryRef": "MEDIDAS.VALOR ATUAL",
+              "nativeQueryRef": "VALOR ATUAL"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_data_movto"
+                    }
+                  },
+                  "Property": "ano"
+                }
+              },
+              "queryRef": "d_data_movto.ano",
+              "nativeQueryRef": "ano"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "parentGroupName": "b70067c02079e45089d6"
+}

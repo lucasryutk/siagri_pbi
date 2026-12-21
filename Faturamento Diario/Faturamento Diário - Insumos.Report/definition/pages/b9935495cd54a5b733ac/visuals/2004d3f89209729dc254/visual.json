@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "2004d3f89209729dc254",
+  "position": {
+    "x": 81.253091508656226,
+    "y": 0,
+    "z": 8000,
+    "height": 79.142621599340487,
+    "width": 158.28524319868097,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "RELATÓRIO ROYALTIES",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "24px"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

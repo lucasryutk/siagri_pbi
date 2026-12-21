@@ -1,0 +1,477 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "357a0d997b698d75cad2",
+  "position": {
+    "x": 608.7118813608879,
+    "y": 437.85011021307855,
+    "z": 0,
+    "height": 193.73989713445997,
+    "width": 416.63482733284354,
+    "tabOrder": 23000
+  },
+  "visual": {
+    "visualType": "variance8E4BB1B41A8942A7B897C7014A6E1F56",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_c_lucro_sap"
+                    }
+                  },
+                  "Property": "nome_c_lucro"
+                }
+              },
+              "queryRef": "d_c_lucro_sap.nome_c_lucro",
+              "displayName": "MIX"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_filial"
+                    }
+                  },
+                  "Property": "regional_new"
+                }
+              },
+              "queryRef": "d_filial.regional_new",
+              "displayName": "REGIONAL"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_filial"
+                    }
+                  },
+                  "Property": "CANAL DE VENDA"
+                }
+              },
+              "queryRef": "d_filial.CANAL DE VENDA"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "VALOR TOTAL PEDIDO"
+                }
+              },
+              "queryRef": "d_visao_fat.VALOR TOTAL PEDIDO"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "MARGEM BRUTA PEDIDO"
+                }
+              },
+              "queryRef": "d_visao_fat.MARGEM BRUTA PEDIDO"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "M.B. PEDIDO (%)"
+                }
+              },
+              "queryRef": "d_visao_fat.M.B. PEDIDO (%)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "QTDE PEDIDO"
+                }
+              },
+              "queryRef": "d_visao_fat.QTDE PEDIDO"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "MEDIDAS"
+                  }
+                },
+                "Property": "VALOR TOTAL PEDIDO"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "version": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'5.4.1'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "licenseSettings": [
+        {
+          "properties": {
+            "licenseKey": {
+              "expr": {
+                "Literal": {
+                  "Value": "'zcaF94HnDDG4xKBsRBWwALuFJUN3wXYuzUJIsn7eXtw9+JWJhrBNgaJ30w+5J2EcXx3ExE7C+4t46Hh9TcCqA3siY29tcGFueSI6IkJlbGFncmljb2xhIiwiZXhwaXJ5RGF0ZSI6IjIwMjYtMDQtMTUiLCJuT2ZVc2VycyI6IjUwIiwibGljZW5zZVR5cGUiOiJQYWlkIiwidmlzdWFsVHlwZSI6IkFsbCJ9'"
+                }
+              }
+            },
+            "lastLicenseCheck": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2025-05-27T20:18:14.784Z'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "proFeaturesSettings": [
+        {
+          "properties": {
+            "proFeaturesUnlocked": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "proFeaturesDisabledByUser": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoriesMetadata": [
+        {
+          "properties": {
+            "collapsed": {
+              "expr": {
+                "Literal": {
+                  "Value": "'[\"DEFENSIVOS\",\"FERTILIZANTES\",\"SEMENTES\",\"ADUBO FOLIAR\",\"F. ESPECIAIS\",\"LONDRINA\",\"PONTA GROSSA\",\"ITAPEVA\",\"CORPORATIVO\",\"PARANÁ (SP)\",\"SEMENTES PR NORTE PIONEIRO\",\"SEMENTES PR NORTE CENTRAL\",\"SEMENTES SÃO PAULO\",\"SEMENTES PR SUL\",\"SEMENTES CORPORATIVO\",\"SEMENTES BELAGRICOLA FRANQUIA\",\"DEFENSIVOS PR NORTE PIONEIRO\",\"DEFENSIVOS PR SUL\",\"DEFENSIVOS PR NORTE CENTRAL\",\"DEFENSIVOS SÃO PAULO\",\"DEFENSIVOS CORPORATIVO\",\"DEFENSIVOS BELAGRICOLA FRANQUIA\",\"FERTILIZANTES PR NORTE PIONEIRO\",\"FERTILIZANTES PR NORTE CENTRAL\",\"FERTILIZANTES SÃO PAULO\",\"FERTILIZANTES PR SUL\",\"FERTILIZANTES BELAGRICOLA FRANQUIA\",\"FERTILIZANTES CORPORATIVO\",\"ADUBO FOLIAR PR NORTE CENTRAL\",\"ADUBO FOLIAR PR SUL\",\"ADUBO FOLIAR SÃO PAULO\",\"ADUBO FOLIAR PR NORTE PIONEIRO\",\"ADUBO FOLIAR CORPORATIVO\",\"ADUBO FOLIAR BELAGRICOLA FRANQUIA\",\"F. ESPECIAIS PR NORTE PIONEIRO\",\"F. ESPECIAIS PR NORTE CENTRAL\",\"F. ESPECIAIS PR SUL\",\"F. ESPECIAIS SÃO PAULO\",\"F. ESPECIAIS BELAGRICOLA FRANQUIA\",\"F. ESPECIAIS CORPORATIVO\",\"BIOLOGICOS SÃO PAULO\",\"BIOLOGICOS PR SUL\",\"BIOLOGICOS PR NORTE PIONEIRO\",\"BIOLOGICOS PR NORTE CENTRAL\",\"BIOLOGICOS BELAGRICOLA FRANQUIA\",\"BIOLOGICOS CORPORATIVO\",\"BIOLOGICOS\",\"SERVIÇOS\"]'"
+                }
+              }
+            },
+            "userChangedExpandCollapse": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "titleSettings": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legendHeaderSettings": [
+        {
+          "properties": {
+            "actual": {
+              "expr": {
+                "Literal": {
+                  "Value": "'R. LÍQUIDA PENDENTE'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataLabelSettings": [
+        {
+          "properties": {
+            "decimalPlaces": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            },
+            "units": {
+              "expr": {
+                "Literal": {
+                  "Value": "'K'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "chartSettings": [
+        {
+          "properties": {
+            "showAsTable": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnSettings": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"actual\":{\"invert\":false,\"scaleGroup\":1,\"format\":0,\"tableView\":{\"bold\":true,\"textColor\":\"\",\"backgroundFill\":\"\",\"markerStyle\":5,\"border\":\"\",\"showAsTable\":2,\"hidden\":false,\"hiddenFromGroups\":[]},\"chartView\":{\"bold\":false,\"textColor\":\"\",\"backgroundFill\":\"\",\"markerStyle\":5,\"border\":\"\",\"showAsTable\":0,\"hidden\":false,\"hiddenFromGroups\":[]}}}'"
+                }
+              }
+            },
+            "valueChart": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "showGrandTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridlineDensityTable": {
+              "expr": {
+                "Literal": {
+                  "Value": "5L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "designSettings": [
+        {
+          "properties": {
+            "style": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "neutralColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7A724C'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categorySettings": [
+        {
+          "properties": {
+            "rowHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            },
+            "height": {
+              "expr": {
+                "Literal": {
+                  "Value": "19D"
+                }
+              }
+            },
+            "showTopNForm": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "topNSettings": {
+              "expr": {
+                "Literal": {
+                  "Value": "'[{\"category\":\"MIX\",\"dataProperty\":0,\"columnName\":\"actual\",\"level\":0,\"number\":5,\"numberInFocusMode\":20,\"type\":0}]'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7A724C'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'SALDO PENDENTE - MIX, REGIONAL & CANAL DE VENDA'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "parentGroupName": "313fffa908b307e37d96"
+}

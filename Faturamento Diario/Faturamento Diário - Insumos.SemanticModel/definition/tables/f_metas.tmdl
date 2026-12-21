@@ -1,0 +1,86 @@
+table f_metas
+	lineageTag: ccfeda75-db93-456d-adb8-a746f40c3315
+
+	column id_data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 89f0f07d-f881-48a6-abd2-14e4460c08ce
+		summarizeBy: none
+		sourceColumn: id_data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column id_cta_ctbl
+		dataType: double
+		lineageTag: 0903b775-bfb1-41f3-b339-41f678bf1d02
+		summarizeBy: none
+		sourceColumn: id_cta_ctbl
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_filial
+		dataType: string
+		lineageTag: 787e0a9e-0e36-4f08-8507-06c6f5fda717
+		summarizeBy: none
+		sourceColumn: id_filial
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ft_valor
+		dataType: double
+		lineageTag: 1aa74dce-c5b0-4e7d-88f3-2e0a4e1acabf
+		summarizeBy: sum
+		sourceColumn: ft_valor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_vendedor
+		dataType: string
+		lineageTag: 1625c9b6-f787-4537-965d-315780ddcf3a
+		summarizeBy: none
+		sourceColumn: id_vendedor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_centro_lucro
+		dataType: string
+		lineageTag: 9ead3469-be8d-4136-81d5-f2a7b4b48700
+		summarizeBy: none
+		sourceColumn: id_centro_lucro
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_metas-5ad6cb2e-26d0-456b-9315-20b8759cf0e5 = m
+		mode: import
+		queryGroup: DataBases\CO
+		source =
+				let
+				    Fonte = Sql.Database("sqlbicc", "Datawarehouse", [Query="SELECT#(lf) PERIODO#(tab)#(tab)   as id_data#(lf),CONTA_CONTABIL    as id_cta_ctbl#(lf)--,B.id_mix#(tab)#(tab)   as id_mix#(lf),CANAL_VENDA#(tab)   as id_filial#(lf),VALOR#(tab)#(tab)#(tab)   as ft_valor#(tab)#(tab)#(tab)   #(lf),COD_CONSULTOR     as id_vendedor#(lf),B.id_centro_lucro as id_centro_lucro#(lf)FROM FATO_META_CONSULTOR A#(lf)LEFT JOIN#(lf)#(tab)(select * from Controladoria.dbo.d_mix#(lf)#(tab) union all#(lf)#(tab) select 20, 'BIOLOGICOS','IN100009','','',1#(lf)#(tab)) B#(lf) ON A.MIX = B.nome_mix#(lf)#(lf)WHERE year(PERIODO) <= 2025 -- 2026 VOLTAMOS PARA META NO EXCEL"]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"id_cta_ctbl", type number}}),
+				    #"Consulta Acrescentada" = Table.Combine({#"Tipo Alterado", f_Meta_Consultor}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Consulta Acrescentada",{{"id_data", type date}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

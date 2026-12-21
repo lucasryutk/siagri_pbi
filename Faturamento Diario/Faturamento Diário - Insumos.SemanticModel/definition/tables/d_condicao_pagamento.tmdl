@@ -1,0 +1,42 @@
+table d_condicao_pagamento
+	lineageTag: c4fcd3d2-ed12-42a1-9ae0-494a7f4475e3
+
+	column id_cond_pagto
+		dataType: string
+		lineageTag: dd20ae15-d571-4e05-ab05-a5c488d10ed8
+		summarizeBy: none
+		sourceColumn: id_cond_pagto
+
+		annotation SummarizationSetBy = Automatic
+
+	column condicao_pagamento
+		dataType: string
+		lineageTag: 57685732-cddb-4cf1-af7e-a8fef85d4993
+		summarizeBy: none
+		sourceColumn: condicao_pagamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column condição_pagamento_resumida
+		dataType: string
+		lineageTag: 02f7c236-14f5-4eb0-aaa2-9bfbba4bb607
+		summarizeBy: none
+		sourceColumn: condição_pagamento_resumida
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_condicao_pagamento = m
+		mode: import
+		queryGroup: Dimensions\CO
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("VY3LCoAgEEV/RVwHai9oOWSEi1TUWhT+S//WjzUGRbO5cM+Zx3HwXUrFK+5hhmWyyTGwaRqNB+14rh5fE3+dbDMxwWsbYsc1YPoA+7fe0vNU9iiVZNpAfNGAqCFIlR8DRd0zJXop/kKniLxkaVYAtpI53w==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [id_cond_pagto = _t, condicao_pagamento = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"id_cond_pagto", type text}, {"condicao_pagamento", type text}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Tipo Alterado", "condição_pagamento_resumida", each if [condicao_pagamento] = "PAGAMENTO A PRAZO" then "À PRAZO" else "CURTO PRAZO")
+				in
+				    #"Coluna Condicional Adicionada"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

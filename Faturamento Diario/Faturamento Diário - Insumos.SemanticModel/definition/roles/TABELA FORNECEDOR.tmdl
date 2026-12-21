@@ -1,0 +1,9 @@
+role 'TABELA FORNECEDOR'
+	modelPermission: read
+
+	tablePermission cost_center_filiais = [user_mail] = username()
+
+	tablePermission cost_center_regionais = [user_mail] = username()
+
+	annotation PBI_Id = ad72db52274d44b29e8193abbc2c2437
+

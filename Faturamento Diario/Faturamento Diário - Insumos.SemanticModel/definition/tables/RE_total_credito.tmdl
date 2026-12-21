@@ -1,0 +1,107 @@
+table RE_total_credito
+	lineageTag: 028bf10e-dec1-461f-be97-ef4938f97e21
+
+	measure Total_credito_RE = SUM(RE_total_credito[Total])
+		lineageTag: f2bac7c1-15c2-449e-a1c1-e32bc7de4b25
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Status_General_Total = CALCULATE(DISTINCTCOUNT(RE_total_credito[COD_MATRIZ]))
+		formatString: #,0
+		lineageTag: ab9fe247-9bcd-4620-b4c1-4a13730a2de4
+
+	column CodigoClienteSap
+		dataType: string
+		lineageTag: b70d7e74-896d-4f69-991d-b00b90da50ab
+		summarizeBy: none
+		sourceColumn: CodigoClienteSap
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commodity
+		dataType: string
+		lineageTag: a83eebb5-b061-4bf3-89e2-9ee5c8b8d9ad
+		summarizeBy: none
+		sourceColumn: Commodity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantidade
+		dataType: double
+		lineageTag: 7e7cf8dd-d0dd-4d7e-a7aa-fa92f128629b
+		summarizeBy: sum
+		sourceColumn: Quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor (SC)'
+		dataType: double
+		lineageTag: 446c0ec5-e1ab-4a0a-aa12-769bbdb44642
+		summarizeBy: sum
+		sourceColumn: Valor (SC)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Total
+		dataType: double
+		formatString: #,0
+		lineageTag: 8596b1ae-d2d1-462c-afcb-96304dcb9847
+		summarizeBy: sum
+		sourceColumn: Total
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_canal_venda =
+			
+			VAR canal_venda_conecta = LOOKUPVALUE(RE_base[id_canal_venda],RE_base[id_emitente],RE_total_credito[CodigoClienteSap])
+			VAR canal_venda_emitente = LOOKUPVALUE(d_emitente[canal_venda],d_emitente[id_emitente],RE_total_credito[CodigoClienteSap])
+			VAR step3 =
+			IF(canal_venda_conecta IN{"Z105","Z088","Z104","Z106"},"Z001",
+			IF(canal_venda_emitente IN{"Z105","Z088","Z104","Z106"},"Z001",
+			    IF(RE_total_credito[COD_MATRIZ]="1000022879","Z001",IF(ISBLANK(canal_venda_conecta)=TRUE(),canal_venda_emitente,canal_venda_conecta))
+			)
+			)
+			RETURN
+			IF(step3=BLANK(),"Z001",step3)
+		lineageTag: 77583829-6a9c-4f58-a7d4-0f08fc84832b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_MATRIZ
+		dataType: string
+		lineageTag: 9f7fb2ff-8665-45f3-ac2e-132fd8b1abca
+		summarizeBy: none
+		sourceColumn: COD_MATRIZ
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RE_total_credito = m
+		mode: import
+		source =
+				let
+				    Fonte = SharePoint.Files("https://belagricola.sharepoint.com/sites/planejamento.financeiro", [ApiVersion = 15]),
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each [Name] = "base TI v29.xlsx"),
+				    #"base TI xlsx_https://belagricola sharepoint com/sites/planejamento financeiro/File Server/Arquivos RE/Base Clientes Filiais/" = #"Linhas Filtradas"{[Name="base TI v29.xlsx",#"Folder Path"="https://belagricola.sharepoint.com/sites/planejamento.financeiro/File Server/Arquivos RE/Base Clientes Filiais/"]}[Content],
+				    #"Pasta de Trabalho Importada do Excel" = Excel.Workbook(#"base TI xlsx_https://belagricola sharepoint com/sites/planejamento financeiro/File Server/Arquivos RE/Base Clientes Filiais/"),
+				    Sheet1_Sheet = #"Pasta de Trabalho Importada do Excel"{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"CodigoClienteSap", Int64.Type}, {"COD_MATRIZ", Int64.Type}, {"Commodity", type text}, {"Quantidade", type number}, {"Valor (SC)", type number}, {"Total", type number}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"CodigoClienteSap", "COD_MATRIZ", "Commodity", "Quantidade", "Valor (SC)", "Total"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Outras Colunas Removidas",{{"CodigoClienteSap", type text}, {"COD_MATRIZ", type text}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Tipo Alterado1", {"CodigoClienteSap"}, d_emitente, {"id_emitente"}, "d_emitente", JoinKind.LeftOuter),
+				    #"d_emitente Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "d_emitente", {"id_matriz"}, {"d_emitente.id_matriz"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"d_emitente Expandido",{"COD_MATRIZ"}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Colunas Removidas",{"CodigoClienteSap", "d_emitente.id_matriz", "Commodity", "Quantidade", "Valor (SC)", "Total"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Reordenadas",{{"d_emitente.id_matriz", "COD_MATRIZ"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

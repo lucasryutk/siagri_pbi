@@ -1,0 +1,329 @@
+table d_data
+	lineageTag: 1ba1475d-8bfd-494c-af71-5e85e7ba28f0
+
+	column PERÍODO
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f8350eb5-de03-45df-9d66-1a5a220ebcf7
+		summarizeBy: none
+		sourceColumn: PERÍODO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANO FISCAL'
+		dataType: int64
+		lineageTag: 33c456b3-9b62-45e9-8d13-f3a2ea6e9bea
+		summarizeBy: sum
+		sourceColumn: ANO FISCAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_semestre
+		dataType: string
+		lineageTag: e24ecc60-bf31-499e-8aaa-e0afc8ee846c
+		summarizeBy: none
+		sourceColumn: id_semestre
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column semestre
+		dataType: string
+		lineageTag: 17970b93-7598-49e8-9e71-f7b38d648028
+		summarizeBy: none
+		sourceColumn: semestre
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_trimestre
+		dataType: string
+		lineageTag: 8344dfae-cee8-459f-9e15-7bea35b6a08a
+		summarizeBy: none
+		sourceColumn: id_trimestre
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre
+		dataType: string
+		lineageTag: 57e0e934-f0a4-48aa-8c02-7a2717a11c65
+		summarizeBy: none
+		sourceColumn: trimestre
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_mes
+		dataType: double
+		lineageTag: bab7fe0a-df9a-4932-93ef-763525aa708f
+		summarizeBy: sum
+		sourceColumn: id_mes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MÊS
+		dataType: string
+		lineageTag: f4e7428f-315f-424b-a38d-61df99f85f40
+		summarizeBy: none
+		sourceColumn: MÊS
+		sortByColumn: ID_MÊS_SF
+
+		changedProperty = IsHidden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_mes_ano
+		dataType: string
+		lineageTag: 98ebab7c-cc2a-43ab-bac2-32eab66e07d5
+		summarizeBy: none
+		sourceColumn: id_mes_ano
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column MÊS&ANO
+		dataType: string
+		lineageTag: 2ce456d6-cf4d-4bcc-a0dd-eb154eb8dbb9
+		summarizeBy: none
+		sourceColumn: MÊS&ANO
+		sortByColumn: id_mes_ano
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_graos
+		dataType: string
+		lineageTag: d5d195f2-840b-499e-bc9c-8218cbd7ec4e
+		summarizeBy: none
+		sourceColumn: ano_graos
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_sem_graos
+		dataType: string
+		lineageTag: 021240d7-8702-4103-b67a-5e0ee5d925e9
+		summarizeBy: none
+		sourceColumn: id_sem_graos
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sem_graos
+		dataType: string
+		lineageTag: e542cd14-c464-44a8-85b2-e4260e6edba8
+		summarizeBy: none
+		sourceColumn: sem_graos
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANO COMERCIAL'
+		dataType: string
+		lineageTag: 0ce2d399-a2f9-47a6-9a60-974983a83483
+		summarizeBy: none
+		sourceColumn: ANO COMERCIAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_sem_insumos
+		dataType: string
+		lineageTag: c25f5abc-53d7-453d-9698-59da902cdb4d
+		summarizeBy: none
+		sourceColumn: id_sem_insumos
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sem_insumos
+		dataType: string
+		lineageTag: 289c3c4e-8140-4cc0-89c9-a6f9ad97947f
+		summarizeBy: none
+		sourceColumn: sem_insumos
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'semestre abv'
+		dataType: string
+		lineageTag: b8bade75-0904-4fb4-9161-759ed938e91b
+		summarizeBy: none
+		sourceColumn: semestre abv
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column semester
+		dataType: string
+		lineageTag: 48c26163-1031-43bc-beaf-3c776ada8508
+		summarizeBy: none
+		sourceColumn: semester
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'trimestre abv'
+		dataType: string
+		lineageTag: 73cfaca7-eb8a-451f-9a85-76870c71f053
+		summarizeBy: none
+		sourceColumn: trimestre abv
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: string
+		lineageTag: a0f445e6-b2b6-4694-96fb-097101508288
+		summarizeBy: none
+		sourceColumn: quarter
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'quarter abv'
+		dataType: string
+		lineageTag: 0766e07e-a2c3-4dce-815c-8f4c66d8aa59
+		summarizeBy: none
+		sourceColumn: quarter abv
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: string
+		lineageTag: 242c07a8-8f3c-4e85-8f79-72562c729c8b
+		summarizeBy: none
+		sourceColumn: month
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'month abv'
+		dataType: string
+		lineageTag: 77a52f93-1948-405d-9688-1b2f1d3971fd
+		summarizeBy: none
+		sourceColumn: month abv
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column endofMonth =
+			IF (
+			    CONCATENATE (
+			        YEAR (
+			            TODAY ()
+			        ),
+			        MONTH (
+			            TODAY ()
+			        )
+			    )
+			        = CONCATENATE (
+			            YEAR ( d_data[PERÍODO] ),
+			            MONTH ( d_data[PERÍODO] )
+			        ),
+			    BLANK (),
+			    EOMONTH (
+			        d_data[PERÍODO],
+			        -1
+			    )
+			)
+		formatString: General Date
+		lineageTag: d1c2c16f-6e36-4465-9fa4-d47dd257aadc
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANO SF1' = IF(d_data[semestre abv]="S1", d_data[ANO FISCAL]-1,d_data[ANO FISCAL])
+		formatString: 0
+		lineageTag: 1c7327dc-a039-4740-bc20-c92309753a9c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANO SAFRA' = d_data[ANO SF1] & "/" & d_data[ANO SF1] + 1
+		dataType: string
+		lineageTag: 245412fd-c5f0-4caf-bab3-f8143688bd02
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_MÊS_SF = ```
+			
+			IF(
+			    MONTH(d_data[PERÍODO]) >= 7,  
+			    MONTH(d_data[PERÍODO]) - 6,
+			    MONTH(d_data[PERÍODO]) + 6
+			)
+			```
+		formatString: 0
+		lineageTag: 7c2ce5a5-3526-4f04-b8c4-2ae77d37d2ed
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES_ABV_ptbr = LEFT(d_data[MÊS],3)
+		lineageTag: bce6c910-4c86-4442-ada7-e7032f3be6c9
+		summarizeBy: none
+		sortByColumn: id_mes
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_data-bd3c58b1-6d39-4968-907c-393d94631aad = m
+		mode: import
+		queryGroup: Dimensions\CO
+		source =
+				let
+				    Origem = Sql.Database("SQLBICC", "Controladoria", [Query="#(lf)#(lf)SELECT * FROM d_data#(lf)WHERE id_data BETWEEN '2020-01-01' AND GETDATE()+365#(lf)#(lf)"]),
+				    #"Colunas com Nome Mudado" = Table.RenameColumns(Origem,{{"id_data", "Período"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas com Nome Mudado",{{"ano", Int64.Type}}),
+				    #"Colunas com Nome Mudado1" = Table.RenameColumns(#"Tipo Alterado",{{"ano_insumos", "ANO COMERCIAL"}, {"ano", "ANO FISCAL"}, {"Período", "PERÍODO"}}),
+				    #"Linhas Ordenadas" = Table.Sort(#"Colunas com Nome Mudado1",{{"PERÍODO", Order.Descending}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Linhas Ordenadas",{{"mes", "MÊS"}, {"mes_ano", "MÊS&ANO"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_QueryRelationships = {"columnCount":23,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/d_data/Origem.{id_data,0}","Section1/d_data/Tipo Alterado.{ano,1}","Section1/d_data/Origem.{id_semestre,2}","Section1/d_data/Origem.{semestre,3}","Section1/d_data/Origem.{semestre abv,4}","Section1/d_data/Origem.{semester,5}","Section1/d_data/Origem.{id_trimestre,6}","Section1/d_data/Origem.{trimestre,7}","Section1/d_data/Origem.{trimestre abv,8}","Section1/d_data/Origem.{quarter,9}","Section1/d_data/Origem.{quarter abv,10}","Section1/d_data/Origem.{id_mes,11}","Section1/d_data/Origem.{mes,12}","Section1/d_data/Origem.{month,13}","Section1/d_data/Origem.{month abv,14}","Section1/d_data/Origem.{id_mes_ano,15}","Section1/d_data/Origem.{mes_ano,16}","Section1/d_data/Origem.{ano_graos,17}","Section1/d_data/Origem.{id_sem_graos,18}","Section1/d_data/Origem.{sem_graos,19}","Section1/d_data/Origem.{ano_insumos,20}","Section1/d_data/Origem.{id_sem_insumos,21}","Section1/d_data/Origem.{sem_insumos,22}"],"ColumnCount":23,"KeyColumnNames":[],"ColumnIdentities":["Section1/d_data/Origem.{id_data,0}","Section1/d_data/Tipo Alterado.{ano,1}","Section1/d_data/Origem.{id_semestre,2}","Section1/d_data/Origem.{semestre,3}","Section1/d_data/Origem.{semestre abv,4}","Section1/d_data/Origem.{semester,5}","Section1/d_data/Origem.{id_trimestre,6}","Section1/d_data/Origem.{trimestre,7}","Section1/d_data/Origem.{trimestre abv,8}","Section1/d_data/Origem.{quarter,9}","Section1/d_data/Origem.{quarter abv,10}","Section1/d_data/Origem.{id_mes,11}","Section1/d_data/Origem.{mes,12}","Section1/d_data/Origem.{month,13}","Section1/d_data/Origem.{month abv,14}","Section1/d_data/Origem.{id_mes_ano,15}","Section1/d_data/Origem.{mes_ano,16}","Section1/d_data/Origem.{ano_graos,17}","Section1/d_data/Origem.{id_sem_graos,18}","Section1/d_data/Origem.{sem_graos,19}","Section1/d_data/Origem.{ano_insumos,20}","Section1/d_data/Origem.{id_sem_insumos,21}","Section1/d_data/Origem.{sem_insumos,22}"],"RelationshipInfo":[]}
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

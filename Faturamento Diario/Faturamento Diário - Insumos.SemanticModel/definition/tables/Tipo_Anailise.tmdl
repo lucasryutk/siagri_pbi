@@ -1,0 +1,33 @@
+table Tipo_Anailise
+	lineageTag: 1285d2b2-106f-4f0e-b85d-1270f900c524
+
+	column id_tipo_analise
+		dataType: int64
+		formatString: 0
+		lineageTag: 32d278c7-ea74-4b7a-92e6-79dc1d0a138d
+		summarizeBy: sum
+		sourceColumn: id_tipo_analise
+
+		annotation SummarizationSetBy = Automatic
+
+	column Analise
+		dataType: string
+		lineageTag: 578f1565-9e35-414b-8fe8-acba87b9bb62
+		summarizeBy: none
+		sourceColumn: Analise
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tipo_Anailise = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUfJ1DXFUitWJVjICchz9/BUc/UJcgzz9g5RiYwE=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [id_tipo_analise = _t, Analise = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"id_tipo_analise", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

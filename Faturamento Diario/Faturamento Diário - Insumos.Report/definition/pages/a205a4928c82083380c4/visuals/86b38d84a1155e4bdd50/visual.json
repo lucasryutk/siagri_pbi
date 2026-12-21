@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "86b38d84a1155e4bdd50",
+  "position": {
+    "x": 62.87029930928626,
+    "y": 4.9117421335379889,
+    "z": 0,
+    "height": 47.15272448196469,
+    "width": 199.41673062164236,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "ANÁLISE FILIAL",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "24px"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

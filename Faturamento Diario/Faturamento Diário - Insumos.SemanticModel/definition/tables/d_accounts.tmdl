@@ -1,0 +1,281 @@
+table d_accounts
+	lineageTag: 81e438ab-109c-4fd4-bd2f-7abdd6a18fc8
+
+	column surrogate_id_cta_ctbl
+		dataType: string
+		lineageTag: a0411246-934c-4344-a1f8-9dba8e83c17c
+		summarizeBy: none
+		sourceColumn: surrogate_id_cta_ctbl
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_empresa
+		dataType: string
+		lineageTag: ab3af306-f924-4d31-83b9-45cee6bf160b
+		summarizeBy: none
+		sourceColumn: cod_empresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_conta_contabil
+		dataType: string
+		lineageTag: faa4e910-7435-40b3-b749-10fd8100caea
+		summarizeBy: none
+		sourceColumn: id_conta_contabil
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_plano_conta
+		dataType: string
+		lineageTag: 69fc7433-9a18-4696-b7b6-59c4a4f0e19d
+		summarizeBy: none
+		sourceColumn: cod_plano_conta
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_empresa_san
+		dataType: string
+		lineageTag: 56a284d4-b608-4321-ac7c-22dd3a951f57
+		summarizeBy: none
+		sourceColumn: cod_empresa_san
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_conta_contabil_san
+		dataType: string
+		lineageTag: 75393195-f2d3-4b23-802e-23f1d4186991
+		summarizeBy: none
+		sourceColumn: id_conta_contabil_san
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_plano_conta_san
+		dataType: string
+		lineageTag: b37305bd-a9f0-4cb5-9530-552d446dcf24
+		summarizeBy: none
+		sourceColumn: cod_plano_conta_san
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_conta_contabil
+		dataType: string
+		lineageTag: 10fd5092-dcc3-484e-b42e-125ee6da7d59
+		summarizeBy: none
+		sourceColumn: nome_conta_contabil
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_conta_contabil_sap
+		dataType: string
+		lineageTag: ed2aa956-077d-4587-a436-018c4acfb3e8
+		summarizeBy: none
+		sourceColumn: nome_conta_contabil_sap
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_nvI
+		dataType: string
+		lineageTag: cdec9738-0405-476e-8a01-a3126859cffe
+		summarizeBy: none
+		sourceColumn: id_nvI
+
+		annotation SummarizationSetBy = Automatic
+
+	column class_nvI_pt
+		dataType: string
+		lineageTag: 4946a2a9-2b37-474d-8740-be25c7fa67c3
+		summarizeBy: none
+		sourceColumn: class_nvI_pt
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASS_NVI_EN
+		dataType: string
+		lineageTag: 98bf8f31-849f-4f35-9a88-d2789724d5fe
+		summarizeBy: none
+		sourceColumn: CLASS_NVI_EN
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_nvII
+		dataType: string
+		lineageTag: 94f6f36a-d450-451b-9fbc-126dfefa4ffa
+		summarizeBy: none
+		sourceColumn: id_nvII
+
+		annotation SummarizationSetBy = Automatic
+
+	column class_nvII_pt
+		dataType: string
+		lineageTag: 4548d5af-8726-429c-858d-48228da4181a
+		summarizeBy: none
+		sourceColumn: class_nvII_pt
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASS_NVII_EN
+		dataType: string
+		lineageTag: 3dbf324a-7724-4214-97f6-1dc754591514
+		summarizeBy: none
+		sourceColumn: CLASS_NVII_EN
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_nvIII
+		dataType: string
+		lineageTag: d0f75516-7663-4982-8ab1-738b90b8ad54
+		summarizeBy: none
+		sourceColumn: id_nvIII
+
+		annotation SummarizationSetBy = Automatic
+
+	column class_nvIII_pt
+		dataType: string
+		lineageTag: 0c8f53e0-d70e-412d-b1d8-2935eb45a0c0
+		summarizeBy: none
+		sourceColumn: class_nvIII_pt
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASS_NVIII_EN
+		dataType: string
+		lineageTag: fa3722b6-69e1-4064-a835-f7bf096fa71f
+		summarizeBy: none
+		sourceColumn: CLASS_NVIII_EN
+
+		annotation SummarizationSetBy = Automatic
+
+	column entidade_gmd
+		dataType: string
+		lineageTag: d8620e57-29f7-4bfb-a024-778f94f37223
+		summarizeBy: none
+		sourceColumn: entidade_gmd
+
+		annotation SummarizationSetBy = Automatic
+
+	column gestor_gmd_nvI
+		dataType: string
+		lineageTag: 1487ead0-d445-48e4-a8c5-1949b73aa161
+		summarizeBy: none
+		sourceColumn: gestor_gmd_nvI
+
+		annotation SummarizationSetBy = Automatic
+
+	column gestor_gmd_nvII
+		dataType: string
+		lineageTag: d1f9d92a-8e7a-4407-af86-2b4a91d0cf69
+		summarizeBy: none
+		sourceColumn: gestor_gmd_nvII
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASS_GMD
+		dataType: string
+		lineageTag: 9ce9a01b-8a81-4bfd-8f40-3f388eef8985
+		summarizeBy: none
+		sourceColumn: CLASS_GMD
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_visao_graos
+		dataType: string
+		lineageTag: 950544ed-8048-4248-abc0-5b868263f80e
+		summarizeBy: none
+		sourceColumn: id_visao_graos
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_visao_graos
+		dataType: string
+		lineageTag: 7977e7af-41b1-474e-ae30-e261e7517abe
+		summarizeBy: none
+		sourceColumn: nome_visao_graos
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_visao_insumos
+		dataType: string
+		lineageTag: 46ac92ce-6e9b-4847-9ff8-42bb1b40153a
+		summarizeBy: none
+		sourceColumn: id_visao_insumos
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_visao_insumos
+		dataType: string
+		lineageTag: 5b8e7710-ca77-4186-88f5-84f8f210d630
+		summarizeBy: none
+		sourceColumn: nome_visao_insumos
+
+		annotation SummarizationSetBy = Automatic
+
+	column FIXO_VAR_IN
+		dataType: string
+		lineageTag: 98104415-2fef-4e60-9b88-4f0c89f49d5c
+		summarizeBy: none
+		sourceColumn: FIXO_VAR_IN
+
+		annotation SummarizationSetBy = Automatic
+
+	column FIXO_VAR_GR
+		dataType: string
+		lineageTag: 2cf39a64-1c98-4f5d-a61c-a31bbba241a2
+		summarizeBy: none
+		sourceColumn: FIXO_VAR_GR
+
+		annotation SummarizationSetBy = Automatic
+
+	column FIXO_VAR_CORP
+		dataType: string
+		lineageTag: 6dd84912-a428-4560-a36a-c50fdaef41ab
+		summarizeBy: none
+		sourceColumn: FIXO_VAR_CORP
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASS_GRUPO
+		dataType: string
+		lineageTag: 6f49ea9c-99f3-4de1-a29c-2b8bafe3633b
+		summarizeBy: none
+		sourceColumn: CLASS_GRUPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column VISAO_DESP_FILIAL_IN
+		dataType: string
+		lineageTag: 758c755d-be98-46ea-bb53-3dbd996cd310
+		summarizeBy: none
+		sourceColumn: VISAO_DESP_FILIAL_IN
+
+		annotation SummarizationSetBy = Automatic
+
+	column VISAO_DESP_FILIAL_GR
+		dataType: string
+		lineageTag: dbb536fa-f807-4a3b-8e3f-130fa2f2f36c
+		summarizeBy: none
+		sourceColumn: VISAO_DESP_FILIAL_GR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CONTA CONTABIL'
+		dataType: string
+		lineageTag: 40bdad53-8b4d-47c4-b940-e5a58f75db3a
+		summarizeBy: none
+		sourceColumn: CONTA CONTABIL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_accounts = m
+		mode: import
+		queryGroup: DataBases\Despesas
+		source =
+				let
+				    Fonte = Sql.Database("sqlbicc", "Datawarehouse", [Query="SELECT #(lf)CASE#(lf)#(tab)WHEN A.cod_empresa <> '1000' THEN CAST(CAST(A.COD_CONTA AS INT) AS varchar) + CAST(A.COD_EMPRESA AS varchar)#(lf)#(tab)ELSE CAST(CAST(A.COD_CONTA AS INT) AS VARCHAR)#(lf)END AS surrogate_id_cta_ctbl#(lf),A.cod_empresa#(lf),CAST(CAST(A.COD_CONTA#(tab)#(tab) AS int) AS VARCHAR)#(tab)AS id_conta_contabil#(lf),'BELA'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS cod_plano_conta#(lf),A.cod_empresa_san#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(lf),A.COD_CONTA#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS id_conta_contabil_san#(lf),'BELA'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS cod_plano_conta_san#(lf),A.DESCRICAO_CONTA_CONTABIL#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS nome_conta_contabil#(lf),A.DESCRICAO_CONTA_CONTABIL#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS nome_conta_contabil_sap#(lf),A.id_nvI#(lf),A.class_nvI_pt#(lf),A.CLASS_NVI_EN#(lf),A.id_nvII#(lf),A.class_nvII_pt#(lf),A.CLASS_NVII_EN#(lf),A.id_nvIII#(lf),A.class_nvIII_pt#(lf),A.CLASS_NVIII_EN#(lf),A.entidade_gmd#(lf),A.gestor_gmd_nvI#(lf),A.gestor_gmd_nvII#(lf),A.CLASS_GMD#(lf),A.id_visao_graos#(lf),A.nome_visao_graos#(lf),A.id_visao_insumos#(lf),A.nome_visao_insumos#(lf),A.FIXO_VAR_IN#(lf),A.FIXO_VAR_GR#(lf),A.FIXO_VAR_CORP#(lf),A.CLASS_GRUPO#(lf),A.VISAO_DESP_FILIAL_IN#(lf),A.VISAO_DESP_FILIAL_GR#(lf),CONCAT(CAST(CAST(A.COD_CONTA AS int) AS varchar),' - ',A.DESCRICAO_CONTA_CONTABIL) AS id_nome_conta_sap#(lf)FROM DIM_CONTA_CONTABIL A#(lf)WHERE A.COD_EMPRESA_SAN IN ('1', '1000')#(lf)--AND id_nvI >= 20 #(lf)#(lf)UNION ALL#(lf)#(lf)SELECT #(lf) '620106020'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS surrogate_id_cta_ctbl#(lf),A.cod_empresa#(lf),'620106020'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS id_conta_contabil#(lf),'BELA'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS cod_plano_conta#(lf),A.cod_empresa_san#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(lf),'620106020'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS id_conta_contabil_san#(lf),'BELA'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS cod_plano_conta_san#(lf),'RECUPERACAO DE VENDA EM CAMPO EXPERIMENTAL'#(tab)#(tab)AS nome_conta_contabil#(lf),'RECUPERACAO DE VENDA EM CAMPO EXPERIMENTAL'#(tab)#(tab)AS nome_conta_contabil_sap#(lf),A.id_nvI#(lf),A.class_nvI_pt#(lf),A.CLASS_NVI_EN#(lf),A.id_nvII#(lf),A.class_nvII_pt#(lf),A.CLASS_NVII_EN#(lf),A.id_nvIII#(lf),A.class_nvIII_pt#(lf),A.CLASS_NVIII_EN#(lf),'MARKETING'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS entidade_gmd#(lf),'FERNANDA DO PRADO MORAES'#(tab)                        AS gestor_gmd_nvI#(lf),A.gestor_gmd_nvII#(lf),A.CLASS_GMD#(lf),A.id_visao_graos#(lf),A.nome_visao_graos#(lf),A.id_visao_insumos#(lf),A.nome_visao_insumos#(lf),A.FIXO_VAR_IN#(lf),A.FIXO_VAR_GR#(lf),A.FIXO_VAR_CORP#(lf),A.CLASS_GRUPO#(lf),A.VISAO_DESP_FILIAL_IN#(lf),A.VISAO_DESP_FILIAL_GR#(lf),'620106020 - RECUPERACAO DE VENDA EM CAMPO EXPERIMENTAL' AS id_nome_conta_sap#(lf)FROM DIM_CONTA_CONTABIL A#(lf)WHERE A.COD_EMPRESA_SAN IN ('1', '1000')#(lf)#(tab) AND A.COD_CONTA = '0620170005'#(lf)#(lf)UNION ALL#(lf)#(lf)SELECT #(lf) '610104999'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS surrogate_id_cta_ctbl#(lf),A.cod_empresa#(lf),'610104999'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS id_conta_contabil#(lf),'BELA'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS cod_plano_conta#(lf),A.cod_empresa_san#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(lf),'610104999'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS id_conta_contabil_san#(lf),'BELA'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS cod_plano_conta_san#(lf),'FRETES REMANEJAMENTO FILIAL'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS nome_conta_contabil#(lf),'FRETES REMANEJAMENTO FILIAL'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS nome_conta_contabil_sap#(lf),A.id_nvI#(lf),A.class_nvI_pt#(lf),A.CLASS_NVI_EN#(lf),A.id_nvII#(lf),A.class_nvII_pt#(lf),A.CLASS_NVII_EN#(lf),A.id_nvIII#(lf),A.class_nvIII_pt#(lf),A.CLASS_NVIII_EN#(lf),'LOGISTICA'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)AS entidade_gmd#(lf),'WELLINGTON DOUGLAS LEAL MACEDO'#(tab)                        AS gestor_gmd_nvI#(lf),A.gestor_gmd_nvII#(lf),A.CLASS_GMD#(lf),A.id_visao_graos#(lf),A.nome_visao_graos#(lf),A.id_visao_insumos#(lf),A.nome_visao_insumos#(lf),A.FIXO_VAR_IN#(lf),A.FIXO_VAR_GR#(lf),A.FIXO_VAR_CORP#(lf),A.CLASS_GRUPO#(lf),A.VISAO_DESP_FILIAL_IN#(lf),A.VISAO_DESP_FILIAL_GR#(lf),'610104999 - FRETES REMANEJAMENTO FILIAL' AS id_nome_conta_sap#(lf)FROM DIM_CONTA_CONTABIL A#(lf)WHERE A.COD_EMPRESA_SAN IN ('1', '1000')#(lf)#(tab) AND A.COD_CONTA = '0610104007'"]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"id_nome_conta_sap", "CONTA CONTABIL"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

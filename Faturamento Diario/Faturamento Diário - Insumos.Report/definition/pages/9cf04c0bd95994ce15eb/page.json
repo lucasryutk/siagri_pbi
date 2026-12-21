@@ -1,0 +1,427 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "9cf04c0bd95994ce15eb",
+  "displayName": "TABELAS ANALÍTICAS",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter1b4c2cd014e43595001b",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_visao_fat"
+              }
+            },
+            "Property": "VISÃO FAT"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "d_visao_fat",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "VISÃO FAT"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'APLICADO'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'TOTAL'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "5b3dda836542e6f536c4",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_descarte_sementes"
+              }
+            },
+            "Property": "DESCARTE SEMENTES"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "d_descarte_sementes",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "DESCARTE SEMENTES"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'SIM'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "pageBinding": {
+    "name": "c465dddbb8f52991b704",
+    "type": "Default",
+    "parameters": [],
+    "acceptsFilterContext": "None"
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "90D"
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'1Artboard-2-1.jpg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "1Artboard-2-15832437221854578.jpg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "4f27a104f78fc2c8e23d",
+      "target": "5eb5020b0205cbd84900",
+      "type": "DataFilter"
+    },
+    {
+      "source": "0de16d415fc8f9174102",
+      "target": "5eb5020b0205cbd84900",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e20f104471f84a7dc922",
+      "target": "2896b88a8afa443fa03c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0de16d415fc8f9174102",
+      "target": "e20f104471f84a7dc922",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0de16d415fc8f9174102",
+      "target": "4530dd10129a4fd21671",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0de16d415fc8f9174102",
+      "target": "acc05004b33ed9f9e72f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0de16d415fc8f9174102",
+      "target": "5830105fc57d2103d756",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e20f104471f84a7dc922",
+      "target": "0de16d415fc8f9174102",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e20f104471f84a7dc922",
+      "target": "054b5869b67c65d8da1c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e20f104471f84a7dc922",
+      "target": "f30b702eef0969429a63",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e20f104471f84a7dc922",
+      "target": "e58b4238f200cb06ae98",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e20f104471f84a7dc922",
+      "target": "4f27a104f78fc2c8e23d",
+      "type": "DataFilter"
+    },
+    {
+      "source": "0de16d415fc8f9174102",
+      "target": "4f27a104f78fc2c8e23d",
+      "type": "DataFilter"
+    },
+    {
+      "source": "2896b88a8afa443fa03c",
+      "target": "72b30c21249665970c3d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2896b88a8afa443fa03c",
+      "target": "99082931d2757a920460",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2896b88a8afa443fa03c",
+      "target": "036a9b2da8537910ec56",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2896b88a8afa443fa03c",
+      "target": "b7ec205a50553daedef3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2896b88a8afa443fa03c",
+      "target": "ff506c07e9db90fa9962",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2896b88a8afa443fa03c",
+      "target": "1b514de3afc2179ced13",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2896b88a8afa443fa03c",
+      "target": "86e74e05df89606aa2fb",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2896b88a8afa443fa03c",
+      "target": "f381a5481849014fe783",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2896b88a8afa443fa03c",
+      "target": "e20f104471f84a7dc922",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2896b88a8afa443fa03c",
+      "target": "28c8fa2c687ba799a39a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2896b88a8afa443fa03c",
+      "target": "c2799a9628d67e52d740",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2896b88a8afa443fa03c",
+      "target": "9be84892abd38c024fd1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2896b88a8afa443fa03c",
+      "target": "19dd4f3d0bdcc193a344",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2896b88a8afa443fa03c",
+      "target": "97122ff2ca5abad8e035",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2896b88a8afa443fa03c",
+      "target": "5830105fc57d2103d756",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2896b88a8afa443fa03c",
+      "target": "acc05004b33ed9f9e72f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2896b88a8afa443fa03c",
+      "target": "4530dd10129a4fd21671",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "e58b4238f200cb06ae98",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "f30b702eef0969429a63",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "2896b88a8afa443fa03c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "054b5869b67c65d8da1c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "0de16d415fc8f9174102",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "72b30c21249665970c3d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "99082931d2757a920460",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "036a9b2da8537910ec56",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "b7ec205a50553daedef3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "ff506c07e9db90fa9962",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "1b514de3afc2179ced13",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "86e74e05df89606aa2fb",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "f381a5481849014fe783",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "57cc1ab4f3d257dc60ae",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "28c8fa2c687ba799a39a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "c2799a9628d67e52d740",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "9be84892abd38c024fd1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "19dd4f3d0bdcc193a344",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5eb5020b0205cbd84900",
+      "target": "97122ff2ca5abad8e035",
+      "type": "NoFilter"
+    }
+  ]
+}

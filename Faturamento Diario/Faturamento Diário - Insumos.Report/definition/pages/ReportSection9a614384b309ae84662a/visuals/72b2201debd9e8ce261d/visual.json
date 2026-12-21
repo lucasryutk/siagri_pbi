@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "72b2201debd9e8ce261d",
+  "position": {
+    "x": 2.1760916249105549,
+    "y": 286.10969083410032,
+    "z": 1000,
+    "height": 36.19047619047619,
+    "width": 102.85714285714285,
+    "tabOrder": 36000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Liberado",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "color": "#7f898a"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "parentGroupName": "7404ed15caea7b10bd0a"
+}

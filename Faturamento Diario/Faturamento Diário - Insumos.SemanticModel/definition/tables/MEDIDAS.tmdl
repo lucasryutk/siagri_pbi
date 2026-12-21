@@ -1,0 +1,3856 @@
+/// Guardar de forma organizadas as medidas criadas
+table MEDIDAS
+	lineageTag: 0aa12cfc-40cc-48dc-bbb5-ccc5ead5363d
+
+	measure 'M.B. ANTERIOR (%)' =
+			IF (
+			    HASONEVALUE ( d_visao_fat[VISÃO FAT] ),
+			    IF (
+			        VALUES ( d_visao_fat[VISÃO FAT] ) = "APLICADO",
+			        [%_mb_aplicado_ano_anterior],
+			        [M.B. VENDAS ANTERIOR (%)]
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: MB ANTERIOR
+		lineageTag: 1d0612c3-4793-4ca4-8317-1026a3f58658
+
+		changedProperty = IsHidden
+
+	measure 'M.B. ANTERIOR (%) ACUM' =
+			CALCULATE (
+			    [M.B. ANTERIOR (%)],
+			    FILTER (
+			        CALCULATETABLE (
+			            SUMMARIZE (
+			                'd_data',
+			                'd_data'[id_mes_ano],
+			                'd_data'[MÊS&ANO]
+			            ),
+			            ALLSELECTED ( 'd_data' )
+			        ),
+			        ISONORAFTER (
+			                'd_data'[id_mes_ano], MAX ( 'd_data'[id_mes_ano] ), DESC,
+			                'd_data'[MÊS&ANO], MAX ( 'd_data'[MÊS&ANO] ), DESC
+			        )
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: MB ANTERIOR
+		lineageTag: d20d5fdc-233a-4dca-b481-71e83e80e9f3
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "RunningTotal"
+				}
+
+		changedProperty = IsHidden
+
+	measure 'M.B. APLICADO (%)' =
+			CALCULATE (
+			    [MARGEM_BRUTA (DESCARTE_SEM)] / [VALOR TOTAL APLICADO]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: MB APLICADO, TOTAL E VENDIDO
+		lineageTag: 24037701-f223-41db-b75d-664abaded296
+
+		changedProperty = IsHidden
+
+	measure 'M.B. PEDIDO (%)' =
+			CALCULATE (
+			    [MARGEM BRUTA PEDIDO] / [VALOR TOTAL PEDIDO]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: MB APLICADO, TOTAL E VENDIDO
+		lineageTag: 8ec2bcc2-bb9b-486e-830a-aaf61a2557f5
+
+		changedProperty = IsHidden
+
+	measure 'M.B. PEDIDO (%) AP' =
+			CALCULATE (
+			    [MARGEM BRUTA PEDIDO AP] / [VALOR TOTAL PEDIDO AP]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: MB APLICADO, TOTAL E VENDIDO
+		lineageTag: bdfdf402-d452-4e16-82c3-8c7189c04018
+
+		changedProperty = IsHidden
+
+	measure 'M.B. PEDIDO (%) NAP' =
+			CALCULATE (
+			    [MARGEM BRUTA PEDIDO NAP] / [VALOR TOTAL PEDIDO NAP]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: MB APLICADO, TOTAL E VENDIDO
+		lineageTag: 4e5c3ee8-40fc-416c-b8e8-c11a1fb3e859
+
+		changedProperty = IsHidden
+
+	measure 'M.B. TOTAL (%)' =
+			DIVIDE (
+			    [MARGEM BRUTA TOTAL],
+			    [VALOR TOTAL]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: MB APLICADO, TOTAL E VENDIDO
+		lineageTag: 968fc004-45d1-4bac-be16-332203bd35c5
+
+		changedProperty = IsHidden
+
+	measure 'MARGEM BRUTA APLICADO' =
+			CALCULATE (
+			    [MARGEM_BRUTA (DESCARTE_SEM)],
+			    d_conta_contabil_unificado[id_grupo] = 3.5
+			)
+		displayFolder: MB APLICADO, TOTAL E VENDIDO
+		lineageTag: a950baf9-0c04-406b-9844-0d460ec3faec
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MARGEM BRUTA PEDIDO' = ```
+			
+			        [VALOR TOTAL PEDIDO] + [CUSTO TOTAL VENDIDO]
+			 
+			```
+		formatString: #,0
+		displayFolder: MB APLICADO, TOTAL E VENDIDO
+		lineageTag: 56097324-6de1-4012-b3be-ad07e682c3d6
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MARGEM BRUTA PEDIDO AP' =
+			CALCULATE (
+			    [VALOR TOTAL PEDIDO AP] + [CUSTO TOTAL VENDIDO AP]
+			)
+		formatString: #,0
+		displayFolder: MB APLICADO, TOTAL E VENDIDO
+		lineageTag: c7c8ac8e-795b-4bcd-af98-2ee761fef3f0
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MARGEM BRUTA PEDIDO NAP' =
+			CALCULATE (
+			    [VALOR TOTAL PEDIDO NAP] + [CUSTO TOTAL VENDIDO NAP]
+			)
+		formatString: #,0
+		displayFolder: MB APLICADO, TOTAL E VENDIDO
+		lineageTag: aa65f95c-1c7c-4ec7-aead-a1c110b6afa0
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MARGEM BRUTA TOTAL' = [MARGEM BRUTA APLICADO] + [MARGEM BRUTA PEDIDO]
+		formatString: #,0
+		displayFolder: MB APLICADO, TOTAL E VENDIDO
+		lineageTag: 18947026-c5a2-4654-9efd-eb22204786ee
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MARGEM BRUTA VENDIDO' = ( [VALOR TOTAL] + [custo_total_pedidos_emitidos] )
+		formatString: #,0.00
+		displayFolder: MB APLICADO, TOTAL E VENDIDO
+		lineageTag: 850b8edb-5744-4716-814a-b45ae708d8ea
+
+		changedProperty = IsHidden
+
+	measure MARGEM_BRUTA_ACUM_YTD =
+			TOTALYTD (
+			    [MARGEM_BRUTA_ATUAL_YTD],
+			    d_data[PERÍODO]
+			)
+		formatString: #,0
+		displayFolder: MB APLICADO, TOTAL E VENDIDO
+		lineageTag: ed342e12-cf4d-4c23-bb80-a41304fb31f5
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure MARGEM_BRUTA_ANTERIOR =
+			IF (
+			    HASONEVALUE ( d_visao_fat[VISÃO FAT] ),
+			    IF (
+			        VALUES ( d_visao_fat[VISÃO FAT] ) = "APLICADO",
+			        [margem_bruta_ano_anterior_aplicado],
+			        [M.B. VENDAS ANTERIOR]
+			    )
+			)
+		formatString: #,0
+		displayFolder: MB ANTERIOR
+		lineageTag: 75a32c87-c0ab-4915-a408-f834e9114805
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MARGEM_BRUTA_ANTERIOR YTD' =
+			TOTALYTD (
+			    [MARGEM_BRUTA_ANTERIOR],
+			    d_data[PERÍODO]
+			)
+		formatString: #,0
+		displayFolder: MB ANTERIOR
+		lineageTag: a24970a6-bdd7-4634-b6ab-2c1aaf79c96b
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "RunningTotal"
+				}
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure MARGEM_BRUTA_ATUAL =
+			IF (
+			    HASONEVALUE ( d_visao_fat[VISÃO FAT] ),
+			    IF (
+			        VALUES ( d_visao_fat[VISÃO FAT] ) = "APLICADO",
+			        [MARGEM BRUTA APLICADO],
+			        [MARGEM BRUTA TOTAL]
+			    )
+			)
+		formatString: #,0
+		displayFolder: MB ATUAL
+		lineageTag: 50a3e315-057b-45ca-addd-a1db8bdab094
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MARGEM_BRUTA_ATUAL ACUM' =
+			CALCULATE (
+			    [MARGEM_BRUTA_ATUAL],
+			    FILTER (
+			        CALCULATETABLE (
+			            SUMMARIZE (
+			                'd_data',
+			                'd_data'[id_mes_ano],
+			                'd_data'[MÊS&ANO]
+			            ),
+			            ALLSELECTED ( 'd_data' )
+			        ),
+			        ISONORAFTER (
+			                'd_data'[id_mes_ano], MAX ( 'd_data'[id_mes_ano] ), DESC,
+			                'd_data'[MÊS&ANO], MAX ( 'd_data'[MÊS&ANO] ), DESC
+			        )
+			    )
+			)
+		formatString: #,0
+		displayFolder: MB ATUAL
+		lineageTag: 95d24eda-9e9b-4a61-a826-5025bdee7a11
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "RunningTotal"
+				}
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure MARGEM_BRUTA_ATUAL_YTD =
+			TOTALYTD (
+			    [MARGEM_BRUTA_ATUAL],
+			    d_data[PERÍODO]
+			)
+		formatString: #,0
+		displayFolder: MB ATUAL
+		lineageTag: 70233448-188b-4e2f-a6a6-49b67800291a
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "RunningTotal"
+				}
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MB ATUAL (%)' =
+			IF (
+			    HASONEVALUE ( d_visao_fat[VISÃO FAT] ),
+			    IF (
+			        VALUES ( d_visao_fat[VISÃO FAT] ) = "APLICADO",
+			        [M.B. APLICADO (%)],
+			        [M.B. TOTAL (%)]
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: MB ATUAL
+		lineageTag: 6b66eeb9-0397-4b47-ab34-3ebecc705d4c
+
+		changedProperty = IsHidden
+
+	measure 'MB ATUAL (%) ACUM' =
+			CALCULATE (
+			    [MB ATUAL (%)],
+			    FILTER (
+			        CALCULATETABLE (
+			            SUMMARIZE (
+			                'd_data',
+			                'd_data'[id_mes_ano],
+			                'd_data'[MÊS&ANO]
+			            ),
+			            ALLSELECTED ( 'd_data' )
+			        ),
+			        ISONORAFTER (
+			                'd_data'[id_mes_ano], MAX ( 'd_data'[id_mes_ano] ), DESC,
+			                'd_data'[MÊS&ANO], MAX ( 'd_data'[MÊS&ANO] ), DESC
+			        )
+			    )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: MB ATUAL
+		lineageTag: fbf4a642-179b-4ede-92b3-f88dafc62acf
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "RunningTotal"
+				}
+
+		changedProperty = IsHidden
+
+	measure 'MB ATUAL (%) YTD' =
+			TOTALYTD (
+			    [MB ATUAL (%)],
+			    d_data[PERÍODO]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: MB ATUAL
+		lineageTag: c33d6f81-ec34-4044-8456-80a7b4a8ec93
+
+		changedProperty = IsHidden
+
+	measure 'MB TOTAL (%)' =
+			TOTALYTD (
+			    [MARGEM BRUTA TOTAL] / [VALOR TOTAL],
+			    d_data[PERÍODO]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: MB APLICADO, TOTAL E VENDIDO
+		lineageTag: 3ffd7b1a-7019-4e67-aab7-f35c15a69cd0
+
+		changedProperty = IsHidden
+
+	measure sum_ft_meta_consultor =
+			CALCULATE (
+			    SUM ( f_metas[ft_valor] )
+			)
+		formatString: #,0
+		displayFolder: METAS - CONSULTOR
+		lineageTag: 1de54202-87f8-4570-a875-b288941dbe4f
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'sum_ft_meta_consultor ANO SF - FY' = ```
+			if(ISFILTERED(d_data[ANO SAFRA]),
+			SWITCH(
+			    TRUE(),
+			    HASONEVALUE(d_data[ANO SF1]) && VALUES(d_data[ANO SF1]) = 2020,
+			        CALCULATE([sum_ft_meta_consultor], ALL(d_data), 
+			            DATESBETWEEN(f_metas[id_data], DATE(2020, 07, 01), DATE(2021, 06, 30))
+			        ),
+			    HASONEVALUE(d_data[ANO SF1]) && VALUES(d_data[ANO SF1]) = 2021,
+			        CALCULATE([sum_ft_meta_consultor], ALL(d_data), 
+			            DATESBETWEEN(f_metas[id_data], DATE(2021, 07, 01), DATE(2022, 06, 30))
+			        ),
+			    HASONEVALUE(d_data[ANO SF1]) && VALUES(d_data[ANO SF1]) = 2022,
+			        CALCULATE([sum_ft_meta_consultor], ALL(d_data), 
+			            DATESBETWEEN(f_metas[id_data], DATE(2022, 07, 01), DATE(2023, 06, 30))
+			        ),
+			    HASONEVALUE(d_data[ANO SF1]) && VALUES(d_data[ANO SF1]) = 2023,
+			        CALCULATE([sum_ft_meta_consultor], ALL(d_data), 
+			            DATESBETWEEN(f_metas[id_data], DATE(2023, 07, 01), DATE(2024, 06, 30))
+			        ),
+			    HASONEVALUE(d_data[ANO SF1]) && VALUES(d_data[ANO SF1]) = 2024,
+			        CALCULATE([sum_ft_meta_consultor], ALL(d_data), 
+			            DATESBETWEEN(f_metas[id_data], DATE(2024, 07, 01), DATE(2025, 06, 30))
+			        ),
+			    BLANK()
+			),
+			VAR AnoFiscalSelecionado = MAX(d_data[ANO FISCAL])
+			VAR DataInicial =
+			    SWITCH(
+			        AnoFiscalSelecionado,
+			        2020, DATE(2020, 01, 01),
+			        2021, DATE(2021, 01, 01),
+			        2022, DATE(2022, 01, 01),
+			        2023, DATE(2023, 01, 01),
+			        2024, DATE(2024, 01, 01),
+			        BLANK()
+			    )
+			VAR DataFinal =
+			    SWITCH(
+			        AnoFiscalSelecionado,
+			        2020, DATE(2020, 12, 31),
+			        2021, DATE(2021, 12, 31),
+			        2022, DATE(2022, 12, 31),
+			        2023, DATE(2023, 12, 31),
+			        2024, DATE(2024, 12, 31),
+			        BLANK()
+			    )
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        AnoFiscalSelecionado >= 2020 && AnoFiscalSelecionado <= 2024,
+			            CALCULATE([sum_ft_meta_consultor], ALL(d_data), DATESBETWEEN(f_metas[id_data], DataInicial, DataFinal)),
+			        BLANK()
+			    )  
+			)
+			```
+		displayFolder: METAS - CONSULTOR
+		lineageTag: 3f024656-b3f7-4ac8-97f7-5baa78ee10af
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'sum_ft_meta_consultor FY' =
+			
+			VAR AnoFiscalSelecionado = MAX(d_data[ANO FISCAL])
+			VAR DataInicial =
+			    SWITCH(
+			        AnoFiscalSelecionado,
+			        2020, DATE(2020, 01, 01),
+			        2021, DATE(2021, 01, 01),
+			        2022, DATE(2022, 01, 01),
+			        2023, DATE(2023, 01, 01),
+			        2024, DATE(2024, 01, 01),
+			        BLANK()
+			    )
+			VAR DataFinal =
+			    SWITCH(
+			        AnoFiscalSelecionado,
+			        2020, DATE(2020, 12, 31),
+			        2021, DATE(2021, 12, 31),
+			        2022, DATE(2022, 12, 31),
+			        2023, DATE(2023, 12, 31),
+			        2024, DATE(2024, 12, 31),
+			        BLANK()
+			    )
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        AnoFiscalSelecionado >= 2020 && AnoFiscalSelecionado <= 2024,
+			            CALCULATE([sum_ft_meta_consultor], ALL(d_data), DATESBETWEEN(f_metas[id_data], DataInicial, DataFinal)),
+			        BLANK()
+			    )
+		displayFolder: METAS - CONSULTOR
+		lineageTag: 013302c6-701e-4046-95db-e7893e3e0daf
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure sum_ft_meta_consultor_receita =
+			CALCULATE (
+			    SUM ( f_metas[ft_valor] ),
+			    f_metas[id_cta_ctbl] = 410101001
+			)
+		formatString: #,0
+		displayFolder: METAS - CONSULTOR
+		lineageTag: eac09bb3-7496-49e2-9b88-30714b0370a9
+
+		changedProperty = IsHidden
+
+	measure 'sum_ft_meta_consultor_receita ANO SF - FY' = ```
+			if(ISFILTERED(d_data[ANO SAFRA]),
+			SWITCH(
+			    TRUE(),
+			    HASONEVALUE(d_data[ANO SF1]) && VALUES(d_data[ANO SF1]) = 2020,
+			        CALCULATE([sum_ft_meta_consultor], f_metas[id_cta_ctbl] = 410101001, ALL(d_data), 
+			            DATESBETWEEN(f_metas[id_data], DATE(2020, 07, 01), DATE(2021, 06, 30))
+			        ),
+			    HASONEVALUE(d_data[ANO SF1]) && VALUES(d_data[ANO SF1]) = 2021,
+			        CALCULATE([sum_ft_meta_consultor], f_metas[id_cta_ctbl] = 410101001, ALL(d_data), 
+			            DATESBETWEEN(f_metas[id_data], DATE(2021, 07, 01), DATE(2022, 06, 30))
+			        ),
+			    HASONEVALUE(d_data[ANO SF1]) && VALUES(d_data[ANO SF1]) = 2022,
+			        CALCULATE([sum_ft_meta_consultor], f_metas[id_cta_ctbl] = 410101001, ALL(d_data), 
+			            DATESBETWEEN(f_metas[id_data], DATE(2022, 07, 01), DATE(2023, 07, 30))
+			        ),
+			    HASONEVALUE(d_data[ANO SF1]) && VALUES(d_data[ANO SF1]) = 2023,
+			        CALCULATE([sum_ft_meta_consultor], f_metas[id_cta_ctbl] = 410101001, ALL(d_data), 
+			            DATESBETWEEN(f_metas[id_data], DATE(2023, 07, 01), DATE(2024, 06, 30))
+			        ),
+			    HASONEVALUE(d_data[ANO SF1]) && VALUES(d_data[ANO SF1]) = 2024,
+			        CALCULATE([sum_ft_meta_consultor], f_metas[id_cta_ctbl] = 410101001, ALL(d_data), 
+			            DATESBETWEEN(f_metas[id_data], DATE(2024, 07, 01), DATE(2025, 06, 30))
+			        ),
+			    BLANK()
+			),
+			VAR AnoFiscalSelecionado = MAX(d_data[ANO FISCAL])
+			VAR DataInicial =
+			    SWITCH(
+			        AnoFiscalSelecionado,
+			        2020, DATE(2020, 01, 01),
+			        2021, DATE(2021, 01, 01),
+			        2022, DATE(2022, 01, 01),
+			        2023, DATE(2023, 01, 01),
+			        2024, DATE(2024, 01, 01),
+			        BLANK()
+			    )
+			VAR DataFinal =
+			    SWITCH(
+			        AnoFiscalSelecionado,
+			        2020, DATE(2020, 12, 31),
+			        2021, DATE(2021, 12, 31),
+			        2022, DATE(2022, 12, 31),
+			        2023, DATE(2023, 12, 31),
+			        2024, DATE(2024, 12, 31),
+			        BLANK()
+			    )
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        AnoFiscalSelecionado >= 2020 && AnoFiscalSelecionado <= 2024,
+			        CALCULATE([sum_ft_meta_consultor], f_metas[id_cta_ctbl] = 410101001, ALL(d_data), DATESBETWEEN(f_metas[id_data], DataInicial, DataFinal)),
+			        BLANK()
+			    ))
+			```
+		displayFolder: METAS - CONSULTOR
+		lineageTag: 99fced4d-3702-4614-ab99-a4ed6bf18375
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'sum_ft_meta_consultor_receita FY' =
+			
+			VAR AnoFiscalSelecionado = MAX(d_data[ANO FISCAL])
+			VAR DataInicial =
+			    SWITCH(
+			        AnoFiscalSelecionado,
+			        2020, DATE(2020, 01, 01),
+			        2021, DATE(2021, 01, 01),
+			        2022, DATE(2022, 01, 01),
+			        2023, DATE(2023, 01, 01),
+			        2024, DATE(2024, 01, 01),
+			        BLANK()
+			    )
+			VAR DataFinal =
+			    SWITCH(
+			        AnoFiscalSelecionado,
+			        2020, DATE(2020, 12, 31),
+			        2021, DATE(2021, 12, 31),
+			        2022, DATE(2022, 12, 31),
+			        2023, DATE(2023, 12, 31),
+			        2024, DATE(2024, 12, 31),
+			        BLANK()
+			    )
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        AnoFiscalSelecionado >= 2020 && AnoFiscalSelecionado <= 2024,
+			        CALCULATE([sum_ft_meta_consultor], f_metas[id_cta_ctbl] = 410101001, ALL(d_data), DATESBETWEEN(f_metas[id_data], DataInicial, DataFinal)),
+			        BLANK()
+			    )
+		displayFolder: METAS - CONSULTOR
+		lineageTag: 47d3f6b9-d99e-4c00-8169-824b91de1b07
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure soma_ft_valor_analitico = ```
+			
+			            CALCULATE (
+			                SUM ( FATO_FATURAMENTO[ft_valor] ),
+			                d_conta_contabil_unificado[id_conta_contabil] <> 510101003,
+			                d_conta_contabil_unificado[id_conta_contabil] <> 510101012,
+			                d_conta_contabil_unificado[id_conta_contabil] <> 510101006
+			            )
+			```
+		formatString: 0.00
+		displayFolder: VALOR ANALITICO
+		lineageTag: 249f724c-be23-4d8f-ad49-f4b07e7b3743
+
+		changedProperty = IsHidden
+
+	measure valor_total_analitico =
+			IF (
+			    MAX ( d_conta_contabil_unificado[id_subgrupo] ) > 99
+			        && HASONEVALUE ( d_conta_contabil_unificado[nome_conta_contabil] ),
+			    CALCULATE (
+			        [soma_ft_valor_analitico],
+			        ALL ( d_conta_contabil_unificado ),
+			        d_conta_contabil_unificado[id_grupo]
+			            < VALUES ( d_conta_contabil_unificado[id_grupo] )
+			    ),
+			    [soma_ft_valor_analitico]
+			)
+		formatString: #,0
+		displayFolder: VALOR ANALITICO
+		lineageTag: 0aa47e7b-d62a-40d9-a56e-dca50ee40989
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure valor_total_ano_anterior_analitico(c) =
+			CALCULATE (
+			    [valor_total_analitico],
+			    SAMEPERIODLASTYEAR ( d_data[PERÍODO] )
+			)
+		displayFolder: VALOR ANALITICO
+		lineageTag: 39c71191-49e2-415d-ad34-c188f9169b4a
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure qtde_líquida_analitico_ano_anterior =
+			CALCULATE (
+			    [qtde_total_ano_anterior_analitico(c)],
+			    d_conta_contabil_unificado[id_grupo] = 2.5
+			)
+		formatString: 0.00
+		displayFolder: QTDE
+		lineageTag: 4c8513ad-b558-404e-8251-c7dbf8e05858
+
+		changedProperty = IsHidden
+
+	measure qtde_total_analitico =
+			IF (
+			    MAX ( d_conta_contabil_unificado[id_subgrupo] ) > 99
+			        && HASONEVALUE ( d_conta_contabil_unificado[nome_conta_contabil] ),
+			    CALCULATE (
+			        [soma_ft_qtde_analitico],
+			        ALL ( d_conta_contabil_unificado ),
+			        d_conta_contabil_unificado[id_grupo]
+			            < VALUES ( d_conta_contabil_unificado[id_grupo] )
+			    ),
+			    [soma_ft_qtde_analitico]
+			)
+		formatString: 0.00
+		displayFolder: QTDE
+		lineageTag: 1133dc45-9b01-4f9d-90ca-c83ecc6d99d6
+
+		changedProperty = IsHidden
+
+	measure qtde_total_ano_anterior_analitico(c) =
+			CALCULATE (
+			    [qtde_total_analitico],
+			    SAMEPERIODLASTYEAR ( d_data[PERÍODO] )
+			)
+		formatString: 0.00
+		displayFolder: QTDE
+		lineageTag: 2eff11b1-e6d2-4dc1-b28d-5689bf226bee
+
+		changedProperty = IsHidden
+
+	measure qtde_total_original =
+			IF (
+			    MAX ( d_conta_contabil_unificado[id_subgrupo] ) > 99
+			        && HASONEVALUE ( d_conta_contabil_unificado[nome_conta_contabil] ),
+			    CALCULATE (
+			        [soma_ft_qtde_original],
+			        ALL ( d_conta_contabil_unificado ),
+			        d_conta_contabil_unificado[id_grupo]
+			            < VALUES ( d_conta_contabil_unificado[id_grupo] )
+			    ),
+			    [soma_ft_qtde_original]
+			)
+		formatString: 0.00
+		displayFolder: QTDE
+		lineageTag: cd9cf963-c9eb-42a8-9780-2d6d3c307639
+
+		changedProperty = IsHidden
+
+	measure soma_ft_qtde_analitico = SUM ( FATO_FATURAMENTO[ft_qtde_aj] )
+		formatString: 0.00
+		displayFolder: QTDE
+		lineageTag: fb31c649-0249-4a89-967f-8b11fa633454
+
+		changedProperty = IsHidden
+
+	measure soma_ft_qtde_original = SUM ( FATO_FATURAMENTO[ft_qtde] )
+		formatString: 0.00
+		displayFolder: QTDE
+		lineageTag: 17b832ea-e3fa-4401-b44d-8b2e8bec57c6
+
+		changedProperty = IsHidden
+
+	measure areatrat_total_analitico =
+			IF (
+			    MAX ( d_conta_contabil_unificado[id_subgrupo] ) > 99
+			        && HASONEVALUE ( d_conta_contabil_unificado[nome_conta_contabil] ),
+			    CALCULATE (
+			        [soma_ft_area_trat_analitico],
+			        ALL ( d_conta_contabil_unificado ),
+			        d_conta_contabil_unificado[id_grupo]
+			            < VALUES ( d_conta_contabil_unificado[id_grupo] )
+			    ),
+			    [soma_ft_area_trat_analitico]
+			)
+		displayFolder: AREA TRATADA
+		lineageTag: b79164fb-79fa-40c3-a9ff-187493a13c5b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AREA TRAT SF-23/23' =
+			CALCULATE (
+			    [ÁREA TRATADA TOTAL],
+			    d_safra[id_safra] = "SF-23/23"
+			)
+		formatString: #,0
+		displayFolder: AREA TRATADA
+		lineageTag: 4c0869a9-2a7d-44da-8f2e-8f22bd6f237c
+
+	measure 'AREA TRAT SF-25/26' =
+			CALCULATE (
+			    [ÁREA TRATADA TOTAL],
+			    d_safra[id_safra] = "SF-25/26"
+			)
+		formatString: #,0
+		displayFolder: AREA TRATADA
+		lineageTag: 99931bce-a619-464c-b344-96126dbca3e8
+
+	measure 'AREA TRAT SF-25/25' =
+			CALCULATE (
+			    [ÁREA TRATADA TOTAL],
+			    d_safra[id_safra] = "SF-25/25"
+			)
+		formatString: #,0
+		displayFolder: AREA TRATADA
+		lineageTag: 12e8a5dc-5462-4397-aeea-e2a3a0b5d989
+
+	measure 'AREA TRAT SF-26/27' =
+			CALCULATE (
+			    [ÁREA TRATADA TOTAL],
+			    d_safra[id_safra] = "SF-26/27"
+			)
+		formatString: #,0
+		displayFolder: AREA TRATADA
+		lineageTag: a4b5ce16-fd41-44c5-90de-7fe08e3b5ce9
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'AREA TRAT SF-26/26' =
+			CALCULATE (
+			    [ÁREA TRATADA TOTAL],
+			    d_safra[id_safra] = "SF-26/26"
+			)
+		formatString: #,0
+		displayFolder: AREA TRATADA
+		lineageTag: c724dc0e-b854-4ae2-b58e-04f0262497f8
+
+	measure 'DELTA AREA TRAT SF INVERNO' = [AREA TRAT SF-26/26] - [AREA TRAT SF-25/25]
+		formatString: #,0
+		displayFolder: DELTAS
+		lineageTag: a7479c27-3d52-47a6-9b87-703a3cad3d43
+
+	measure 'DELTA AREA TRAT SF VERÃO' = [AREA TRAT SF-26/27] - [AREA TRAT SF-25/26]
+		formatString: #,0
+		displayFolder: DELTAS
+		lineageTag: 5b4dfd70-58da-4e20-8f28-1de3df158bfd
+
+	measure soma_ft_area_trat_analitico = SUM ( FATO_FATURAMENTO[área Trat] )
+		displayFolder: AREA TRATADA
+		lineageTag: a6f528f3-666b-49f9-91e8-e4c242395a1c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AREA TRATADA APLICADO' =
+			CALCULATE (
+			    [areatrat_total_analitico],
+			    d_conta_contabil_unificado[id_grupo] = 2.5
+			)
+		displayFolder: AREA TRATADA
+		lineageTag: 20a1db27-03c6-4f1e-9b06-f76ceab27b04
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure %_mb_aplicado_ano_anterior = [margem_bruta_ano_anterior_aplicado] / [receita_líquida_analitico_ano_anterior]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: MB ANTERIOR
+		lineageTag: 36513cad-be1c-43ac-a005-beabffd37f86
+
+		changedProperty = IsHidden
+
+	measure PRC_ZPRC =
+			CALCULATE (
+			    SUM ( FATO_FATURAMENTO[ZPRC_TOTAL] ),
+			    FATO_FATURAMENTO[GRUPO_FATURAMENTO] <> "CUSTO"
+			) / [QTDE APLICADO]
+		displayFolder: PRC
+		lineageTag: ba198c27-f79a-4fb9-8f4f-96407752c532
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PRC_ZPRD =
+			CALCULATE (
+			    SUM ( FATO_FATURAMENTO[ZPRD_TOTAL] ),
+			    FATO_FATURAMENTO[GRUPO_FATURAMENTO] <> "CUSTO"
+			) / [QTDE ORIGINAL]
+		formatString: #,0.00
+		displayFolder: PRC
+		lineageTag: 1694e10e-13e7-435d-9033-0d91b026fd65
+
+		changedProperty = IsHidden
+
+	measure PRC_ZPRD_PY =
+			CALCULATE (
+			    [PRC_ZPRD],
+			    SAMEPERIODLASTYEAR ( d_data[PERÍODO] )
+			)
+		formatString: #,0.00
+		displayFolder: PRC
+		lineageTag: 74ac2b60-79f2-4ea8-b536-de1f50d86de7
+
+		changedProperty = IsHidden
+
+	measure Selected = MIN ( d_visao_fat[id_visao_fat] )
+		formatString: 0
+		displayFolder: SELECTED
+		lineageTag: 15c7f1db-2916-4482-8bc5-4f199a58b5f2
+
+		changedProperty = IsHidden
+
+	measure '% Selected_Margem' = [Selected_Margem] / [Selected_Margem_all]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: SELECTED
+		lineageTag: bc289e3b-b231-47b6-a7a2-7ac89d764064
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure '% Selected_Receita' = [Selected_Receita] / [Selected_Receita_all]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: SELECTED
+		lineageTag: d2e5c4ce-7de6-401c-ab14-74072cfba16d
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure Selected_Margem =
+			SWITCH (
+			    [Selected],
+			    1, [MARGEM BRUTA APLICADO],
+			    2, [MARGEM BRUTA TOTAL],
+			    BLANK ()
+			)
+		formatString: #,0
+		displayFolder: SELECTED
+		lineageTag: 9eb88ff8-627a-4d1e-937a-76bd6dfd5b62
+
+		changedProperty = IsHidden
+
+	measure Selected_Margem_all =
+			SWITCH (
+			    [Selected],
+			    1,
+			        CALCULATE (
+			            [MARGEM BRUTA APLICADO],
+			            ALL ( d_c_lucro_sap[nome_c_lucro] )
+			        ),
+			    2,
+			        CALCULATE (
+			            [MARGEM BRUTA TOTAL],
+			            ALL ( d_c_lucro_sap[nome_c_lucro] )
+			        ),
+			    BLANK ()
+			)
+		displayFolder: SELECTED
+		lineageTag: 7d44c5af-0f4a-4237-af46-1357aa0b4122
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Selected_Margem_Budget =
+			SWITCH (
+			    [Selected],
+			    1, [MARGEM BRUTA ORÇADO],
+			    2, [MARGEM BRUTA ORÇADO + PENDENTE],
+			    4, [MARGEM BRUTA ORÇADO + PENDENTE]
+			)
+		displayFolder: SELECTED
+		lineageTag: 352484fa-11c8-4b7a-9532-6c881f15b3a2
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Selected_Margem_Table_Consult = ```
+			
+			    SWITCH (
+			        [Selected],
+			        1, [MARGEM BRUTA PEDIDO],
+			        2, [MARGEM BRUTA PEDIDO]
+			    )
+			```
+		displayFolder: SELECTED
+		lineageTag: f6cf9393-2904-4d99-a46e-a9cd540a1dcb
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Selected_Receita = ```
+			
+			SWITCH([Selected],
+			    1,[VALOR ATUAL],
+			    2,[VALOR TOTAL],
+			BLANK())
+			
+			```
+		formatString: #,0
+		displayFolder: SELECTED
+		lineageTag: cd8d4c0c-a7b9-4524-b3f7-5cf36e93bf83
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure Selected_Receita_all =
+			SWITCH (
+			    [Selected],
+			    1,
+			        CALCULATE (
+			            [VALOR ATUAL],
+			            ALL ( d_c_lucro_sap[nome_c_lucro] )
+			        ),
+			    2,
+			        CALCULATE (
+			            [VALOR TOTAL],
+			            ALL ( d_c_lucro_sap[nome_c_lucro] )
+			        ),
+			    BLANK ()
+			)
+		displayFolder: SELECTED
+		lineageTag: b5406398-8255-466b-b685-6954a16bd39e
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Selected_Receita_Budget =
+			SWITCH (
+			    [Selected],
+			    1, [RECEITA LÍQUIDA ORÇADO],
+			    2, [RECEITA LÍQUIDA ORÇADO + PENDENTE],
+			    4, [RECEITA LÍQUIDA ORÇADO + PENDENTE]
+			)
+		displayFolder: SELECTED
+		lineageTag: 6dfab9aa-7b87-4821-99e8-e43f0a56bf34
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Selected_Receita_Table_Consult = ```
+			
+			    SWITCH (
+			        [Selected],
+			        1, [VALOR TOTAL PEDIDO],
+			        2, [VALOR TOTAL PEDIDO]
+			    )
+			```
+		formatString: #,0
+		displayFolder: SELECTED
+		lineageTag: 7cf9f643-5187-4be9-8ef0-84ebc50deca3
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Selected_type =
+			IF (
+			    HASONEFILTER ( d_produtos[PRODUTO] ),
+			    SELECTEDVALUE (
+			        d_produtos[PRODUTO],
+			        ""
+			    ),
+			    IF (
+			        HASONEFILTER ( d_produtos[SEGMENTO_AJ] ),
+			        SELECTEDVALUE (
+			            d_produtos[SEGMENTO_AJ],
+			            ""
+			        ),
+			        IF (
+			            HASONEFILTER ( d_c_lucro_sap[nome_c_lucro] ),
+			            SELECTEDVALUE (
+			                d_c_lucro_sap[nome_c_lucro],
+			                ""
+			            )
+			        )
+			    )
+			)
+		displayFolder: SELECTED
+		lineageTag: a68047dd-da01-4d0f-ae6c-8000b13eaa58
+
+		changedProperty = IsHidden
+
+	measure 'RECEITA BRUTA' =
+			CALCULATE (
+			    [VALOR TOTAL APLICADO],
+			    FATO_FATURAMENTO[GRUPO_FATURAMENTO] = "VENDA_BRUTA"
+			        || FATO_FATURAMENTO[GRUPO_FATURAMENTO] = "DEVOLUCAO"
+			)
+		displayFolder: RECEITAS
+		lineageTag: b9e96c2c-7c40-4435-9361-296560bca032
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% META RECEITA LÍQUIDA' = [VALOR ATUAL] / [RECEITA LÍQUIDA ORÇADO]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: RECEITAS
+		lineageTag: 61a2ae08-76ef-4253-9a49-0cf69852d4db
+
+		changedProperty = IsHidden
+
+	measure META_RECEITA_INSUMOS =
+			IF (
+			    HASONEVALUE ( d_data[ANO FISCAL] ),
+			    IF (
+			        VALUES ( d_data[ANO FISCAL] ) = 2019,
+			        CALCULATE (
+			            [sum_ft_valor_orc_insumos],
+			            f_orc_insumos_2018[id_cta_ctbl] = 410101001,
+			            DATESBETWEEN (
+			                f_orc_insumos_2018[id_data],
+			                DATE ( 2019, 01, 01 ),
+			                DATE ( 2019, 12, 31 )
+			            ),
+			            ALL ( d_data ),
+			            d_data[ANO FISCAL] = 2019
+			        ),
+			        IF (
+			            VALUES ( d_data[ANO FISCAL] ) = 2020,
+			            CALCULATE (
+			                [sum_ft_valor_orc_insumos],
+			                f_orc_insumos_2018[id_cta_ctbl] = 410101001,
+			                DATESBETWEEN (
+			                    f_orc_insumos_2018[id_data],
+			                    DATE ( 2020, 01, 01 ),
+			                    DATE ( 2020, 12, 31 )
+			                ),
+			                ALL ( d_data ),
+			                d_data[ANO FISCAL] = 2020
+			            )
+			        )
+			    ),
+			    0
+			)
+		formatString: #,0
+		displayFolder: RECEITAS
+		lineageTag: 91f56362-19bd-405e-968f-4c8f4e84379a
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'RECEITA LÍQUIDA ORÇADO' =
+			CALCULATE (
+			    [sum_ft_valor_orc_insumos],
+			    f_orc_insumos_2018[id_cta_ctbl] = 410101001
+			)
+		formatString: #,0
+		displayFolder: RECEITAS
+		lineageTag: c0d246f0-12c1-4440-9b7b-5e1a5438afe5
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'RECEITA LÍQUIDA ORÇADO + PENDENTE' =
+			CALCULATE (
+			    [sum_ft_valor_orc_all],
+			    f_orc_insumos_2018[id_cta_ctbl] = 410101001
+			)
+		displayFolder: RECEITAS
+		lineageTag: 04c05f95-32a8-4e2e-9a51-946e8c0a604a
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total acumulado de RECEITA LÍQUIDA ORÇADO em MÊS&ANO 2' =
+			CALCULATE (
+			    [RECEITA LÍQUIDA ORÇADO],
+			    FILTER (
+			        CALCULATETABLE (
+			            SUMMARIZE (
+			                'd_data',
+			                'd_data'[id_mes_ano],
+			                'd_data'[MÊS&ANO]
+			            ),
+			            ALLSELECTED ( 'd_data' )
+			        ),
+			        ISONORAFTER (
+			                'd_data'[id_mes_ano], MAX ( 'd_data'[id_mes_ano] ), DESC,
+			                'd_data'[MÊS&ANO], MAX ( 'd_data'[MÊS&ANO] ), DESC
+			        )
+			    )
+			)
+		formatString: #,0
+		displayFolder: RECEITAS
+		lineageTag: d6cca32f-7b66-4b52-91f1-e3c664cfeaa8
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "RunningTotal"
+				}
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure receita_líquida_analitico_ano_anterior =
+			CALCULATE (
+			    [valor_total_ano_anterior_analitico(c)],
+			    d_conta_contabil_unificado[id_grupo] = 2.5
+			)
+		formatString: #,0
+		displayFolder: RECEITAS
+		lineageTag: 764f8958-25ab-48fa-a226-21369d017322
+
+		changedProperty = IsHidden
+
+	measure 'DATA APROVACAO' = MAX ( vw_fat_diario_vendas[id_data] )
+		formatString: dd/mm/yyyy
+		displayFolder: DATAS
+		lineageTag: 28b80228-ada5-4e99-bc0e-5770730f14b6
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure data_fim = LASTDATE ( d_data[PERÍODO] )
+		formatString: General Date
+		displayFolder: DATAS
+		lineageTag: 8276c3c4-a0db-43f7-b384-a633d6f9bc7c
+
+		changedProperty = IsHidden
+
+	measure 'DATA DOCTO' = MIN ( vw_fat_diario_vendas[id_data] )
+		formatString: dd/mm/yyyy
+		displayFolder: DATAS
+		lineageTag: da3d7ab6-98c5-4c1f-8de5-64b386b4b968
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'DATA EMISSAO' = MAX ( vw_fat_diario_vendas[dt_emissao] )
+		formatString: dd/mm/yyyy
+		displayFolder: DATAS
+		lineageTag: ddf7ed22-cb65-4254-a3f3-2f6ddb99817c
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'CUSTO APLICADO' = [VALOR ATUAL] - [MARGEM_BRUTA_ATUAL]
+		formatString: #,0
+		displayFolder: CUSTOS
+		lineageTag: 98fc8c6e-5ece-45a3-a111-08dea433a232
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'CUSTO APLICADO (-)' = [MARGEM_BRUTA_ATUAL] - [VALOR ATUAL]
+		displayFolder: CUSTOS
+		lineageTag: d9204234-2976-4701-8c2f-0621b001270c
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CUSTO NF' =
+			DIVIDE (
+			    ( [VALOR ATUAL] - [MARGEM_BRUTA_ATUAL] ),
+			    [QTDE_ATUAL]
+			)
+		displayFolder: CUSTOS
+		lineageTag: 29b5dbbb-3a76-44df-9e2d-ee11b12b7f85
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CUSTO PED' =
+			DIVIDE (
+			    SUM ( vw_fat_diario_pedidos[ft_custo_gerencial_total] ),
+			    [QTDE PEDIDO]
+			)
+		formatString: #,0.00
+		displayFolder: CUSTOS
+		lineageTag: 744d49ae-bb46-40ee-af4e-ee83def11056
+
+		changedProperty = IsHidden
+
+	measure 'CUSTO TOTAL UNT' =
+			DIVIDE (
+			    ( [VALOR TOTAL] - [MARGEM BRUTA TOTAL] ),
+			    [QTDE TOTAL]
+			)
+		formatString: #,0.00
+		displayFolder: CUSTOS
+		lineageTag: 29dfad6f-0a19-490b-a7dc-701825ed6fde
+
+		changedProperty = IsHidden
+
+	measure 'CUSTO TOTAL VENDIDO' =
+			
+			CALCULATE(
+			    SUM ( vw_fat_diario_pedidos[ft_custo_gerencial_total] ),
+			    vw_fat_diario_pedidos[id_data] <= max(d_data[PERÍODO]))
+		formatString: #,0
+		displayFolder: CUSTOS
+		lineageTag: a0e88ead-8e9c-4228-ad03-305e8ab7091c
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'CUSTO TOTAL VENDIDO AP' =
+			CALCULATE (
+			    SUM ( vw_fat_diario_pedidos[ft_custo_gerencial_total] ),
+			    FILTER (
+			        vw_fat_diario_pedidos,
+			        vw_fat_diario_pedidos[id_data] <= [data_fim]
+			    ),
+			    FILTER (
+			        vw_fat_diario_pedidos,
+			        vw_fat_diario_pedidos[situacao_credito] <> "Não Aprovado"
+			    )
+			)
+		displayFolder: CUSTOS
+		lineageTag: eb52635f-e623-4b7f-b3a9-53b5f37e19fb
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CUSTO TOTAL VENDIDO NAP' =
+			CALCULATE (
+			    SUM ( vw_fat_diario_pedidos[ft_custo_gerencial_total] ),
+			    FILTER (
+			        vw_fat_diario_pedidos,
+			        vw_fat_diario_pedidos[id_data] <= [data_fim]
+			    ),
+			    FILTER (
+			        vw_fat_diario_pedidos,
+			        vw_fat_diario_pedidos[situacao_credito] = "Não Aprovado"
+			    )
+			)
+		displayFolder: CUSTOS
+		lineageTag: b8bfaf73-39a5-4826-b13e-def9122c4681
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CUSTO SLD PENDENTE' =
+			// IF(HASONEVALUE(d_visao_sld[visao_sld]),
+			// 	IF(VALUES(d_visao_sld[visao_sld])="TOTAL PEDIDOS",TOTALYTD([CUSTO TOTAL VENDIDO],d_data[PERÍODO]),
+			// 	TOTALYTD([ft_custo_%_apl_ano],d_data[PERÍODO])))
+			SWITCH (
+			    [Selected],
+			    1,
+			        [MARGEM_BRUTA_ATUAL] - [VALOR ATUAL],
+			    2,
+			        TOTALYTD (
+			            [CUSTO TOTAL VENDIDO],
+			            d_data[PERÍODO]
+			        ),
+			    BLANK ()
+			)
+		displayFolder: CUSTOS
+		lineageTag: a5052652-936e-441d-9290-375d9d401de5
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CUSTO VENDA UNT' = DIVIDE([custo_total_pedidos_emitidos] , [QTDE PED EMITIDO],BLANK())
+		formatString: #,0.00
+		displayFolder: CUSTOS
+		lineageTag: 101633ae-3334-42d1-abfb-e75ec7e31aec
+
+		changedProperty = IsHidden
+
+	measure custo_total_pedidos_emitidos = SUM ( vw_fat_diario_vendas[ft_custo_gerencial_total] )
+		formatString: #,0
+		displayFolder: CUSTOS
+		lineageTag: 76dc9aba-7eef-4447-8ce3-49cdf539b3ce
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'custo_total_pedidos_emitidos py' =
+			CALCULATE (
+			    [custo_total_pedidos_emitidos],
+			    SAMEPERIODLASTYEAR ( d_data[PERÍODO] )
+			)
+		formatString: #,0
+		displayFolder: CUSTOS
+		lineageTag: 83172608-bab9-40c3-8e32-27d1667a767e
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'VALOR ATUAL' =
+			IF (
+			    HASONEVALUE ( d_visao_fat[VISÃO FAT] ),
+			    IF (
+			        VALUES ( d_visao_fat[VISÃO FAT] ) = "APLICADO",
+			        [VALOR TOTAL APLICADO],
+			        [VALOR TOTAL]
+			    )
+			)
+		formatString: #,0
+		displayFolder: VALOR ATUAL
+		lineageTag: e1859202-483f-46a3-8d9d-6d90979b6660
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure VALOR_ANTERIOR =
+			IF (
+			    HASONEVALUE ( d_visao_fat[VISÃO FAT] ),
+			    IF (
+			        VALUES ( d_visao_fat[VISÃO FAT] ) = "APLICADO",
+			        [receita_líquida_analitico_ano_anterior],
+			        [VENDAS TOTAL ANO ANTERIOR]
+			    )
+			)
+		formatString: #,0
+		displayFolder: VALOR ANTERIOR
+		lineageTag: c86040c0-17a4-492a-88c6-98bfcddd3aa1
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total acumulado de VALOR ATUAL em MÊS&ANO' =
+			CALCULATE (
+			    [VALOR ATUAL],
+			    FILTER (
+			        CALCULATETABLE (
+			            SUMMARIZE (
+			                'd_data',
+			                'd_data'[id_mes_ano],
+			                'd_data'[MÊS&ANO]
+			            ),
+			            ALLSELECTED ( 'd_data' )
+			        ),
+			        ISONORAFTER (
+			                'd_data'[id_mes_ano], MAX ( 'd_data'[id_mes_ano] ), DESC,
+			                'd_data'[MÊS&ANO], MAX ( 'd_data'[MÊS&ANO] ), DESC
+			        )
+			    )
+			)
+		formatString: #,0
+		displayFolder: VALOR ATUAL
+		lineageTag: 642c4d28-f9ce-40d8-a67d-34e49e9d8cb0
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "RunningTotal"
+				}
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'VALOR ATUAL YTD' =
+			TOTALYTD (
+			    [VALOR ATUAL],
+			    d_data[PERÍODO]
+			)
+		formatString: #,0
+		displayFolder: VALOR ATUAL
+		lineageTag: f8bd25dd-51e0-4e7e-a78d-5282ac093f49
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'VALOR TOTAL' = [VALOR TOTAL APLICADO] + [VALOR TOTAL PEDIDO]
+		formatString: #,0
+		displayFolder: VALOR TOTAL ACUM, APLICADO, PEDIDO, PENDENTE
+		lineageTag: 3090fdb8-6ffd-44da-9611-0229683a6e27
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure VALOR_TOTAL_ANALITICO_YTD =
+			TOTALYTD (
+			    [valor_total_analitico],
+			    d_data[PERÍODO]
+			)
+		formatString: #,0
+		displayFolder: VALOR TOTAL ACUM, APLICADO, PEDIDO, PENDENTE
+		lineageTag: 6a9f406b-e91d-4329-b7db-bad3a2592000
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'VALOR SLD PENDENTE' =
+			SWITCH (
+			    [Selected],
+			    1, [VALOR ATUAL],
+			    2,
+			        TOTALYTD (
+			            [VALOR TOTAL PEDIDO],
+			            d_data[PERÍODO]
+			        ),
+			    BLANK()
+			)
+		displayFolder: VALOR TOTAL ACUM, APLICADO, PEDIDO, PENDENTE
+		lineageTag: 204fb39c-1005-4ef8-b4d9-e1cac6bb479d
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'VALOR TOTAL ACUMULADO' =
+			CALCULATE (
+			    [VALOR ATUAL],
+			    FILTER (
+			        CALCULATETABLE (
+			            SUMMARIZE (
+			                'd_data',
+			                'd_data'[id_mes_ano],
+			                'd_data'[MÊS&ANO]
+			            ),
+			            ALLSELECTED ( 'd_data' )
+			        ),
+			        ISONORAFTER (
+			                'd_data'[id_mes_ano], MAX ( 'd_data'[id_mes_ano] ), DESC,
+			                'd_data'[MÊS&ANO], MAX ( 'd_data'[MÊS&ANO] ), DESC
+			        )
+			    )
+			)
+		formatString: #,0
+		displayFolder: VALOR TOTAL ACUM, APLICADO, PEDIDO, PENDENTE
+		lineageTag: 2f66d0d8-5d07-464e-b7f4-bc966a95c125
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "RunningTotal"
+				}
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'VALOR TOTAL APLICADO' =
+			CALCULATE (
+			    [valor_total_analitico],
+			    d_conta_contabil_unificado[id_grupo] = 2.5
+			)
+		formatString: #,0
+		displayFolder: VALOR TOTAL ACUM, APLICADO, PEDIDO, PENDENTE
+		lineageTag: 6ec49e80-58de-4b15-a42f-9b24813821c9
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'VALOR TOTAL PEDIDO' = ```
+			
+			        CALCULATE(SUM(vw_fat_diario_pedidos[ft_valor]) + SUM(vw_fat_diario_pedidos[ft_imposto]),
+			        vw_fat_diario_pedidos[id_data] <= max(d_data[PERÍODO]))
+			```
+		formatString: #,0
+		displayFolder: VALOR TOTAL ACUM, APLICADO, PEDIDO, PENDENTE
+		lineageTag: ccb963bb-4d84-4ed9-95dd-bee3dcf453d8
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'VALOR TOTAL PEDIDO AP' =
+			CALCULATE (
+			    SUM ( vw_fat_diario_pedidos[ft_valor] ),
+			    FILTER (
+			        vw_fat_diario_pedidos,
+			        vw_fat_diario_pedidos[id_data] <= [data_fim]
+			    ),
+			    FILTER (
+			        vw_fat_diario_pedidos,
+			        vw_fat_diario_pedidos[situacao_credito] <> "Não Aprovado"
+			    )
+			)
+		displayFolder: VALOR TOTAL ACUM, APLICADO, PEDIDO, PENDENTE
+		lineageTag: 2a2bf0ab-090a-4c93-affc-9db12de7e7e3
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'VALOR TOTAL PEDIDO NAP' =
+			CALCULATE (
+			    SUM ( vw_fat_diario_pedidos[ft_valor] ),
+			    FILTER (
+			        vw_fat_diario_pedidos,
+			        vw_fat_diario_pedidos[id_data] <= [data_fim]
+			    ),
+			    FILTER (
+			        vw_fat_diario_pedidos,
+			        vw_fat_diario_pedidos[situacao_credito] = "Não Aprovado"
+			    )
+			)
+		displayFolder: VALOR TOTAL ACUM, APLICADO, PEDIDO, PENDENTE
+		lineageTag: a090de45-7c14-4a00-8a33-3321419611cf
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MARGEM SLD PENDENTE' =
+			SWITCH (
+			    [Selected],
+			    1, [MARGEM_BRUTA_ATUAL],
+			    2,
+			        TOTALYTD (
+			            [MARGEM BRUTA PEDIDO],
+			            d_data[PERÍODO]
+			        ),
+			    BLANK ()
+			)
+		displayFolder: MB PENDENTE
+		lineageTag: dd67c72a-de8b-4b1b-8611-094e55d2c9d5
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure sum_ft_valor_orc = ```
+			(
+			    CALCULATE (
+			        SUM ( f_orc_insumos_2018[ft_valor] ),
+			        f_orc_insumos_2018[id_visao] = 4,
+			        DATESBETWEEN (
+			            f_orc_insumos_2018[id_data],
+			            DATE ( 2019, 01, 01 ),
+			            DATE ( 2019, 12, 31 )
+			        )
+			    )
+			)
+			    + (
+			        CALCULATE (
+			            SUM ( f_orc_insumos_2018[ft_valor] ),
+			            f_orc_insumos_2018[id_visao] <> 1,
+			            DATESBETWEEN (
+			                f_orc_insumos_2018[id_data],
+			                DATE ( 2020, 01, 01 ),
+			                DATE ( 2020, 12, 31 )
+			            )
+			        )
+			    )
+			    + (
+			        CALCULATE (
+			            SUM ( f_orc_insumos_2018[ft_valor] ),
+			            f_orc_insumos_2018[id_visao] = 3,
+			            DATESBETWEEN (
+			                f_orc_insumos_2018[id_data],
+			                DATE ( 2021, 01, 01 ),
+			                DATE ( 2023, 12, 31 )
+			            )
+			        )
+			    )
+			    
+			```
+		displayFolder: MEDIDAS FT - CUSTO, VALOR, QTDE
+		lineageTag: 2380018f-b931-47bf-b7e0-463dcba86399
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'QTDE APLICADO' =
+			CALCULATE (
+			    [qtde_total_analitico],
+			    d_conta_contabil_unificado[id_grupo] = 2.5
+			)
+		displayFolder: QTDE
+		lineageTag: a7fd18d8-f607-46be-98a6-6748bb9eea6f
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'QTDE ORIGINAL' =
+			CALCULATE (
+			    [qtde_total_original],
+			    d_conta_contabil_unificado[id_grupo] = 1 || d_conta_contabil_unificado[id_grupo] = 2,
+			    ALL ( d_conta_contabil_unificado[class_contabilidade_pt] )
+			)
+		formatString: #,0.00
+		displayFolder: QTDE
+		lineageTag: 07fd339c-7ca6-47ea-b8ca-c859fced2816
+
+		changedProperty = IsHidden
+
+	measure 'QTDE PEDIDO' = ```
+			--VAR
+			--qtde =
+			CALCULATE (
+			    SUM ( vw_fat_diario_pedidos[ft_qtde] ),
+			          vw_fat_diario_pedidos[id_data] <= max(d_data[PERÍODO])
+			    )
+			
+			
+			```
+		displayFolder: QTDE
+		lineageTag: c4f0a6df-7ce1-4347-aeec-ff7470d00f6a
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'QTDE PEDIDO AP' =
+			CALCULATE (
+			    SUM ( vw_fat_diario_pedidos[ft_qtde] ),
+			    FILTER (
+			        vw_fat_diario_pedidos,
+			        vw_fat_diario_pedidos[id_data] <= [data_fim]
+			    ),
+			    FILTER (
+			        vw_fat_diario_pedidos,
+			        vw_fat_diario_pedidos[situacao_credito] <> "Não Aprovado"
+			    )
+			)
+		displayFolder: QTDE
+		lineageTag: 36e519f0-6ef0-449e-ad5e-9f1872efb04a
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'QTDE PEDIDO NAP' =
+			CALCULATE (
+			    SUM ( vw_fat_diario_pedidos[ft_qtde] ),
+			    FILTER (
+			        vw_fat_diario_pedidos,
+			        vw_fat_diario_pedidos[id_data] <= [data_fim]
+			    ),
+			    FILTER (
+			        vw_fat_diario_pedidos,
+			        vw_fat_diario_pedidos[situacao_credito] = "Não Aprovado"
+			    )
+			)
+		displayFolder: QTDE
+		lineageTag: 9056fac5-fac9-4047-aba2-335ed9d04424
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'QTDE PEDIDO ORIG' =
+			CALCULATE (
+			    SUM ( vw_fat_diario_pedidos[ft_qtde] ),
+			    FILTER (
+			        vw_fat_diario_pedidos,
+			        vw_fat_diario_pedidos[id_data] <= [data_fim]
+			    )
+			)
+		displayFolder: QTDE
+		lineageTag: 165038b9-7258-448d-b817-ccb028f8eba3
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'QTDE TOTAL' = [QTDE APLICADO] + [QTDE PEDIDO]
+		formatString: #,0
+		displayFolder: QTDE
+		lineageTag: 374dba4b-1fe1-42be-a6f2-b136c38e40bb
+
+		changedProperty = IsHidden
+
+	measure QTDE_ANTERIOR =
+			IF (
+			    HASONEVALUE ( d_visao_fat[VISÃO FAT] ),
+			    IF (
+			        VALUES ( d_visao_fat[VISÃO FAT] ) = "APLICADO",
+			        [qtde_líquida_analitico_ano_anterior],
+			        [qtde_total_pedidos_emitidos_ano_anterior(c)]
+			    )
+			)
+		formatString: #,0
+		displayFolder: QTDE
+		lineageTag: 4f7a3092-a9d3-48f7-866a-32f80a0fd78e
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'QTDE_ANTERIOR ACUM' =
+			CALCULATE (
+			    [QTDE_ANTERIOR],
+			    FILTER (
+			        CALCULATETABLE (
+			            SUMMARIZE (
+			                'd_data',
+			                'd_data'[id_mes_ano],
+			                'd_data'[MÊS&ANO]
+			            ),
+			            ALLSELECTED ( 'd_data' )
+			        ),
+			        ISONORAFTER (
+			                'd_data'[id_mes_ano], MAX ( 'd_data'[id_mes_ano] ), DESC,
+			                'd_data'[MÊS&ANO], MAX ( 'd_data'[MÊS&ANO] ), DESC
+			        )
+			    )
+			)
+		formatString: #,0.00
+		displayFolder: QTDE
+		lineageTag: 014b008c-8e1c-4203-b371-c1ecccbae929
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "RunningTotal"
+				}
+
+		changedProperty = IsHidden
+
+	measure 'QTDE_ANTERIOR ALL' =
+			CALCULATE (
+			    [QTDE APLICADO],
+			    SAMEPERIODLASTYEAR ( d_data_impl[PERÍODO] )
+			)
+		displayFolder: QTDE
+		lineageTag: fb849f43-16b1-41c8-a0f5-6dc584bac3c2
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure QTDE_ATUAL =
+			IF (
+			    HASONEVALUE ( d_visao_fat[VISÃO FAT] ),
+			    IF (
+			        VALUES ( d_visao_fat[VISÃO FAT] ) = "APLICADO",
+			        [QTDE APLICADO],
+			        [QTDE TOTAL]
+			    )
+			)
+		formatString: #,0
+		displayFolder: QTDE
+		lineageTag: 581d73bd-0a5e-4528-9402-ef4a5a8313ac
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'QTDE_ATUAL ACUM' =
+			CALCULATE (
+			    [QTDE_ATUAL],
+			    FILTER (
+			        CALCULATETABLE (
+			            SUMMARIZE (
+			                'd_data',
+			                'd_data'[id_mes_ano],
+			                'd_data'[MÊS&ANO]
+			            ),
+			            ALLSELECTED ( 'd_data' )
+			        ),
+			        ISONORAFTER (
+			                'd_data'[id_mes_ano], MAX ( 'd_data'[id_mes_ano] ), DESC,
+			                'd_data'[MÊS&ANO], MAX ( 'd_data'[MÊS&ANO] ), DESC
+			        )
+			    )
+			)
+		formatString: #,0.00
+		displayFolder: QTDE
+		lineageTag: 695fa778-492b-4a1b-8103-d2faf05527ab
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "RunningTotal"
+				}
+
+		changedProperty = IsHidden
+
+	measure 'DELTA QTDE SF INVERNO' = [QTDE SF-26/26] - [QTDE SF-25/25]
+		formatString: #,0
+		displayFolder: DELTAS
+		lineageTag: d5cf16ac-5931-49f2-8172-053d8c8c9416
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'DELTA QTDE SF VERAO' = [QTDE SF-26/27] - [QTDE SF-25/26]
+		formatString: #,0
+		displayFolder: DELTAS
+		lineageTag: d73644f0-d920-49e4-a9ee-0f0e8bfa187a
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'QTDE SF-23/23' =
+			CALCULATE (
+			    [QTDE TOTAL],
+			    d_safra[id_safra] = "SF-23/23"
+			)
+		formatString: #,0
+		displayFolder: QTDE
+		lineageTag: 9ae67aa8-8eaa-4966-bf38-83c054bb6be5
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'QTDE SF-25/26' =
+			CALCULATE (
+			    [QTDE TOTAL],
+			    d_safra[id_safra] = "SF-25/26"
+			)
+		formatString: #,0
+		displayFolder: QTDE
+		lineageTag: 68354ea9-1d22-497e-8c41-6d5b0afb9408
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'QTDE SF-25/25' =
+			CALCULATE (
+			    [QTDE TOTAL],
+			    d_safra[id_safra] = "SF-25/25"
+			)
+		formatString: #,0
+		displayFolder: QTDE
+		lineageTag: 035e4631-3b7d-4391-bf86-9d84bd2db3d2
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'QTDE SF-26/27' =
+			CALCULATE (
+			    [QTDE TOTAL],
+			    d_safra[id_safra] = "SF-26/27"
+			)
+		formatString: #,0
+		displayFolder: QTDE
+		lineageTag: df7b0e89-72a2-410c-92e3-4ffb6cd1d32d
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'QTDE SF-26/26' =
+			CALCULATE (
+			    [QTDE TOTAL],
+			    d_safra[id_safra] = "SF-26/26"
+			)
+		displayFolder: QTDE
+		lineageTag: 3a741ae8-8afd-45bb-81eb-cbda6edbbefa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'QTDE PED EMITIDO' = SUM ( vw_fat_diario_vendas[ft_qtde] )
+		formatString: #,0
+		displayFolder: QTDE
+		lineageTag: f5685786-fd64-4358-80e3-a2b57d48de59
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'QTDE ANTERIOR' =
+			CALCULATE (
+			    [QTDE PED EMITIDO],
+			    SAMEPERIODLASTYEAR ( d_data[PERÍODO] )
+			)
+		formatString: #,0.00
+		displayFolder: QTDE
+		lineageTag: a5724922-a6ca-4f59-9737-100f411eabc9
+
+		changedProperty = IsHidden
+
+	measure qtde_total_pedidos_emitidos_ano_anterior(c) =
+			CALCULATE (
+			    [QTDE TOTAL],
+			    SAMEPERIODLASTYEAR ( d_data[PERÍODO] )
+			)
+		formatString: 0.00
+		displayFolder: QTDE
+		lineageTag: 147c68be-35dc-4b6c-8073-735595e9c950
+
+		changedProperty = IsHidden
+
+	measure 'ÁREA TRATADA PEDIDOS' =
+			--VAR
+			--qtde =
+			CALCULATE (
+			    SUM ( vw_fat_diario_pedidos[área_trat_pedidos] ),
+			    FILTER (
+			        vw_fat_diario_pedidos,
+			        vw_fat_diario_pedidos[id_data] <= [data_fim]
+			    )
+			)
+			--RETURN
+			--IF(ROUND(qtde,0)=0,BLANK(),qtde)
+		displayFolder: AREA TRATADA
+		lineageTag: 583bd719-9edd-4a11-bb15-b5192da48584
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ÁREA TRATADA TOTAL' = [AREA TRATADA APLICADO] + [ÁREA TRATADA PEDIDOS]
+		displayFolder: AREA TRATADA
+		lineageTag: cb4978d9-2c25-40c9-a39c-7dc2d2a51b9a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ÁREA TRATADA' = CALCULATE([Dose],'d_dosagem'[cod_produto])
+		displayFolder: AREA TRATADA
+		lineageTag: 3d0b273a-88b6-4634-9634-b4c9e556585f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TICKET MEDIO MB' = [MARGEM BRUTA APLICADO] / [Nº CLIENTES ATUAL]
+		formatString: #,0
+		displayFolder: TICKET
+		lineageTag: 8b2dae78-ff41-47c9-8c3a-8335d114699d
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'TICKET MEDIO MB ANTERIOR' =
+			CALCULATE (
+			    [MARGEM BRUTA APLICADO],
+			    SAMEPERIODLASTYEAR ( d_data[PERÍODO] )
+			) / [Nº CLIENTES ANTERIOR]
+		formatString: #,0
+		displayFolder: TICKET
+		lineageTag: 2181bd70-2fc7-4692-8369-1e44eac1f861
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'TICKET MEDIO RL' = [VALOR TOTAL APLICADO] / [Nº CLIENTES ATUAL]
+		formatString: #,0
+		displayFolder: TICKET
+		lineageTag: a9c47e7d-ebbf-47c2-9d7f-d1ab3a5138dc
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'TICKET MEDIO RL ANTERIOR' =
+			CALCULATE (
+			    [VALOR TOTAL APLICADO],
+			    SAMEPERIODLASTYEAR ( d_data[PERÍODO] )
+			) / [Nº CLIENTES ANTERIOR]
+		formatString: #,0
+		displayFolder: TICKET
+		lineageTag: d3172a97-b623-4e17-9cf6-cec2c0a732e6
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'PREÇO VENDA (TOT)' = [VALOR TOTAL] / [QTDE TOTAL]
+		formatString: #,0.00
+		displayFolder: PREÇO
+		lineageTag: b21c50ca-950e-4d85-ab9a-cce39d1dd4b9
+
+		changedProperty = IsHidden
+
+	measure 'PREÇO VENDA' = [VENDAS TOTAL] / [QTDE PED EMITIDO]
+		formatString: #,0.00
+		displayFolder: PREÇO
+		lineageTag: 7c5a4efa-475a-4943-88a4-723a8b38e828
+
+		changedProperty = IsHidden
+
+	measure 'PREÇO VENDA PED' = [VALOR TOTAL PEDIDO] / [QTDE PEDIDO]
+		formatString: #,0.00
+		displayFolder: PREÇO
+		lineageTag: 71861f01-79ea-450d-b10f-a8ea12e0557b
+
+		changedProperty = IsHidden
+
+	measure 'PREÇO VENDA NF' = [VALOR TOTAL APLICADO] / [QTDE APLICADO]
+		formatString: #,0.00
+		displayFolder: PREÇO
+		lineageTag: 4373256d-d004-407a-b4d4-f833af51b35a
+
+		changedProperty = IsHidden
+
+	measure 'DELTA MB SF INVERNO' = [MB SF-26/26] - [MB SF-25/25]
+		formatString: #,0
+		displayFolder: DELTAS
+		lineageTag: 45a94bba-9715-4401-8d6b-dc7ef059e775
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'DELTA MB SF VERAO' = [MB SF-26/27] - [MB SF-25/26]
+		formatString: #,0
+		displayFolder: DELTAS
+		lineageTag: f62a68ea-3843-4f93-9b29-829a0a2ba196
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'DELTA RL SF INVERNO' = [RL SF-26/26] - [RL SF-25/25]
+		formatString: #,0
+		displayFolder: DELTAS
+		lineageTag: 9ad6b648-bc0c-4f5c-910a-265e230e02a2
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'DELTA RL SF VERAO' = [RL SF-26/27] - [RL SF-25/26]
+		formatString: #,0
+		displayFolder: DELTAS
+		lineageTag: 0ece4cfe-9c63-416a-87f3-c67bb7d5d5e6
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MB SF-23/23' =
+			CALCULATE (
+			    [Selected_Margem],
+			    d_safra[id_safra] = "SF-23/23"
+			)
+		formatString: #,0
+		displayFolder: MB SAFRAS
+		lineageTag: 30952657-3650-430d-9c89-60b9109d3ff6
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MB SF-25/26' =
+			CALCULATE (
+			    [Selected_Margem],
+			    d_safra[id_safra] = "SF-25/26"
+			)
+		formatString: #,0
+		displayFolder: MB SAFRAS
+		lineageTag: b297d0df-3316-4c33-b908-61b37f47a48f
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MB SF-25/25' =
+			CALCULATE (
+			    [Selected_Margem],
+			    d_safra[id_safra] = "SF-25/25"
+			)
+		formatString: #,0
+		displayFolder: MB SAFRAS
+		lineageTag: 7eeb910c-7f8b-4695-9c39-6ce3b0e6609a
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MB SF-26/27' =
+			CALCULATE (
+			    [Selected_Margem],
+			    d_safra[id_safra] = "SF-26/27"
+			)
+		formatString: #,0
+		displayFolder: MB SAFRAS
+		lineageTag: c5a75bcc-8401-4ecf-a5b2-51f45c96bc89
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MB SF-26/26' =
+			CALCULATE (
+			    [Selected_Margem],
+			    d_safra[id_safra] = "SF-26/26"
+			)
+		formatString: #,0
+		displayFolder: MB SAFRAS
+		lineageTag: ddcca2eb-34dd-4f83-9ebb-c53f90a35c7a
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MB% SF-23/23' =
+			CALCULATE (
+			    [MB TOTAL (%)],
+			    d_safra[id_safra] = "SF-23/23"
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: MB SAFRAS
+		lineageTag: 1ccb7b74-aa60-4101-8f7f-e52ee27fa34e
+
+		changedProperty = IsHidden
+
+	measure 'MB% SF-25/26' =
+			CALCULATE (
+			    [MB TOTAL (%)],
+			    d_safra[id_safra] = "SF-25/26"
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: MB SAFRAS
+		lineageTag: 0e31361b-4daf-49dc-94f8-38f6fca2c012
+
+		changedProperty = IsHidden
+
+	measure 'MB% SF-25/25' =
+			CALCULATE (
+			    [MB TOTAL (%)],
+			    d_safra[id_safra] = "SF-25/25"
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: MB SAFRAS
+		lineageTag: bae227fd-e615-42e6-9c3b-322f080a7d53
+
+		changedProperty = IsHidden
+
+	measure 'MB% SF-26/27' =
+			CALCULATE (
+			    [MB TOTAL (%)],
+			    d_safra[id_safra] = "SF-26/27"
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: MB SAFRAS
+		lineageTag: 8944933e-4655-4bb7-87c2-7ae1eab3bd1a
+
+		changedProperty = IsHidden
+
+	measure 'MB% SF-26/26' =
+			CALCULATE (
+			    [MB TOTAL (%)],
+			    d_safra[id_safra] = "SF-26/26"
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: MB SAFRAS
+		lineageTag: a43b6b71-0714-4612-98ec-8284d9d248b4
+
+	measure 'RL SF-23/23' =
+			CALCULATE (
+			    [VALOR TOTAL APLICADO],
+			    d_safra[id_safra] = "SF-23/23"
+			)
+		formatString: #,0
+		displayFolder: RL SAFRAS
+		lineageTag: 7f1e31df-5732-4ba1-a98b-3c5ea17c2524
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'RL SF-25/26' =
+			CALCULATE (
+			    [VALOR TOTAL APLICADO],
+			    d_safra[id_safra] = "SF-25/26"
+			)
+		formatString: #,0
+		displayFolder: RL SAFRAS
+		lineageTag: 4a4b3513-2d0d-4a6d-9211-274ee429fcd5
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'RL SF-25/25' =
+			CALCULATE (
+			    [VALOR TOTAL APLICADO],
+			    d_safra[id_safra] = "SF-25/25"
+			)
+		formatString: #,0
+		displayFolder: RL SAFRAS
+		lineageTag: 0f7779d4-864e-4f80-8765-0bd89a1cc695
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'RL SF-26/27' =
+			CALCULATE (
+			    [VALOR TOTAL],
+			    d_safra[id_safra] = "SF-26/27"
+			)
+		formatString: #,0
+		displayFolder: RL SAFRAS
+		lineageTag: c01d8662-a1dc-4576-ad50-f50545dd1393
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'RL SF-26/26' =
+			CALCULATE (
+			    [VALOR TOTAL],
+			    d_safra[id_safra] = "SF-26/26"
+			)
+		displayFolder: RL SAFRAS
+		lineageTag: 6a504486-da1f-4aaa-916d-e109524c189b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'M.B. VENDAS' = [VENDAS TOTAL] + [custo_total_pedidos_emitidos]
+		formatString: #,0
+		displayFolder: VS.
+		lineageTag: 1614ccfc-e810-4eda-9911-354aef028af2
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'M.B. VENDAS (%)' =
+			[M.B. VENDAS]
+			    / CALCULATE (
+			        SUM ( vw_fat_diario_vendas[ft_valor] )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: VS.
+		lineageTag: 22954f23-bc61-4502-a6be-18cea6252ac2
+
+		changedProperty = IsHidden
+
+	measure 'M.B. VENDAS ANTERIOR' =
+			IF (
+			    MIN ( d_data[PERÍODO] )
+			        >= DATEVALUE ( "03/10/2017" ),
+			    [VENDAS TOTAL ANO ANTERIOR] + [custo_total_pedidos_emitidos py],
+			    BLANK ()
+			)
+		formatString: #,0
+		displayFolder: VS.
+		lineageTag: c4704caa-dfd4-4a5f-9e5f-8dbb6b0d9758
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'M.B. VENDAS ANTERIOR (%)' = [M.B. VENDAS ANTERIOR] / [VENDAS TOTAL ANO ANTERIOR]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: VS.
+		lineageTag: e5a41adc-e391-4864-a3ac-3608a164329c
+
+		changedProperty = IsHidden
+
+	measure 'MB % ORCADO INDIC.' =
+			DIVIDE (
+			    [MARGEM BRUTA ORÇADO],
+			    [RECEITA LÍQUIDA ORÇADO]
+			)
+		displayFolder: ORC
+		lineageTag: 7564d03f-b7e7-4620-8c4e-36dbc1520623
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'R. LIQUIDA ORCADO INDIC.' =
+			DIVIDE (
+			    [RECEITA LÍQUIDA ORÇADO],
+			    1000
+			)
+		displayFolder: ORC
+		lineageTag: d0394b07-9a7e-415a-8d07-1d575e1e7ed1
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure %_MB_ORC_FY = [MARGEM BRUTA ORÇADO + PENDENTE] / [RECEITA LÍQUIDA ORÇADO + PENDENTE]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: ORC
+		lineageTag: 3faa81c7-66f4-4b15-b46c-42e3289a4334
+
+		changedProperty = IsHidden
+
+	measure 'R. LÍQUIDA ORCADO YTD' =
+			TOTALYTD (
+			    [RECEITA LÍQUIDA ORÇADO],
+			    d_data[PERÍODO]
+			)
+		formatString: #,0
+		displayFolder: ORC
+		lineageTag: d4cb1fda-44f1-4a4e-93c6-d73a1014f0e8
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure valor_orcado_analitico =
+			IF (
+			    HASONEVALUE ( d_conta_contabil_unificado[class_contabilidade_pt] ),
+			    IF (
+			        VALUES ( d_conta_contabil_unificado[class_contabilidade_pt] ) = "MARGEM BRUTA",
+			        [MARGEM BRUTA ORÇADO],
+			        [RECEITA LÍQUIDA ORÇADO]
+			    )
+			)
+		formatString: #,0
+		displayFolder: ORC
+		lineageTag: ee31970f-1258-4001-a5c7-d8a75eea2a05
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'valor_orcado_analitico + pendente' =
+			IF (
+			    HASONEVALUE ( d_conta_contabil_unificado[class_contabilidade_pt] ),
+			    IF (
+			        VALUES ( d_conta_contabil_unificado[class_contabilidade_pt] ) = "MARGEM BRUTA",
+			        [MARGEM BRUTA ORÇADO + PENDENTE],
+			        [RECEITA LÍQUIDA ORÇADO + PENDENTE]
+			    )
+			)
+		formatString: #,0
+		displayFolder: ORC
+		lineageTag: d56a1860-d95e-4de8-b268-4cab316d4f0d
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure VALOR_ORCADO_ANALITICO_YTD =
+			TOTALYTD (
+			    [valor_orcado_analitico],
+			    d_data[PERÍODO]
+			)
+		displayFolder: ORC
+		lineageTag: e0dc835a-d4aa-441a-a438-2ca1a3ef20c2
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'WALLET SHARE' =
+			DIVIDE (
+			    CALCULATE (
+			        [Selected_Receita]
+			    ),
+			    CALCULATE (
+			        SUM ( vpm_customers[VPM TOTAL] )
+			    ),
+			    BLANK ()
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: WALLET
+		lineageTag: 2f24edbd-b7d3-43cc-bd20-b70b6b7579f9
+
+		changedProperty = IsHidden
+
+	measure 'WALLET SHARE FY' =
+			DIVIDE (
+			    IF (
+			        HASONEVALUE ( d_visao_sld[visao_sld] ),
+			        IF (
+			            VALUES ( d_visao_sld[visao_sld] ) = "TOTAL PEDIDOS",
+			            TOTALYTD (
+			                [VALOR TOTAL],
+			                d_data[PERÍODO]
+			            ),
+			            IF (
+			                VALUES ( d_visao_sld[visao_sld] ) = "% PEDIDOS APL NO ANO",
+			                CALCULATE (
+			                    [VALOR APL + SLD2020],
+			                    d_visao_fat[id_visao_fat] = 4
+			                )
+			            )
+			        )
+			    ),
+			    CALCULATE (
+			        SUM ( vpm_customers[VPM TOTAL] )
+			    ),
+			    BLANK ()
+			)
+		displayFolder: WALLET
+		lineageTag: b2d71daa-9e32-4b01-925f-c604ce4eaadf
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'WALLET SHARE INDIC.' = [WALLET SHARE]
+		displayFolder: WALLET
+		lineageTag: e6e23325-70dc-47ef-b447-7476538a1679
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'WALLET SHARE YTD' =
+			TOTALYTD (
+			    [WALLET SHARE],
+			    d_data[PERÍODO]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: WALLET
+		lineageTag: d74afe24-69a5-4894-91e8-905077a6caf3
+
+		changedProperty = IsHidden
+
+	measure '%_POSITIVACAO FY' =
+			CALCULATE (
+			    DISTINCTCOUNT ( d_emitente[id_matriz] ),
+			    FILTER (
+			        VALUES ( d_emitente[id_matriz] ),
+			        ( [VALOR TOTAL APLICADO] + [VALOR SLD PENDENTE] )
+			            <> BLANK ()
+			    ),
+			    FILTER (
+			        VALUES ( d_emitente[id_matriz] ),
+			        ROUND (
+			            ( [VALOR TOTAL APLICADO] + [VALOR SLD PENDENTE] ),
+			            0
+			        ) > 0
+			    ),
+			    d_consultor[CONSULTOR] <> "LOJA"
+			)
+		formatString: 0
+		displayFolder: INDICADORES
+		lineageTag: e8901486-6313-4cab-8bb3-4c33fd798c52
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '%_POSITIVACAO YTD' =
+			TOTALYTD (
+			    [POSITIVACAO],
+			    d_data[PERÍODO]
+			)
+		displayFolder: INDICADORES
+		lineageTag: f59a3866-b955-4dec-badf-d30e0318b2c7
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MB ATUAL (%) INDIC.' = [MB ATUAL (%)]
+		displayFolder: INDICADORES
+		lineageTag: 9856fd56-5aeb-4c31-976d-d39c213e72d1
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'NOVOS CLIENTES' = ```
+			
+			VAR AnoFiscal = 
+			    SWITCH (
+			        MAX(d_data[ANO FISCAL]),
+			        2020, 2019,
+			        2021, 2020,
+			        2022, 2021,
+			        2023, 2022,
+			        2024, 2023
+			    )
+			VAR AplCount = 
+			    CALCULATE (
+			        DISTINCTCOUNT(FATO_FATURAMENTO[id_emitente]),
+			        d_emitente[dt_implantacao] >= DATE(AnoFiscal, 10, 01)
+			    )
+			VAR AplPenCount = 
+			    TOTALYTD (
+			        SUMX (
+			            d_emitente,
+			            IF (
+			                (
+			                    CALCULATE (
+			                        DISTINCTCOUNT(FATO_FATURAMENTO[id_emitente]),
+			                        d_emitente[dt_implantacao] >= DATE(AnoFiscal, 10, 01)
+			                    )
+			                    + CALCULATE (
+			                        DISTINCTCOUNT(vw_fat_diario_pedidos[id_emitente]),
+			                        d_emitente[dt_implantacao] >= DATE(AnoFiscal, 10, 01)
+			                    )
+			                ) = BLANK(),
+			                BLANK(),
+			                1
+			            )
+			        ),
+			        d_data[PERÍODO]
+			    )
+			VAR VisaoFat = MAX(d_visao_fat[VISÃO FAT])
+			RETURN
+			    IF (
+			        HASONEVALUE(d_visao_fat[VISAO_FAT_2]),
+			        IF (
+			            VisaoFat = "APLICADO",
+			            IF (ISBLANK(AplCount), BLANK(), AplCount),
+			            IF (ISBLANK(AplPenCount), BLANK(), AplPenCount)
+			        )
+			    )
+			```
+		formatString: 0
+		displayFolder: INDICADORES
+		lineageTag: 69bdc4cb-863d-4541-a3e9-2baf1efe75c2
+
+		changedProperty = IsHidden
+
+	measure 'NOVOS CLIENTES_CARD' =
+			VAR ano =
+			    IF (
+			        HASONEVALUE ( d_data[ANO FISCAL] ),
+			        IF (
+			            VALUES ( d_data[ANO FISCAL] ) = 2020,
+			            2019,
+			            IF (
+			                VALUES ( d_data[ANO FISCAL] ) = 2021,
+			                2020,
+			                IF (
+			                    VALUES ( d_data[ANO FISCAL] ) = 2022,
+			                    2021,
+			                    IF (
+			                        VALUES ( d_data[ANO FISCAL] ) = 2023,
+			                        2022,
+			                        IF(
+			                            VALUES ( d_data[ANO FISCAL] ) = 2024,
+			                        2023
+			                        )
+			                    )
+			                )
+			            )
+			        )
+			    )
+			VAR apl =
+			    CALCULATE (
+			        DISTINCTCOUNT ( FATO_FATURAMENTO[id_emitente] ),
+			        d_emitente[dt_implantacao]
+			            >= DATE ( ano, 10, 01 )
+			    )
+			VAR apl_pen =
+			    TOTALYTD (
+			        (
+			            SUMX (
+			                d_emitente,
+			                IF (
+			                    (
+			                        CALCULATE (
+			                            DISTINCTCOUNT ( FATO_FATURAMENTO[id_emitente] ),
+			                            d_emitente[dt_implantacao]
+			                                >= DATE ( ano, 10, 01 )
+			                        )
+			                    )
+			                        + (
+			                            CALCULATE (
+			                                DISTINCTCOUNT ( vw_fat_diario_pedidos[id_emitente] ),
+			                                d_emitente[dt_implantacao]
+			                                    >= DATE ( ano, 10, 01 )
+			                            )
+			                        )
+			                        = BLANK (),
+			                    BLANK (),
+			                    1
+			                )
+			            )
+			        ),
+			        d_data[PERÍODO]
+			    )
+			RETURN
+			    IF (
+			        HASONEVALUE ( d_visao_fat[VISAO_FAT_2] ),
+			        IF (
+			            VALUES ( d_visao_fat[VISÃO FAT] ) = "APLICADO",
+			            IF (
+			                apl
+			                    = BLANK (),
+			                BLANK (),
+			                apl
+			            ),
+			            IF (
+			                apl_pen
+			                    = BLANK (),
+			                BLANK (),
+			                apl_pen
+			            )
+			        )
+			    )
+		formatString: 0
+		displayFolder: INDICADORES
+		lineageTag: b5121186-8453-46c2-a154-b3cc8f801ddf
+
+		changedProperty = IsHidden
+
+	measure 'POSIT. ACC' =
+			CALCULATE (
+			    [POSITIVACAO],
+			    FILTER (
+			        CALCULATETABLE (
+			            SUMMARIZE (
+			                'd_data_movto',
+			                'd_data_movto'[id_mes],
+			                'd_data_movto'[mes_abv]
+			            ),
+			            ALLSELECTED ( 'd_data_movto' )
+			        ),
+			        ISONORAFTER (
+			                'd_data_movto'[id_mes], MAX ( 'd_data_movto'[id_mes] ), DESC,
+			                'd_data_movto'[mes_abv], MAX ( 'd_data_movto'[mes_abv] ), DESC
+			        )
+			    )
+			)
+		formatString: #,0
+		displayFolder: INDICADORES
+		lineageTag: 6c6f381a-0cad-4198-b114-bd2d196751dc
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "RunningTotal"
+				}
+
+		changedProperty = IsHidden
+
+	measure POSITIVACAO = ```
+			CALCULATE (
+			    DISTINCTCOUNT ( d_emitente[id_matriz] ),
+			    FILTER (
+			        VALUES ( d_emitente[id_matriz] ),
+			        [Selected_Receita]<> BLANK ()
+			         ),
+			    FILTER (
+			        VALUES ( d_emitente[id_matriz] ),
+			        ROUND (
+			            [Selected_Receita],  0 ) > 0
+			        ),
+			    d_consultor[CONSULTOR] <> "LOJA"
+			)
+			
+			```
+		formatString: 0
+		displayFolder: INDICADORES
+		lineageTag: 3c587006-e4b4-49ac-af38-0d5dfb45e208
+
+		changedProperty = IsHidden
+
+	measure 'POSITIVACAO INDIC.' =
+			CALCULATE (
+			    DISTINCTCOUNT ( d_emitente[id_matriz] ),
+			    FILTER (
+			        VALUES ( d_emitente[id_matriz] ),
+			        [valor_total_analitico]
+			            <> BLANK ()
+			    ),
+			    FILTER (
+			        VALUES ( d_emitente[id_matriz] ),
+			        ROUND (
+			            [valor_total_analitico],
+			            0
+			        ) > 0
+			    ),
+			    d_consultor[CONSULTOR] <> "LOJA"
+			)
+		displayFolder: INDICADORES
+		lineageTag: b5a5978c-3818-400e-9c46-3f2ab2a179c6
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'WS META CONSULTOR' = ```
+			
+			VAR AnoFiscal = MAX(d_data[ANO FISCAL])
+			VAR MetaValor = 
+			    SWITCH(
+			        AnoFiscal,
+			        2021, CALCULATE(SUM(f_metas[ft_valor]), DATESBETWEEN(f_metas[id_data], DATE(2021, 01, 01), DATE(2021, 12, 31)), ALL(d_data)),
+			        2022, CALCULATE(SUM(f_metas[ft_valor]), DATESBETWEEN(f_metas[id_data], DATE(2022, 01, 01), DATE(2022, 12, 31)), ALL(d_data), f_metas[id_cta_ctbl] = 410101001),
+			        2023, CALCULATE(SUM(f_metas[ft_valor]), DATESBETWEEN(f_metas[id_data], DATE(2023, 01, 01), DATE(2023, 12, 31)), ALL(d_data), f_metas[id_cta_ctbl] = 410101001),
+			        BLANK()
+			    )
+			VAR SelectedValue = [Selected]
+			RETURN
+			    DIVIDE(
+			        SWITCH(
+			            SelectedValue,
+			            1, CALCULATE(SUM(f_metas[ft_valor]), f_metas[id_cta_ctbl] = 410101001),
+			            2, [sum_ft_meta_consultor_receita FY],
+			            4, [sum_ft_meta_consultor_receita FY],
+			            BLANK()
+			        ),
+			        CALCULATE(SUM(vpm_customers[VPM TOTAL])),
+			        BLANK()
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: INDICADORES
+		lineageTag: 324428e0-a54f-4f1b-a85c-a20a4502f9c6
+
+		changedProperty = IsHidden
+
+	measure 'MARGEM_BRUTA (DESCARTE_SEM)' =
+			IF (
+			    HASONEVALUE ( d_descarte_sementes[DESCARTE SEMENTES] ),
+			    IF (
+			        VALUES ( d_descarte_sementes[DESCARTE SEMENTES] ) = "SIM",
+			        [valor_analitico_mb],
+			        CALCULATE (
+			            [valor_analitico_mb],
+			            FATO_FATURAMENTO[id_cta_ctbl] <> 510101004,
+			            FATO_FATURAMENTO[id_cta_ctbl] <> 510101008
+			        )
+			    )
+			)
+		formatString: #,0
+		isHidden
+		displayFolder: DESCARTE SEMENTE
+		lineageTag: dd8b785b-7b91-41c8-9681-3c05e85dabea
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure sum_desc_sementes =
+			CALCULATE (
+			    SUM ( FATO_FATURAMENTO[ft_valor] ),
+			    FATO_FATURAMENTO[GRUPO_FATURAMENTO] = "DESCARTE SEMENTES"
+			)
+		displayFolder: DESCARTE SEMENTE
+		lineageTag: a1757fe8-210a-45e9-b63b-ae77ae04ee43
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure sum_rec_prd =
+			CALCULATE (
+			    SUM ( FATO_FATURAMENTO[ft_valor] ),
+			    FATO_FATURAMENTO[GRUPO_FATURAMENTO] = "RECOLHIMENTO PRD"
+			)
+		isHidden
+		displayFolder: DESCARTE SEMENTE
+		lineageTag: d6816bc3-bf8c-41e9-940a-c544311a5300
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure valor_analitico_mb =
+			CALCULATE (
+			    [valor_total_analitico],
+			    d_conta_contabil_unificado[id_grupo] = 3.5
+			)
+		isHidden
+		displayFolder: DESCARTE SEMENTE
+		lineageTag: c449f177-8dc4-48bd-85aa-f8ecd74408da
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure META_MARGEM_INSUMOS =
+			IF (
+			    HASONEVALUE ( d_data[ANO FISCAL] ),
+			    IF (
+			        VALUES ( d_data[ANO FISCAL] ) = 2019,
+			        CALCULATE (
+			            [sum_ft_valor_orc_insumos],
+			            DATESBETWEEN (
+			                f_orc_insumos_2018[id_data],
+			                DATE ( 2019, 01, 01 ),
+			                DATE ( 2019, 12, 31 )
+			            ),
+			            ALL ( d_data ),
+			            d_data[ANO FISCAL] = 2019
+			        ),
+			        CALCULATE (
+			            [sum_ft_valor_orc_insumos],
+			            DATESBETWEEN (
+			                f_orc_insumos_2018[id_data],
+			                DATE ( 2020, 01, 01 ),
+			                DATE ( 2020, 12, 31 )
+			            ),
+			            ALL ( d_data[PERÍODO] )
+			        )
+			    )
+			)
+		formatString: #,0
+		displayFolder: ORC
+		lineageTag: 316f3736-4d45-49a8-a5f4-f044f339b147
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MARGEM BRUTA ORÇADO YTD' =
+			TOTALYTD (
+			    [MARGEM BRUTA ORÇADO ACUM],
+			    d_data[PERÍODO]
+			)
+		formatString: #,0
+		displayFolder: ORC
+		lineageTag: a5c8f376-b0e6-4653-b115-aacb2c31405d
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MARGEM BRUTA ORÇADO ACUM' =
+			CALCULATE (
+			    [MARGEM BRUTA ORÇADO],
+			    FILTER (
+			        CALCULATETABLE (
+			            SUMMARIZE (
+			                'd_data',
+			                'd_data'[id_mes_ano],
+			                'd_data'[MÊS&ANO]
+			            ),
+			            ALLSELECTED ( 'd_data' )
+			        ),
+			        ISONORAFTER (
+			                'd_data'[id_mes_ano], MAX ( 'd_data'[id_mes_ano] ), DESC,
+			                'd_data'[MÊS&ANO], MAX ( 'd_data'[MÊS&ANO] ), DESC
+			        )
+			    )
+			)
+		formatString: #,0
+		displayFolder: ORC
+		lineageTag: b17673e4-5aed-4411-a7c2-4f57fcd18dc4
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "RunningTotal"
+				}
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MARGEM BRUTA ORÇADO + PENDENTE' =
+			IF (
+			    MAX ( 'd_conta_contabil_unificado'[id_2nd_class_bgt18] ) > 99
+			        && HASONEVALUE ( 'd_conta_contabil_unificado'[id_2nd_class_bgt18] ),
+			    CALCULATE (
+			        [sum_ft_valor_orc_all],
+			        ALL ( 'd_conta_contabil_unificado' ),
+			        d_conta_contabil_unificado[id_class_cont]
+			            < VALUES ( 'd_conta_contabil_unificado'[id_class_cont] )
+			    ),
+			    [sum_ft_valor_orc_all]
+			)
+		formatString: #,0
+		displayFolder: ORC
+		lineageTag: 23107dc2-7656-4569-8503-7db610f39522
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MARGEM BRUTA ORÇADO' =
+			IF (
+			    MAX ( 'd_conta_contabil_unificado'[id_2nd_class_bgt18] ) > 99
+			        && HASONEVALUE ( 'd_conta_contabil_unificado'[id_2nd_class_bgt18] ),
+			    CALCULATE (
+			        [sum_ft_valor_orc_insumos],
+			        ALL ( 'd_conta_contabil_unificado' ),
+			        d_conta_contabil_unificado[id_class_cont]
+			            < VALUES ( 'd_conta_contabil_unificado'[id_class_cont] )
+			    ),
+			    [sum_ft_valor_orc_insumos]
+			)
+		formatString: #,0
+		displayFolder: ORC
+		lineageTag: 87b42d8c-ae53-4890-a967-8c7224f9416b
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '% META MARGEM BRUTA' = [MARGEM_BRUTA_ATUAL] / [MARGEM BRUTA ORÇADO]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: ORC
+		lineageTag: b368a239-5baa-4ca8-a96f-8cf6f1d3fbe9
+
+		changedProperty = IsHidden
+
+	measure '% MARGEM BRUTA ORÇADO YTD' =
+			TOTALYTD (
+			    [% MARGEM BRUTA ORÇADO],
+			    d_data[PERÍODO]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: ORC
+		lineageTag: c14f4c76-9e88-4f28-8c4b-feaaa2bd4a05
+
+		changedProperty = IsHidden
+
+	measure '% MARGEM BRUTA ORÇADO' = [MARGEM BRUTA ORÇADO] / [RECEITA LÍQUIDA ORÇADO]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: ORC
+		lineageTag: 41ca3750-7d1a-47fb-9f5f-04e143314fdd
+
+		changedProperty = IsHidden
+
+		changedProperty = FormatString
+
+	measure REAIS =
+			CALCULATE (
+			    SUM ( vw_fat_diario_vendas[ft_valor] ) + SUM ( vw_fat_diario_vendas[ft_imposto] ),
+			    vw_fat_diario_vendas[ISTROCA] = "REAIS"
+			)
+		formatString: #,0
+		displayFolder: VENDAS
+		lineageTag: 0c0c3a8c-1936-4f84-835f-fa5be2a73e52
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure TROCAS =
+			CALCULATE (
+			    SUM ( vw_fat_diario_vendas[ft_valor] ) + SUM ( vw_fat_diario_vendas[ft_imposto] ),
+			    vw_fat_diario_vendas[ISTROCA] = "TROCA"
+			)
+		formatString: #,0
+		displayFolder: VENDAS
+		lineageTag: 46e629f6-1ff5-4662-bb5d-824c2194973a
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'VENDAS DIRETAS' =
+			CALCULATE (
+			    SUM ( vw_fat_diario_vendas[ft_valor] ),
+			    vw_fat_diario_vendas[TIPO VENDA] = "DIRETA"
+			)
+		formatString: #,0
+		displayFolder: VENDAS
+		lineageTag: 7be406de-65c4-4317-9f29-76f1aedd0f1c
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'VENDAS FUTURAS' =
+			CALCULATE (
+			    SUM ( vw_fat_diario_vendas[ft_valor] ),
+			    vw_fat_diario_vendas[TIPO VENDA] = "FUTURA"
+			)
+		formatString: #,0
+		displayFolder: VENDAS
+		lineageTag: d97ab370-233d-4390-8705-e396293a8899
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'VENDAS TOTAL' =
+			CALCULATE (
+			    SUM ( vw_fat_diario_vendas[ft_valor] ) + SUM(vw_fat_diario_vendas[ft_imposto])
+			)
+		formatString: #,0
+		displayFolder: VENDAS
+		lineageTag: 857bebba-11a3-4008-a6c3-519ecd98e639
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'VENDAS TOTAL ANO ANTERIOR' =
+			CALCULATE (
+			    [VENDAS TOTAL],
+			    SAMEPERIODLASTYEAR ( d_data_impl[PERÍODO] )
+			)
+		formatString: #,0
+		displayFolder: VENDAS
+		lineageTag: f47c03bd-30f5-4b46-b3f9-12dce75e2961
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Δ APROV x EMISSAO' =
+			VALUE ( [DATA EMISSAO] )
+			    - VALUE ( [DATA APROVACAO] )
+		formatString: 0
+		displayFolder: VENDAS
+		lineageTag: 8358012e-7d76-45f7-8d35-20f046fac4a0
+
+		changedProperty = IsHidden
+
+	measure 'Δ DOCTO x APROV' =
+			VALUE ( [DATA APROVACAO] )
+			    - VALUE ( [DATA DOCTO] )
+		formatString: 0
+		displayFolder: VENDAS
+		lineageTag: b2d2f59a-2cbd-4484-9141-4895d964b8e6
+
+		changedProperty = IsHidden
+
+	measure DOSE = CALCULATE(AVERAGE('d_dosagem'[dosagem]),'d_dosagem'[cod_produto])
+		formatString: 0.000
+		displayFolder: AREA TRATADA
+		lineageTag: db9a045a-09ed-4ef3-8ac9-d9e5f78eb5b7
+
+	measure 'R. LÍQUIDA TOTAL' = [VALOR TOTAL APLICADO] + [Selected_Receita_Table_Consult]
+		displayFolder: RECEITAS
+		lineageTag: c212cf77-5245-46f0-9455-fc8b3db1393f
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'M. BRUTA TOTAL' = [MARGEM BRUTA APLICADO] + [Selected_Margem_Table_Consult]
+		displayFolder: INDICADORES
+		lineageTag: 8b4000b0-75b3-4b42-8042-ea3a3bb538ad
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% ATING. R. LIQUIDA_' =
+			DIVIDE (
+			    [Selected_Receita],
+			    [sum_ft_meta_consultor_receita],
+			    BLANK ()
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: INDICADORES
+		lineageTag: 454dff18-1e69-46c4-99da-37aff37db976
+
+		changedProperty = IsHidden
+
+	measure '% ATING. M. BRUTA_' =
+			DIVIDE (
+			    [Selected_Margem],
+			    [sum_ft_meta_consultor],
+			    BLANK ()
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: INDICADORES
+		lineageTag: d9c987b2-dd3c-450c-8f59-1310f4f51d46
+
+		changedProperty = IsHidden
+
+	measure DEDUÇÃO =
+			CALCULATE (
+			    [VALOR TOTAL APLICADO],
+			    FATO_FATURAMENTO[GRUPO_FATURAMENTO] = "IMPOSTO"
+			)
+		displayFolder: RECEITAS
+		lineageTag: 02256c1c-cdd5-4ab4-88f1-af4c40302201
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'R. LIQUIDA TOTAL' =
+			CALCULATE (
+			    [VALOR ATUAL],
+			    d_conta_contabil_unificado[class_contabilidade] = "NET REVENUES"
+			)
+		formatString: #,0
+		displayFolder: RECEITAS
+		lineageTag: d43097bd-c865-4e79-9c54-4feb26359554
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total acumulado de VALOR_ANTERIOR em MÊS&ANO' =
+			CALCULATE (
+			    [VALOR_ANTERIOR],
+			    FILTER (
+			        CALCULATETABLE (
+			            SUMMARIZE (
+			                'd_data',
+			                'd_data'[id_mes_ano],
+			                'd_data'[MÊS&ANO]
+			            ),
+			            ALLSELECTED ( 'd_data' )
+			        ),
+			        ISONORAFTER (
+			                'd_data'[id_mes_ano], MAX ( 'd_data'[id_mes_ano] ), DESC,
+			                'd_data'[MÊS&ANO], MAX ( 'd_data'[MÊS&ANO] ), DESC
+			        )
+			    )
+			)
+		formatString: #,0
+		displayFolder: VALOR ANTERIOR
+		lineageTag: f6747c87-33ec-4e06-bab1-a25aeffc81ae
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "RunningTotal"
+				}
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '% MoM' = ```
+			
+			 DIVIDE(
+			    [VALOR TOTAL APLICADO] - [VALOR TOTAL APLICADO LM],
+			    [VALOR TOTAL APLICADO LM]
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: DELTAS
+		lineageTag: 6e3ac3c9-6c79-4fc9-b08f-db7b7d0269a3
+
+	measure '% YoY' = ```
+			
+			 DIVIDE(
+			    [VALOR TOTAL APLICADO] - [VALOR TOTAL APLICADO LY],
+			    [VALOR TOTAL APLICADO LY]
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: DELTAS
+		lineageTag: fac0cd93-f0a0-482d-8d1c-a91fbafab920
+
+	measure sum_ft_valor_orc_insumos =
+			IF (
+			    HASONEVALUE ( d_visao_fat[VISÃO FAT] ),
+			    IF (
+			        VALUES ( d_visao_fat[VISÃO FAT] ) = "APLICADO",
+			        [sum_ft_valor_orc],
+			        [sum_ft_valor_orc_all]
+			    )
+			)
+		displayFolder: MEDIDAS FT - CUSTO, VALOR, QTDE
+		lineageTag: 32065d48-5586-46c3-9739-5515c1964bf7
+
+	measure '% ATING. M. BRUTA_ANO' =
+			DIVIDE (
+			    [Selected_Margem],
+			    [sum_ft_meta_consultor ANO SF - FY],
+			    BLANK ()
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: INDICADORES
+		lineageTag: 8b152338-c530-41ba-aaa0-a5911f7cee08
+
+	measure NUMBER_CUSTOMERS = SUM(vpm_customers[NUM_CLIENTES])
+		formatString: 0
+		displayFolder: INDICADORES
+		lineageTag: d89db880-7e4d-4f83-ba24-34c624ef628a
+
+	measure 'MARGEM BRUTA PEDIDO % ALL' =
+			VAR ft_valor =
+			    CALCULATE (
+			        [VALOR TOTAL PEDIDO] + [CUSTO TOTAL VENDIDO],
+			        ALL ( d_c_lucro_sap[nome_c_lucro] )
+			    )
+			RETURN
+			    IF (
+			        ROUND (
+			            ft_valor,
+			            0
+			        ) = 0,
+			        BLANK (),
+			        [MARGEM BRUTA PEDIDO] / ft_valor
+			    )
+		displayFolder: MB APLICADO, TOTAL E VENDIDO
+		lineageTag: fdd79184-1151-4e73-9839-239d2263f0b9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure margem_bruta_ano_anterior_aplicado =
+			CALCULATE (
+			    [MARGEM BRUTA APLICADO],
+			    SAMEPERIODLASTYEAR ( d_data[PERÍODO] )
+			)
+		formatString: #,0
+		displayFolder: MB ANTERIOR
+		lineageTag: 41567c4b-9127-425a-a064-684b5771bac0
+
+	measure sum_ft_valor_orc_all =
+			
+			SWITCH(
+			    TRUE(),
+			    HASONEVALUE(d_data[ANO FISCAL]) && VALUES(d_data[ANO FISCAL]) = 2019,
+			    CALCULATE(
+			        SUM(f_orc_insumos_2018[ft_valor]),
+			        f_orc_insumos_2018[id_visao] = 4,
+			        DATESBETWEEN(
+			            f_orc_insumos_2018[id_data],
+			            DATE(2019, 01, 01),
+			            DATE(2019, 12, 31)
+			        ),
+			        ALL(d_data)
+			    ),
+			    HASONEVALUE(d_data[ANO FISCAL]) && VALUES(d_data[ANO FISCAL]) = 2020,
+			    CALCULATE(
+			        SUM(f_orc_insumos_2018[ft_valor]),
+			        f_orc_insumos_2018[id_visao] <> 1,
+			        DATESBETWEEN(
+			            f_orc_insumos_2018[id_data],
+			            DATE(2020, 01, 01),
+			            DATE(2020, 12, 31)
+			        ),
+			        ALL(d_data)
+			    ),
+			    HASONEVALUE(d_data[ANO FISCAL]) && VALUES(d_data[ANO FISCAL]) = 2021,
+			    CALCULATE(
+			        SUM(f_orc_insumos_2018[ft_valor]),
+			        f_orc_insumos_2018[id_visao] = 3,
+			        DATESBETWEEN(
+			            f_orc_insumos_2018[id_data],
+			            DATE(2021, 01, 01),
+			            DATE(2021, 12, 31)
+			        ),
+			        ALL(d_data)
+			    ),
+			    HASONEVALUE(d_data[ANO FISCAL]) && VALUES(d_data[ANO FISCAL]) >= 2022,
+			    CALCULATE(
+			        SUM(f_orc_insumos_2018[ft_valor]),
+			        f_orc_insumos_2018[id_visao] = 3,
+			        DATESBETWEEN(
+			            f_orc_insumos_2018[id_data],
+			            DATE(VALUES(d_data[ANO FISCAL]), 01, 01),
+			            DATE(VALUES(d_data[ANO FISCAL]), 12, 31)
+			        ),
+			        ALL(d_data)
+			    ),
+			    BLANK()
+			)
+		displayFolder: MEDIDAS FT - CUSTO, VALOR, QTDE
+		lineageTag: 863cd765-47f0-4636-bf08-14df1bb828a6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'VALOR TOTAL APLICADO LM' = ```
+			
+			CALCULATE ( 
+			[VALOR TOTAL APLICADO], DATEADD ( d_data[PERÍODO], -1, MONTH ) )
+			```
+		displayFolder: RECEITAS
+		lineageTag: b18323bc-4fe4-45c4-9a11-88ce61683227
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'VALOR TOTAL APLICADO LY' = ```
+			
+			CALCULATE ( 
+			[VALOR TOTAL APLICADO], 
+			 SAMEPERIODLASTYEAR(d_data[PERÍODO] )
+			//DATEADD ( d_data[PERÍODO], -1, YEAR ) ))
+			)
+			```
+		displayFolder: RECEITAS
+		lineageTag: 6ae8632c-c0cb-4e49-a79f-35e502c9435e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Ped_Venda_Saldo = CALCULATE(SUM(vw_fat_diario_pedidos[ft_valor]) ,vw_fat_diario_pedidos[Origem_Pedido] = "Atual")
+		formatString: #,0
+		displayFolder: HIGHLIGHTS
+		lineageTag: c7de9ce3-d964-4366-8e93-f7413281e40a
+
+	measure Ped_Venda_Emitidos = CALCULATE(SUM(vw_fat_diario_pedidos[ft_valor]),vw_fat_diario_pedidos[Origem_Pedido] = "Atual",vw_fat_diario_pedidos[TipoMovimento] = "Emissao")
+		formatString: #,0
+		displayFolder: HIGHLIGHTS
+		lineageTag: d9ac816f-693f-4a60-91d5-696d418beaf9
+
+	measure 'Emitidos (-) Saldo' = [Ped_Venda_Emitidos]-[Ped_Venda_Saldo]
+		formatString: #,0
+		displayFolder: HIGHLIGHTS
+		lineageTag: 246c162d-05b4-4b81-8cd8-91d5bc760027
+
+	measure 'Nº CLIENTES ATUAL' = ```
+			
+			    CALCULATE(
+			        DISTINCTCOUNT(d_emitente[CLIENTE MATRIZ]),
+			        FILTER(d_emitente,[MARGEM_BRUTA_ATUAL]<>BLANK())
+			    )
+			```
+		formatString: 0
+		displayFolder: TICKET
+		lineageTag: 5121c39b-77c3-4d64-84d1-e90c65e5d93b
+
+	measure 'QUANTIDADE ROY' = [QTDE APLICADO] - CALCULATE ([qtde_total_analitico],d_tipo_doc[tipo_doc]="ZBON")
+		displayFolder: QTDE
+		lineageTag: 154ba69c-f190-4a5d-ac20-dcaa1302dcd8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% ESP' = ```
+			
+			VAR ESP = CALCULATE([Selected_Receita],
+			d_c_lucro_sap[nome_c_lucro] IN {"BIOLOGICOS", "ADUBO FOLIAR", "F. ESPECIAIS"})
+			RETURN
+			DIVIDE(ESP, [Selected_Receita]) 
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: INDICADORES
+		lineageTag: 94633836-44ea-4328-a7c5-937d3f6c13ce
+
+	measure '% CURTO PRAZO' = ```
+			
+			VAR CP = CALCULATE([Selected_Receita],
+			d_condicao_pagamento[condicao_pagamento] <> "PAGAMENTO A PRAZO")
+			RETURN
+			DIVIDE(CP, [Selected_Receita]) 
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: INDICADORES
+		lineageTag: 994f13ab-1fa0-4a2a-b6b4-8493dfd545ed
+
+	measure 'CURTO PRAZO' = ```
+			
+			VAR CP = CALCULATE([Selected_Receita],
+			d_condicao_pagamento[condicao_pagamento] <> "PAGAMENTO A PRAZO")
+			RETURN
+			CP
+			
+			```
+		formatString: #,0
+		displayFolder: INDICADORES
+		lineageTag: bf96ab0b-095f-4774-9ffe-26b65a04fb5b
+
+	measure ESPECIALIDADES = ```
+			
+			VAR ESP = CALCULATE([Selected_Receita],
+			d_c_lucro_sap[nome_c_lucro] IN {"BIOLOGICOS", "ADUBO FOLIAR", "F. ESPECIAIS"})
+			RETURN
+			ESP 
+			
+			```
+		formatString: #,0
+		displayFolder: INDICADORES
+		lineageTag: b0c86ebd-dc33-46b2-b99f-a8dad3b5fe50
+
+	measure meta_consultor_MB% = DIVIDE([sum_ft_meta_consultor], [sum_ft_meta_consultor_receita])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: METAS - CONSULTOR
+		lineageTag: 374e7305-cfcb-40e5-bede-cf2098073da4
+
+	measure 'Δ Receita' = DIVIDE([VALOR ATUAL], [receita_líquida_analitico_ano_anterior])-1
+		formatString: 0%;-0%;0%
+		displayFolder: DELTAS
+		lineageTag: d9cf7e2c-9e2f-414e-8456-43507abf4e98
+
+	measure 'Δ MB' = DIVIDE([MARGEM_BRUTA_ATUAL], [margem_bruta_ano_anterior_aplicado])-1
+		formatString: 0%;-0%;0%
+		displayFolder: DELTAS
+		lineageTag: c5d061e0-f25a-4fba-8fcd-301186137ade
+
+	measure 'PREÇO VENDA ANTERIOR' = [receita_líquida_analitico_ano_anterior] / [QTDE_ANTERIOR]
+		displayFolder: PREÇO
+		lineageTag: 186a4856-564d-406f-a2ed-21965132836e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% MERCADO INV' = ```
+			
+			VAR MesAtual = MONTH(TODAY())
+			VAR AnoAtual = RIGHT(YEAR(TODAY()), 2)
+			--VAR SF7_12 = "SF-" & AnoAtual & "/" & (AnoAtual + 1)
+			VAR SF7_12 = "SF-" & (AnoAtual + 1) & "/" & (AnoAtual + 1)
+			--VAR SF1_6 = "SF-" & (AnoAtual - 1) & "/" & AnoAtual
+			VAR SF1_6 = "SF-" & AnoAtual & "/" & AnoAtual
+			
+			RETURN
+			/*     IF(
+			        (MesAtual IN {7, 8, 9, 10, 11, 12} &&
+			         A[COD_SAFRA] IN {SafraVeraoAtual, SafraInvernoAtual}) ||
+			        (MesAtual IN {1, 2, 3, 4, 5, 6} &&
+			         A[COD_SAFRA] IN {SafraVeraoAnterior, SafraInvernoAnterior}),
+			        TRUE(), */
+			        IF(
+			            (MesAtual IN {7, 8, 9, 10, 11, 12}), 
+			              CALCULATE(AVERAGE(f_Percepcao_Conecta[%MERCADO]),
+			           SF7_12 = d_Safra[id_safra]
+			                    ),
+			            CALCULATE(AVERAGE(f_Percepcao_Conecta[%MERCADO]),
+			            SF1_6 = d_Safra[id_safra]
+			            )
+			        )
+			```
+		formatString: 0%;-0%;0%
+		displayFolder: INDICADORES
+		lineageTag: 668d8824-a597-4a3a-b1e0-8b2ff8313e9f
+
+	measure '% MERCADO VER' = ```
+			
+			
+			
+			VAR MesAtual = MONTH(TODAY())
+			VAR AnoAtual = RIGHT(YEAR(TODAY()), 2)
+			VAR SF2_12 = "SF-" & AnoAtual & "/" & (AnoAtual + 1)
+			--VAR SF7_12 = "SF-" & (AnoAtual + 1) & "/" & (AnoAtual + 1)
+			VAR SF1 = "SF-" & (AnoAtual - 1) & "/" & AnoAtual
+			--VAR SF1_6 = "SF-" & AnoAtual & "/" & AnoAtual
+			
+			RETURN
+			/*     IF(
+			        (MesAtual IN {7, 8, 9, 10, 11, 12} &&
+			         A[COD_SAFRA] IN {SafraVeraoAtual, SafraInvernoAtual}) ||
+			        (MesAtual IN {1, 2, 3, 4, 5, 6} &&
+			         A[COD_SAFRA] IN {SafraVeraoAnterior, SafraInvernoAnterior}),
+			        TRUE(), */
+			        IF(
+			            (MesAtual IN {2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}), 
+			              CALCULATE(AVERAGE(f_Percepcao_Conecta[%MERCADO]),
+			           SF2_12 = d_Safra[id_safra]
+			                    ),
+			            CALCULATE(AVERAGE(f_Percepcao_Conecta[%MERCADO]),
+			            SF1 = d_Safra[id_safra]
+			            )
+			        )
+			```
+		formatString: 0%;-0%;0%
+		displayFolder: INDICADORES
+		lineageTag: 08021f22-085d-4acf-9e91-e0c13598afe3
+
+	measure '% MERCADO' = ```
+			
+			IF(
+			    SELECTEDVALUE(d_Safra[tipo_safra]) = "SF-Inverno",
+			    [% MERCADO INV], 
+			    IF(SELECTEDVALUE(d_Safra[tipo_safra]) = "SF-Verão",
+			    [% MERCADO VER],
+			    "")
+			 )
+			```
+		formatString: 0%;-0%;0%
+		displayFolder: INDICADORES
+		lineageTag: e94e11bc-924a-45f9-b40f-52b6bd142320
+
+	measure TCP = ```
+			
+			VAR TCP = CALCULATE([Selected_Receita],
+			d_troca[istroca] = "TROCA")
+			RETURN
+			TCP 
+			
+			```
+		formatString: #,0
+		displayFolder: INDICADORES
+		lineageTag: be1aad89-5162-40a3-bfb7-f971543a7c0e
+
+	measure '% TCP' = ```
+			
+			
+			DIVIDE([TCP], [Selected_Receita]) 
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: INDICADORES
+		lineageTag: 0980494d-c000-4210-a078-ab78abab61c0
+
+	measure 'TOTAL VENCIMENTO' =
+			
+			CALCULATE(
+			    SUM(FATO_TITULOS[VALOR_ORIGINAL]),
+			        'FATO_TITULOS'[DEBITO_CREDITO] = "S",
+			        'FATO_TITULOS'[TIPO_TRANSACAO] = "01 - FATURA")
+		formatString: #,0
+		displayFolder: INDICADORES
+		lineageTag: 1a1377ce-fa81-4bdb-9470-fbbfd7b530cc
+
+	measure RENEGOCIADO =
+			
+			COALESCE(
+			CALCULATE(
+			    SUM('FATO_TITULOS'[VALOR_ORIGINAL]),
+			    FILTER(
+			        'FATO_TITULOS',
+			        'FATO_TITULOS'[NUMERO_TITULO] <> 'FATO_TITULOS'[NUMERO_TITULO_VINCULADO] &&
+			        'FATO_TITULOS'[SITUACAO_PAGAMENTO] = "PAGO" &&
+			        'FATO_TITULOS'[DEBITO_CREDITO] = "s" &&
+			        'FATO_TITULOS'[TIPO_BAIXA] = "Renegociacao")), 0)
+		displayFolder: INDICADORES
+		lineageTag: 7c733ad3-f7b5-4019-b585-9174b027f47d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure EXECUTADO =
+			
+			COALESCE(
+			CALCULATE(
+			    SUM('FATO_TITULOS'[VALOR_ORIGINAL]),
+			    FILTER(
+			        'FATO_TITULOS',
+			        'FATO_TITULOS'[NUMERO_TITULO] <> 'FATO_TITULOS'[NUMERO_TITULO_VINCULADO] &&
+			        'FATO_TITULOS'[SITUACAO_PAGAMENTO] = "PAGO" &&
+			        'FATO_TITULOS'[DEBITO_CREDITO] = "s" &&
+			        'FATO_TITULOS'[TIPO_BAIXA] = "Execucao")), 0)
+		displayFolder: INDICADORES
+		lineageTag: dd055a30-9207-49df-8af7-d1b156f4c81b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PERDAS =
+			
+			COALESCE(
+			CALCULATE(
+			    SUM('FATO_TITULOS'[VALOR_ORIGINAL]),
+			    FILTER(
+			        'FATO_TITULOS',
+			        'FATO_TITULOS'[NUMERO_TITULO] <> 'FATO_TITULOS'[NUMERO_TITULO_VINCULADO] &&
+			        'FATO_TITULOS'[SITUACAO_PAGAMENTO] = "PAGO" &&
+			        'FATO_TITULOS'[TIPO_BAIXA] = "Perda" &&
+			        'FATO_TITULOS'[DEBITO_CREDITO] = "s")), 0)
+		displayFolder: INDICADORES
+		lineageTag: d9c8be72-ffa1-4a0b-affb-0f9936845771
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure VENCIDO = ```
+			
+			COALESCE(
+			    CALCULATE(
+			        SUM(FATO_TITULOS[VALOR_ORIGINAL]),
+			        FILTER(
+			        FATO_TITULOS,    
+			        FATO_TITULOS[DEBITO_CREDITO] = "S" &&
+			        FATO_TITULOS[SITUACAO_PAGAMENTO] = "NORMAL" &&
+			        FATO_TITULOS[DT_VENCIMENTO] < TODAY())
+			    ),
+			    0
+			)
+			```
+		displayFolder: INDICADORES
+		lineageTag: f0c96708-2f57-48d3-989a-d25318ef8f85
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% INADIMPLÊNCIA' = ```
+			
+			var vsoma =
+			DIVIDE(
+			    [RENEGOCIADO] + [EXECUTADO] + [PERDAS] + [VENCIDO],
+			    [Total Vencimento])
+			 
+			RETURN
+			vsoma
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: INDICADORES
+		lineageTag: 9d0a247b-77bf-4d00-ae1c-1e6a9ccea032
+
+	measure 'Receita VS. Switch' =
+			
+			SWITCH(MAX(Tipo_Anailise[id_tipo_analise]),
+			1,[sum_ft_meta_consultor_receita],
+			2,[receita_líquida_analitico_ano_anterior]
+			)
+		displayFolder: VS.
+		lineageTag: 4df55566-7777-4ba7-ac1e-4e060bd9c0c3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '%ESP VS. Switch' =
+			
+			SWITCH(MAX(Tipo_Anailise[id_tipo_analise]),
+			1,[% ESP_BGT],
+			2,[% ESP_ANO_ANTERIOR]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: VS.
+		lineageTag: 51f0e7ed-1276-4479-9c12-d664998b7847
+
+	measure 'MB% VS. Switch' =
+			
+			SWITCH(MAX(Tipo_Anailise[id_tipo_analise]),
+			1,[meta_consultor_MB%],
+			2,[%_mb_aplicado_ano_anterior]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: VS.
+		lineageTag: 0133d7fb-c53e-46ce-a5c9-a978488a3df9
+
+	measure 'Despesas VS. Switch' =
+			
+			SWITCH(MAX(Tipo_Anailise[id_tipo_analise]),
+			1,[budget_expenses_in],
+			2,[despesas_ano_anterior_analitico]
+			)
+		formatString: #,0
+		displayFolder: VS.
+		lineageTag: 86e8375c-82e3-4ee6-9a6a-c2cb99525321
+
+	measure 'ML VS. Switch' =
+			
+			SWITCH(MAX(Tipo_Anailise[id_tipo_analise]),
+			1,[M.Liquida_Budget],
+			2,[M.Liquida_Ano_Anterior]
+			)
+		formatString: #,0
+		displayFolder: VS.
+		lineageTag: d56c3c2f-a7f0-44aa-b3df-bf380e74ea60
+
+	measure 'ML% VS. Switch' =
+			
+			SWITCH(MAX(Tipo_Anailise[id_tipo_analise]),
+			1,[% M.Liquida_Budget],
+			2,[% M.Liquida_Ano_Anterior]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: VS.
+		lineageTag: be7c2956-360c-45f8-94c0-5271839f7c88
+
+	measure '% ESP_ANO_ANTERIOR' = ```
+			
+			VAR ESP = CALCULATE([receita_líquida_analitico_ano_anterior],
+			d_c_lucro_sap[nome_c_lucro] IN {"BIOLOGICOS", "ADUBO FOLIAR", "F. ESPECIAIS"})
+			RETURN
+			DIVIDE(ESP, [receita_líquida_analitico_ano_anterior]) 
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: INDICADORES
+		lineageTag: b92c4a38-a140-4789-b055-e8d02ab2a5b6
+
+	measure '% ESP_BGT' = ```
+			
+			VAR ESP = CALCULATE([sum_ft_meta_consultor_receita],
+			d_c_lucro_sap[nome_c_lucro] IN {"BIOLOGICOS", "ADUBO FOLIAR", "F. ESPECIAIS"})
+			RETURN
+			DIVIDE(ESP, [sum_ft_meta_consultor_receita]) 
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: INDICADORES
+		lineageTag: 60a08a01-d526-43b8-a8f7-f20906abdcfb
+
+	measure RENEGOCIADO_ANO_ANTERIOR =
+			CALCULATE (
+			    [RENEGOCIADO],
+			    SAMEPERIODLASTYEAR ( d_data[PERÍODO] )
+			)
+		displayFolder: INDICADORES
+		lineageTag: 1545a711-1c2a-4af7-b944-deec739e485c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure EXECUTADO_ANO_ANTERIOR =
+			CALCULATE (
+			    [EXECUTADO],
+			    SAMEPERIODLASTYEAR ( d_data[PERÍODO] )
+			)
+		displayFolder: INDICADORES
+		lineageTag: 8066b520-a0ce-49cf-b14c-183236828178
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure VENCIDO_ANO_ANTERIOR =
+			CALCULATE (
+			    [VENCIDO],
+			    SAMEPERIODLASTYEAR ( d_data[PERÍODO] )
+			)
+		displayFolder: INDICADORES
+		lineageTag: e7da79c4-d9f3-4593-8069-6335f578cbbc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TOTAL_VENCIMENTO_ANO_ANTERIOR =
+			CALCULATE (
+			    [TOTAL VENCIMENTO],
+			    SAMEPERIODLASTYEAR ( d_data[PERÍODO] )
+			)
+		displayFolder: INDICADORES
+		lineageTag: e3fee994-a082-497c-860d-e2378545f246
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% INADIMPLÊNCIA_ANO_ANTERIOR' = ```
+			
+			var vsoma_aa =
+			DIVIDE(
+			    [RENEGOCIADO_ANO_ANTERIOR] + [EXECUTADO_ANO_ANTERIOR] + [PERDAS_ANO_ANTERIOR] + [VENCIDO_ANO_ANTERIOR],
+			    [TOTAL_VENCIMENTO_ANO_ANTERIOR])
+			 
+			RETURN
+			vsoma_aa
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: INDICADORES
+		lineageTag: ea7553ac-1c97-4b68-9d72-df28e7d0f319
+
+	measure PERDAS_ANO_ANTERIOR =
+			CALCULATE (
+			    [PERDAS],
+			    SAMEPERIODLASTYEAR ( d_data[PERÍODO] )
+			)
+		displayFolder: INDICADORES
+		lineageTag: 27ad3299-adce-4262-8803-9764f6236e35
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MB VS. Switch' =
+			
+			SWITCH(MAX(Tipo_Anailise[id_tipo_analise]),
+			1,[sum_ft_meta_consultor],
+			2,[margem_bruta_ano_anterior_aplicado]
+			)
+		formatString: #,0
+		displayFolder: VS.
+		lineageTag: b4a6fda1-4362-4a33-993c-66318e8b2cbc
+
+	measure '% INADIMPLÊNCIA GERENTES' = ```
+			
+			var vsoma =
+			DIVIDE(
+			    [EXECUTADO] + [PERDAS] + [VENCIDO],
+			    [Total Vencimento])
+			 
+			RETURN
+			vsoma
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: INDICADORES
+		lineageTag: f3502928-aef7-45cc-8fc0-2e841abcc0cf
+
+	measure '% INADIMPLÊNCIA_ANO_ANTERIOR_GERENTES' = ```
+			
+			var vsoma_aa =
+			DIVIDE(
+			   [EXECUTADO_ANO_ANTERIOR] + [PERDAS_ANO_ANTERIOR] + [VENCIDO_ANO_ANTERIOR],
+			    [TOTAL_VENCIMENTO_ANO_ANTERIOR])
+			 
+			RETURN
+			vsoma_aa
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: INDICADORES
+		lineageTag: cf86177c-d8c6-456c-afdc-20a2f7efc60d
+
+	measure PROJEÇÃO =
+			
+			SUMX(
+			    VALUES(d_c_lucro_sap[nome_c_lucro]),
+			    VAR MIX = d_c_lucro_sap[nome_c_lucro]
+			    VAR DATA_MAX = MAX(d_data[PERÍODO])
+			    VAR REF =
+			        IF(
+			            DATA_MAX > TODAY() - 1,
+			            TODAY() - 1,
+			            DATA_MAX
+			        )
+			
+			    VAR EVOLUCAO =
+			        CALCULATE(
+			            MAX(Algoritmo_Forecast[ACUMULADO]),
+			            FILTER(
+			                ALL(Algoritmo_Forecast),
+			                Algoritmo_Forecast[MIX] = MIX &&
+			                Algoritmo_Forecast[DIA] = REF
+			            )
+			        )
+			    RETURN
+			        DIVIDE(
+			            CALCULATE([VALOR TOTAL APLICADO]),
+			            EVOLUCAO
+			        )
+			)
+		formatString: #,0
+		displayFolder: INDICADORES
+		lineageTag: 08689631-a495-42b4-a282-830897c79b2a
+
+	measure '% Meta Receita' = DIVIDE([PROJEÇÃO], [sum_ft_meta_consultor_receita])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: INDICADORES
+		lineageTag: ac7d7bb4-ba70-42bb-bc11-6690beca8027
+
+	measure 'MB PROJ' = [PROJEÇÃO] * [MB ATUAL (%)]
+		formatString: #,0
+		displayFolder: INDICADORES
+		lineageTag: bee16856-7068-4812-80ac-69b1f333e4ca
+
+	measure '% Meta MB' = DIVIDE([MB PROJ], [sum_ft_meta_consultor])
+		displayFolder: INDICADORES
+		lineageTag: 7418e6ea-599c-4bbe-a280-a613b7f69c9c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Meta_Receita_FY =
+			CALCULATE (
+			    SUM ( f_metas[ft_valor] ),
+			    f_metas[id_cta_ctbl] = 410101001,
+			ALL(d_data[MES_ABV_ptbr]
+			))
+		displayFolder: METAS - CONSULTOR
+		lineageTag: 69669264-3023-4ef5-9e16-c1f3bcfc59b6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Meta_Margem_FY = ```
+			CALCULATE (
+			    SUM ( f_metas[ft_valor] ),
+			ALL(d_data[MES_ABV_ptbr]
+			))
+			
+			```
+		displayFolder: METAS - CONSULTOR
+		lineageTag: eadc6478-9604-4429-8b3d-5cd974d52bc4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Meta x Fat+Saldo' = [VALOR ATUAL] + [VALOR TOTAL PEDIDO] - [Meta_Receita_FY]
+		displayFolder: METAS - CONSULTOR
+		lineageTag: 53f57b46-59a3-413a-bb45-4a996afa2535
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Meta x Fat+Saldo_margem' = [MARGEM_BRUTA_ATUAL] + [MARGEM BRUTA PEDIDO] - [Meta_Margem_FY]
+		displayFolder: METAS - CONSULTOR
+		lineageTag: 41b6b3b9-c19e-44a4-8d61-3b11599c8113
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ML PROJ' = [MB PROJ] + [total_value_expenses_II_FC]
+		formatString: #,0
+		displayFolder: INDICADORES
+		lineageTag: ea58e8de-9d75-4cea-8fca-b0ac8f30e4df
+
+	partition MEDIDAS = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

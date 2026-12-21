@@ -1,0 +1,29 @@
+{
+  "version": "2.0.3",
+  "author": {
+    "name": "Nishant Jain",
+    "email": "nishant@nishantjain.co.uk"
+  },
+  "resources": [
+    {
+      "resourceId": "rId0",
+      "sourceType": 5,
+      "file": "resources/SimpleWaterfall.pbiviz.json"
+    }
+  ],
+  "visual": {
+    "guid": "SimpleWaterfall",
+    "name": "Simple Waterfall",
+    "displayName": "Simple Waterfall",
+    "version": "2.0.3",
+    "description": "A simple waterfall allowing users to create multi step waterfall",
+    "supportUrl": "http://nishantjain.co.uk/simple-waterfall-support/",
+    "gitHubUrl": "",
+    "visualClassName": "Visual"
+  },
+  "metadata": {
+    "pbivizjson": {
+      "resourceId": "rId0"
+    }
+  }
+}

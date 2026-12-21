@@ -1,0 +1,67 @@
+table d_segmento_aj_bu
+	lineageTag: 7bd7a6c8-4afa-4320-9783-636a48544f31
+
+	column id_segmento
+		dataType: int64
+		formatString: 0
+		lineageTag: de5c0870-ec31-466a-bfb0-edba8d3857db
+		summarizeBy: none
+		sourceColumn: id_segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_segmento
+		dataType: string
+		lineageTag: 40949eee-a556-4f02-867d-e2927b828570
+		summarizeBy: none
+		sourceColumn: nome_segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column seq
+		dataType: int64
+		formatString: 0
+		lineageTag: f2843a1c-970e-44fe-a534-bba59f865f2e
+		summarizeBy: none
+		sourceColumn: seq
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_empresa
+		dataType: int64
+		formatString: 0
+		lineageTag: 9cedaeb4-3e18-44b3-a198-715b5df286c0
+		summarizeBy: none
+		sourceColumn: id_empresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_empresa
+		dataType: string
+		lineageTag: c6095428-77e1-4402-83fb-9c14103c5809
+		summarizeBy: none
+		sourceColumn: nome_empresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_bu
+		dataType: string
+		lineageTag: f0542a56-27a5-4507-8e15-c9c107277143
+		summarizeBy: none
+		sourceColumn: name_bu
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_segmento_aj_bu = m
+		mode: import
+		queryGroup: DataBases\Despesas
+		source =
+				let
+				    Fonte = Sql.Database("sqlbicc", "Controladoria", [Query="SELECT * FROM d_segmento#(lf)"])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

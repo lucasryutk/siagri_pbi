@@ -1,0 +1,45 @@
+table d_dosagem
+	lineageTag: a0ae171f-a1b3-42d8-887d-23922e622e8f
+
+	column cod_produto
+		dataType: string
+		lineageTag: dd9abd3b-3482-453e-909d-0ae78b2a3b45
+		summarizeBy: none
+		sourceColumn: cod_produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column dosagem
+		dataType: double
+		formatString: 0.000
+		lineageTag: efd46602-46bf-47a8-a995-a3b488b7adef
+		summarizeBy: sum
+		sourceColumn: dosagem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_dosagem-4fde3dfe-baf4-4360-aef8-f04493e4783f = m
+		mode: import
+		queryGroup: SharePoint
+		source =
+				let
+				    Fonte = SharePoint.Files("https://belagricola.sharepoint.com/sites/Controladoria", [ApiVersion = 15]),
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each [Name] = "dosagem_itens.xlsx"),
+				    #"dosagem_itens xlsx_https://belagricola sharepoint com/sites/Controladoria/File Server/06 - DATABASE/BI - Faturamento Diário - Insumos/" = #"Linhas Filtradas"{[Name="dosagem_itens.xlsx",#"Folder Path"="https://belagricola.sharepoint.com/sites/Controladoria/File Server/06 - DATABASE/BI - Faturamento Diário - Insumos/"]}[Content],
+				    #"Pasta de Trabalho Importada do Excel" = Excel.Workbook(#"dosagem_itens xlsx_https://belagricola sharepoint com/sites/Controladoria/File Server/06 - DATABASE/BI - Faturamento Diário - Insumos/"),
+				    base_Sheet = #"Pasta de Trabalho Importada do Excel"{[Item="base",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(base_Sheet, [PromoteAllScalars=true]),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Cabeçalhos Promovidos",{"PRODUTO", "PRINCIPIO_ATIVO"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"ITEM", "cod_produto"}}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Colunas Renomeadas",{"cod_produto", "SEGMENTO", "DOSAGEM / ALQ - SOJA"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Colunas Reordenadas",{{"DOSAGEM / ALQ - SOJA", "dosagem"}}),
+				    // #"Coluna Condicional Adicionada" = Table.AddColumn(#"Colunas Renomeadas", "dosagem", each if [SEGMENTO] = "SEM. TRIGO" then 1 else if [SEGMENTO] = "SEM. MILHO" then 1 else [#"DOSAGEM / ALQ - SOJA"]),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Colunas Renomeadas1", each Text.StartsWith([cod_produto], "00000000000")),
+				    Arredondado = Table.TransformColumns(#"Linhas Filtradas1",{{"dosagem", each Number.Round(_, 4), type number}}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(Arredondado,{"SEGMENTO"}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Colunas Removidas1",{"cod_produto", "dosagem"})
+				in
+				    #"Outras Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

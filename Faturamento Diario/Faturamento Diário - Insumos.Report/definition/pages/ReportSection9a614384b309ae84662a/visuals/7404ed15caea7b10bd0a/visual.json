@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "7404ed15caea7b10bd0a",
+  "position": {
+    "x": 249.21975662133144,
+    "y": 86.127415891195426,
+    "z": 6000,
+    "height": 427.77271906157114,
+    "width": 466.37079455977096,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "CARD",
+    "groupMode": "ScaleMode"
+  }
+}

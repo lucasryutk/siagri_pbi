@@ -1,0 +1,7 @@
+role 'COST CENTER - FILIAIS'
+	modelPermission: read
+
+	tablePermission cost_center_filiais = [user_mail] = username()
+
+	annotation PBI_Id = 2241fb5785af4ffea73bee85f23e4dac
+

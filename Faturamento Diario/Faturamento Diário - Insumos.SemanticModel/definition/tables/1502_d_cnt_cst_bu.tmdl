@@ -1,0 +1,45 @@
+table 1502_d_cnt_cst_bu
+	lineageTag: 1e0c259d-de66-40f0-b830-938461b09b33
+
+	column ID_CENTRO_CUSTO
+		dataType: string
+		lineageTag: 2f5aaf0b-3037-462b-9967-d0d4f8e03782
+		summarizeBy: none
+		sourceColumn: ID_CENTRO_CUSTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_CENTRO_CUSTO
+		dataType: string
+		lineageTag: 47215721-64d4-436c-a8c1-cda1b86159e5
+		summarizeBy: none
+		sourceColumn: DESC_CENTRO_CUSTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BU AJUSTADA'
+		dataType: int64
+		formatString: 0
+		lineageTag: fd9dbbd8-f478-4a64-ae00-c85568814e35
+		summarizeBy: none
+		sourceColumn: BU AJUSTADA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 1502_d_cnt_cst_bu = m
+		mode: import
+		source =
+				let
+				    Fonte = SharePoint.Files("https://belagricola.sharepoint.com/sites/DataManagement", [ApiVersion = 15]),
+				    #"d_ajuste_class_despesa xlsx_https://belagricola sharepoint com/sites/DataManagement/Power BI/Controladoria/Dados/Expenses & GMD/" = Fonte{[Name="d_ajuste_class_despesa.xlsx",#"Folder Path"="https://belagricola.sharepoint.com/sites/DataManagement/Power BI/Controladoria/Dados/Expenses & GMD/"]}[Content],
+				    #"Pasta de Trabalho Importada do Excel" = Excel.Workbook(#"d_ajuste_class_despesa xlsx_https://belagricola sharepoint com/sites/DataManagement/Power BI/Controladoria/Dados/Expenses & GMD/"),
+				    #"C Custo x BU_Sheet" = #"Pasta de Trabalho Importada do Excel"{[Item="C Custo x BU",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"C Custo x BU_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID_CENTRO_CUSTO", type text}, {"DESC_CENTRO_CUSTO", type text}, {"BU AJUSTADA", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

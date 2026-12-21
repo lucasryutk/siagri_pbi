@@ -1,0 +1,310 @@
+table d_produtos
+	lineageTag: 0bdda8cc-b306-4fa2-9dd5-b6d1f7c1c7a5
+
+	column id_produto
+		dataType: int64
+		formatString: 0
+		lineageTag: 385f0293-dd2d-4f92-9cf0-64f16ef7d905
+		summarizeBy: none
+		sourceColumn: id_produto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUTO
+		dataType: string
+		lineageTag: 53ef2e2a-3b1d-419d-8607-a6b26d5d3add
+		summarizeBy: none
+		sourceColumn: PRODUTO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_familia
+		dataType: string
+		lineageTag: 40d8fe66-d41e-41d2-a0de-a8562067108c
+		summarizeBy: none
+		sourceColumn: id_familia
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FAMILIA MATERIAL'
+		dataType: string
+		lineageTag: 8ed67a4f-2033-4110-8f8f-6b7bb839615a
+		summarizeBy: none
+		sourceColumn: FAMILIA MATERIAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FABRICANTE
+		dataType: string
+		lineageTag: f5ace834-701c-4449-bdea-641abf45ccf9
+		summarizeBy: none
+		sourceColumn: FABRICANTE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PRINCIPIO ATIVO'
+		dataType: string
+		lineageTag: 07e31f1d-746b-40f0-8686-3a34682f73a9
+		summarizeBy: none
+		sourceColumn: PRINCIPIO ATIVO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CÓDIGO
+		dataType: string
+		lineageTag: 6cb7d83c-e492-4ef8-898b-59170d5f43b4
+		summarizeBy: none
+		sourceColumn: CÓDIGO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column REF
+		dataType: string
+		lineageTag: e4e30946-d344-4984-bf7b-d44548389de0
+		summarizeBy: none
+		sourceColumn: REF
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column un
+		dataType: string
+		lineageTag: 6d192249-9588-4702-91b1-9ce7ee1e297c
+		summarizeBy: none
+		sourceColumn: un
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_mix
+		dataType: string
+		lineageTag: 63abb135-9b37-41f2-815b-4f497c89a6b8
+		summarizeBy: none
+		sourceColumn: id_mix
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_familia
+		dataType: string
+		lineageTag: eb779034-559e-439e-9f30-3ca11ce36e3a
+		summarizeBy: none
+		sourceColumn: grupo_familia
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column un_remessa
+		dataType: double
+		lineageTag: 21a4494a-81c4-4a40-a786-fb9eabbc6a25
+		summarizeBy: sum
+		sourceColumn: un_remessa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UN_aj =
+			IF (
+			    AND (
+			        OR (
+			            [centro_de_lucro] = "IN100002",
+			            [centro_de_lucro] = "IN100004"
+			        ),
+			        d_produtos[un] = "T"
+			    ),
+			    "KG",
+			    d_produtos[un]
+			)
+		lineageTag: 58230947-2a98-4bf9-b984-641eae9730e5
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEGMENTO_AJ
+		dataType: string
+		lineageTag: f68d82cb-84ce-4187-b06d-aa2f4cc665d9
+		summarizeBy: none
+		sourceColumn: SEGMENTO_AJ
+		sortByColumn: ID_SEG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_SEG
+		dataType: int64
+		formatString: 0
+		lineageTag: 88531fa5-2447-447b-849b-e2322171284e
+		summarizeBy: sum
+		sourceColumn: ID_SEG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column centro_de_lucro
+		dataType: string
+		lineageTag: 8d95f772-3d37-4253-bf0e-551ad576a2ef
+		summarizeBy: none
+		sourceColumn: centro_de_lucro
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column peso_bruto
+		dataType: double
+		lineageTag: 7f60b438-a020-401c-b3bc-76172129ba38
+		summarizeBy: sum
+		sourceColumn: peso_bruto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PESO_BRUTO_AJ
+		dataType: double
+		lineageTag: fda4f184-afa8-4254-827e-bb85341319f7
+		summarizeBy: sum
+		sourceColumn: PESO_BRUTO_AJ
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column chave_item
+		dataType: string
+		lineageTag: 304ea26a-5321-48c6-a9e3-2bbb0384498a
+		summarizeBy: none
+		sourceColumn: chave_item
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_DE_EMBALAGEM
+		dataType: string
+		lineageTag: 6e7fee7b-2cad-4e5f-9576-091acddc2231
+		summarizeBy: none
+		sourceColumn: QTD_DE_EMBALAGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_EMBALAGEM
+		dataType: string
+		lineageTag: 5b227be6-476f-474a-a0a8-1495054fa33e
+		summarizeBy: none
+		sourceColumn: TIPO_EMBALAGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_EMB_CONVERT
+		dataType: double
+		lineageTag: 8e42fbd4-c1ce-45da-a222-e8bd4fb8a08c
+		summarizeBy: sum
+		sourceColumn: QTD_EMB_CONVERT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FAM_MATERIAL
+		dataType: string
+		lineageTag: ed1e49bc-268a-4d83-9bab-221ed6128790
+		summarizeBy: none
+		sourceColumn: FAM_MATERIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_ITEM_PARA
+		dataType: string
+		lineageTag: caf5cd85-4774-4668-af73-401fd80b631d
+		summarizeBy: none
+		sourceColumn: DESC_ITEM_PARA
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRINCIPIO_ABREV
+		dataType: string
+		lineageTag: 091f8831-cd27-4b54-bad1-395cf54ed6fc
+		summarizeBy: none
+		sourceColumn: PRINCIPIO_ABREV
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_produtos-f812bd9f-c248-4b43-9384-b3c67458825d = m
+		mode: import
+		queryGroup: Dimensions\DW
+		source = ```
+				let
+				    Origem = Sql.Database("sqlbicc", "Datawarehouse", [Query="SELECT *,#(lf)#(tab)case#(lf)#(tab)#(tab)when UN = 'SC' and grupo_familia = 'SEM. MILHO' THEN 1#(lf)#(tab)#(tab)else PESO_BRUTO#(lf)#(tab)end as PESO_BRUTO_AJ,#(lf)#(tab)case#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'FUNGICIDAS'#(tab)#(tab)#(tab)#(tab) then 1#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'HERBICIDAS'#(tab)#(tab)#(tab)#(tab) then 2#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'GLIFOSATO'#(tab)#(tab)#(tab)#(tab) then 3#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'INSETICIDAS'#(tab)#(tab)#(tab) then 4#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'BIOLOGICOS'#(tab)#(tab)#(tab)#(tab) then 5#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'OUTROS DEFENSIVOS'#(tab)#(tab) then 6#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'FERT. SOLO'#(tab)#(tab)#(tab)#(tab) then 7#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'ADUBO FOLIAR'#(tab)#(tab)#(tab) then 8#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'F. ESPECIAIS'#(tab)#(tab)#(tab) then 9#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'SEM. SOJA'#(tab)#(tab)#(tab)#(tab) then 10#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'SEM. MILHO'#(tab)#(tab)#(tab)#(tab) then 11#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'SEM. TRIGO'#(tab)#(tab)#(tab)#(tab) then 12#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'OUTRAS SEMENTES'#(tab)#(tab) then 13#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'SORGO'#(tab)#(tab)#(tab)#(tab)#(tab) then 14#(tab)#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'AVEIA'#(tab)#(tab)#(tab)#(tab)#(tab) then 15#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'GRAOS'#(tab)#(tab)#(tab)#(tab)#(tab) then 16#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'SERVICOS'#(tab)#(tab)#(tab)#(tab) then 17#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'ACC ADJUSTMENT'#(tab)#(tab) #(tab) then 18#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'COMMERCIAL READJUSTMENT' then 19#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'INV ADJ/FREE GOODS'    #(tab) then 20#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'OPERATIONAL EXPENSES'  #(tab) then 21#(lf)#(tab)#(tab)when SEGMENTO_AJ = 'INSUMOS'#(tab)#(tab)#(tab)#(tab) then 22#(lf)#(tab)#(tab)else 23#(lf)#(tab)end as ID_SEG#(lf)FROM (#(lf)select#(lf) SURROGATE_ID_ITEM_REF as id_produto#(lf),ID_ITEM as cod_produto#(lf),DESC_ITEM_SAN nome_produto#(lf),COD_FAMILIA id_familia#(lf),DESC_FAMILIA as nome_familia#(lf),DESC_FAMILIA_COMERCIAL as familia_com#(lf),principio_ativo#(lf),REFERENCIA_ITEM as ref#(lf),PESO_BRUTO as peso_bruto#(lf),un#(lf)#(tab),case#(lf)#(tab)#(tab)when GRUPO_MIX = 'BIOLOGICOS'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   #(tab)#(tab)#(tab)#(tab)#(tab)#(tab)  then 'IN100009'#(lf)#(tab)#(tab)when ID_ITEM    IN(  '000000000001001823'#(lf)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab),'000000000001001824'#(lf)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab),'000000000001001825'#(lf)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab),'000000000001001829'#(lf)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab),'000000000001001832'#(lf)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab),'000000000001001835'#(lf)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab),'000000000001001819'#(lf)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab),'000000000001001820'#(lf)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab),'000000000001001821'#(lf)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab),'000000000001001826'#(lf)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab),'000000000001001834')#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   #(tab)#(tab)#(tab)#(tab)#(tab)#(tab)  then 'IN100001'#(lf)#(tab)#(tab)when (CENTRO_LUCRO = 'IN100003' or ID_ITEM in('000000000001001937','000000000001006098')) then 'IN100003'#(lf)#(tab)#(tab)else CENTRO_LUCRO#(lf)#(tab)end as centro_de_lucro#(lf),'' as id_mix#(lf),un_remessa#(lf),case#(lf)#(tab)when ID_ITEM = '72368' then 'FERTILIZANTES FOLIARES'#(lf)#(tab)when ID_ITEM = '100742' then 'FERTILIZANTES SOLO'#(lf)#(tab)when ID_ITEM = '100813' then 'FERTILIZANTES SOLO'#(lf)#(tab)when ID_ITEM = '000000000001002149' then 'FERTILIZANTES ESPECIAIS'#(lf)#(tab)when ID_ITEM = '000000000001000232' then 'FERTILIZANTES FOLIARES'#(lf)#(tab)when ID_ITEM = '71578' then 'FERTILIZANTES FOLIARES'#(lf)#(tab)when ID_ITEM = '000000000001000015' then 'FERTILIZANTES FOLIARES'#(lf)#(tab)when ID_ITEM = '100153' then 'OLEO'#(lf)#(tab)when ID_ITEM = '000000000001001937' then 'FERTILIZANTES FOLIARES'#(lf)#(tab)when ID_ITEM = '000000000001006098' then 'FERTILIZANTES FOLIARES'#(lf)#(tab)when ID_ITEM = '000000000001000386' then 'FERTILIZANTES FOLIARES'#(lf)#(tab)when ID_ITEM = '000000000001000300' then 'FERTILIZANTES FOLIARES'#(lf)#(tab)when ID_ITEM = '000000000001000431' then 'FERTILIZANTES FOLIARES'#(lf)#(tab)when ID_ITEM = '000000000001000290' then 'FERTILIZANTES FOLIARES'#(lf)#(tab)when ID_ITEM = '000000000001001875' then 'FERTILIZANTES FOLIARES'#(lf)#(tab)when ID_ITEM = '000000000001000013' then 'FERTILIZANTES FOLIARES'#(lf)#(tab)when ID_ITEM = '000000000001000298' then 'FERTILIZANTES FOLIARES'#(lf)#(tab)when ID_ITEM = '000000000001000299' then 'FERTILIZANTES FOLIARES'#(lf)#(tab)when ID_ITEM = '410104192' then 'FERTILIZANTES FOLIARES'#(lf)#(tab)when ID_ITEM = '73897' then 'SEM. FEIJÃO'#(lf)#(tab)when ID_ITEM = '73884' then 'SEM. FEIJÃO'#(lf)#(tab)when ID_ITEM = '73799' then 'SEM. SOJA'#(lf)#(tab)when ID_ITEM = '72978' then 'SEM. SOJA'#(lf)#(tab)when ID_ITEM = '000000000001003250' then 'SEM. SOJA'#(lf)#(tab)when ID_ITEM = '74581' then 'FERTILIZANTES FOLIARES'#(lf)#(tab)when ID_ITEM = '000000000001000434' then 'FERTILIZANTES FOLIARES'#(lf)#(tab)when ID_ITEM = '000000000001000433' then 'FERTILIZANTES FOLIARES'#(lf) else SEGMENTO#(lf) end as grupo_familia#(lf)#(tab),case#(lf)#(tab)#(tab)when GRUPO_MIX = 'BIOLOGICOS'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   then 'BIOLOGICOS'#(lf)#(tab)#(tab)when SEGMENTO = 'FUNGICIDAS'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   then 'FUNGICIDAS'#(lf)#(tab)#(tab)when PRINCIPIO_ATIVO like '%GLIFOSATO%'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   then 'GLIFOSATO'#(lf)#(tab)#(tab)when SEGMENTO = 'HERBICIDAS'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   then 'HERBICIDAS'#(lf)#(tab)#(tab)when SEGMENTO = 'INSETICIDAS'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   then 'INSETICIDAS'#(lf)#(tab)#(tab)when CENTRO_LUCRO in('IN100001','IN100007')#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   then 'OUTROS DEFENSIVOS'#(lf)#(tab)#(tab)when ID_ITEM in('000000000001001823','000000000001001819','000000000001001820','000000000001001821','000000000001001826','000000000001001834') then 'OUTROS DEFENSIVOS'#(lf)#(tab)#(tab)when (CENTRO_LUCRO = 'IN100003' or ID_ITEM in('000000000001001937','000000000001006098'))#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   then 'ADUBO FOLIAR'#(lf)#(tab)#(tab)when CENTRO_LUCRO = 'IN100002'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   then 'FERT. SOLO'#(lf)#(tab)#(tab)when CENTRO_LUCRO = 'IN100004'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   then 'F. ESPECIAIS'#(lf)#(tab)#(tab)when SEGMENTO ='SEM. MILHO'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   then 'SEM. MILHO'#(lf)#(tab)#(tab)when SEGMENTO IN('SEM. TRIGO', 'SEM. TRIGO TRAT BELA')#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   then 'SEM. TRIGO'#(lf)#(tab)#(tab)when SEGMENTO IN('SEM. SOJA', 'SEM. SOJA TRAT BELA')#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   then 'SEM. SOJA'#(lf)#(tab)#(tab)when CENTRO_LUCRO in('IN100005', 'IN100008')#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   then 'OUTRAS SEMENTES'#(lf)#(tab)#(tab)when CENTRO_LUCRO in('GR100001', 'GR100002', 'GR100003', 'GR100099','GR100008', 'GR100004', 'GR100005', 'GR100006','GR100007')    #(tab)#(tab)#(tab)   then  nome_c_lucro#(lf)#(tab)#(tab)when ID_ITEM = '000000000002502742'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   then 'GRAOS'#(lf)#(tab)#(tab)when ID_ITEM in('000000000002505882','000000000002502866','000000000002506322','000000000002503016')#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   then 'INSUMOS'#(lf)#(tab)#(tab)when CENTRO_LUCRO = 'IN100006'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   then 'SERVICOS'#(lf)#(tab)#(tab)when ID_ITEM in('000000000002700201','000000000002700202')#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)   then DESC_ITEM_SAN#(lf)#(tab)#(tab)else 'ACC ADJ'#(lf)#(tab)end as SEGMENTO_AJ#(lf)   ,CASE #(lf)        WHEN LEN(LTRIM(RTRIM(RIGHT([DESC_ITEM], CHARINDEX(' ', REVERSE([DESC_ITEM]) + ' ') - 1)))) >= 3#(lf)        THEN #(lf)            LEFT(#(lf)                LTRIM(RTRIM(RIGHT([DESC_ITEM], CHARINDEX(' ', REVERSE([DESC_ITEM]) + ' ') - 1))),#(lf)                LEN(LTRIM(RTRIM(RIGHT([DESC_ITEM], CHARINDEX(' ', REVERSE([DESC_ITEM]) + ' ') - 1)))) - 2#(lf)            ) #(lf)        ELSE NULL#(lf)    END AS QTD_DE_EMBALAGEM#(lf)   ,FAM_MATERIAL#(lf)#(lf)from DIM_ITEM_REFERENCIA A#(lf)#(tab)left join Controladoria.dbo.d_c_lucro_sap B#(tab)ON A.CENTRO_LUCRO = B.id_centro_lucro#(lf)#(lf)where COD_EMPRESA in(1, 1000) and ID_ITEM <> '-99999999999999999'#(lf)) DIR"]),
+				    #"Colunas com Nome Mudado" = Table.RenameColumns(Origem,{{"nome_produto", "PRODUTO"}, {"nome_familia", "FAMILIA MATERIAL"}, {"familia_com", "FABRICANTE"}, {"principio_ativo", "PRINCIPIO ATIVO"}, {"ref", "REF"}, {"cod_produto", "CÓDIGO"}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas com Nome Mudado", each ([CÓDIGO] <> "0")),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Linhas Filtradas", {"CÓDIGO"}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Duplicatas Removidas", "chave_item", each [CÓDIGO]&[REF]),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Personalização Adicionada", each [centro_de_lucro] = "IN100001" or [centro_de_lucro] = "IN100002" or [centro_de_lucro] = "IN100003" or [centro_de_lucro] = "IN100004" or [centro_de_lucro] = "IN100005" or [centro_de_lucro] = "IN100006" or [centro_de_lucro] = "IN100007" or [centro_de_lucro] = "IN100008" or [centro_de_lucro] = "IN100009" or [CÓDIGO] = "000000000002700201" or [CÓDIGO] = "000000000002700202"),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Linhas Filtradas1",".","",Replacer.ReplaceText,{"QTD_DE_EMBALAGEM"}),
+				    #"Personalização Adicionada1" = Table.AddColumn(
+				    #"Valor Substituído", 
+				    "TIPO_EMBALAGEM", 
+				    each 
+				        let
+				            unidade = 
+				                if [un] = "BG" then "BAG"
+				                else if [un] = "SC" then "SACA"
+				                else if [un] = "KG" then "QUILO"
+				                else "",
+				
+				            qtdNum = try Number.From([QTD_DE_EMBALAGEM]) otherwise 0,
+				
+				            resultado = 
+				                if unidade = "SACA" then
+				                    unidade & " " & Text.From(qtdNum) & " K"
+				                else if unidade = "BAG" then
+				                    unidade & " " & Text.From(qtdNum / 1000) & " MM"
+				                else if unidade = "QUILO" then
+				                    unidade & " " & Text.From(qtdNum)
+				                else
+				                    unidade & " " & Text.From(qtdNum)
+				        in
+				            resultado
+				),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Personalização Adicionada1", "QTD_EMB_CONVERT", each try Number.From([QTD_DE_EMBALAGEM]) * 1000 otherwise null),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Personalização Adicionada2",{{"QTD_EMB_CONVERT", type number}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Tipo Alterado", {"CÓDIGO"}, ITEM_PLANEJAMENTO, {"ID_ITEM"}, "ITEM_PLANEJAMENTO", JoinKind.LeftOuter),
+				    #"ITEM_PLANEJAMENTO Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "ITEM_PLANEJAMENTO", {"DESC_ITEM_PARA", "PRINCIPIO_ABREV"}, {"DESC_ITEM_PARA", "PRINCIPIO_ABREV"})
+				in
+				    #"ITEM_PLANEJAMENTO Expandido"
+				```
+
+	annotation PBI_QueryRelationships = {"columnCount":12,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/d_produtos/Origem.{id_produto,0}","Section1/d_produtos/Origem.{cod_produto,1}","Section1/d_produtos/Origem.{nome_produto,2}","Section1/d_produtos/Origem.{id_familia,3}","Section1/d_produtos/Origem.{nome_familia,4}","Section1/d_produtos/Origem.{familia_com,5}","Section1/d_produtos/Origem.{principio_ativo,6}","Section1/d_produtos/Origem.{ref,7}","Section1/d_produtos/Origem.{un,8}","Section1/d_produtos/Origem.{centro_de_lucro,9}","Section1/d_produtos/Origem.{id_mix,10}","Section1/d_produtos/Origem.{grupo_familia,11}"],"ColumnCount":12,"KeyColumnNames":[],"ColumnIdentities":["Section1/d_produtos/Origem.{id_produto,0}","Section1/d_produtos/Origem.{cod_produto,1}","Section1/d_produtos/Origem.{nome_produto,2}","Section1/d_produtos/Origem.{id_familia,3}","Section1/d_produtos/Origem.{nome_familia,4}","Section1/d_produtos/Origem.{familia_com,5}","Section1/d_produtos/Origem.{principio_ativo,6}","Section1/d_produtos/Origem.{ref,7}","Section1/d_produtos/Origem.{un,8}","Section1/d_produtos/Origem.{centro_de_lucro,9}","Section1/d_produtos/Origem.{id_mix,10}","Section1/d_produtos/Origem.{grupo_familia,11}"],"RelationshipInfo":[]}
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

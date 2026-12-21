@@ -1,0 +1,5 @@
+role 'TABELA ROYALTIES'
+	modelPermission: read
+
+	annotation PBI_Id = f8aa2778419d4d01a5705a5c4ddeb03d
+

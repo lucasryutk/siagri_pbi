@@ -1,0 +1,112 @@
+table Dim_Quartil
+	lineageTag: 1f3d5e53-8907-42a6-b4d4-adbdb96c886b
+
+	measure 'Filtro Quartil' =
+			
+			VAR QuartisSelecionados = VALUES(Dim_Quartil[Quartil])
+			
+			RETURN
+			IF(
+			    COUNTROWS(
+			        FILTER(
+			            VALUES(d_filial[filial_agrupada]),
+			            [Quartil Margem (Percentil)] IN QuartisSelecionados
+			        )
+			    ) > 0,
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: 69d1022d-ac85-431c-8c45-8e87b8f85291
+
+	measure 'Receita (Quartil)' =
+			
+			VAR QuartisSelecionados = VALUES(Dim_Quartil[Quartil])
+			
+			RETURN
+			CALCULATE(
+			    [VALOR ATUAL],
+			    FILTER(
+			        ALL(d_filial[CANAL DE VENDA]),
+			        [Quartil Margem (Percentil)] IN QuartisSelecionados
+			    )
+			)
+		formatString: #,0
+		lineageTag: 5f3c57ce-d3f5-4951-b782-ca74a914a386
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Margem_Bruta (Quartil)' =
+			
+			VAR QuartisSelecionados = VALUES(Dim_Quartil[Quartil])
+			
+			RETURN
+			CALCULATE(
+			    [MARGEM_BRUTA_ATUAL],
+			    FILTER(
+			        ALL(d_filial[filial_agrupada]),
+			        [Quartil Margem (Percentil)] IN QuartisSelecionados
+			    )
+			)
+		formatString: #,0
+		lineageTag: 08a14535-897a-456f-845d-c7252cc9bc33
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Despesa (Quartil)' =
+			
+			VAR QuartisSelecionados = VALUES(Dim_Quartil[Quartil])
+			
+			RETURN
+			CALCULATE(
+			    [total_value_f_expenses],
+			    FILTER(
+			        ALL(d_filial[filial_agrupada]),
+			        [Quartil Margem (Percentil)] IN QuartisSelecionados
+			    )
+			)
+		formatString: #,0
+		lineageTag: 5cad1039-17b2-4ff2-bb69-ffdbc14a1a94
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'M.Liq (Quartil)' =
+			
+			Dim_Quartil[Margem_Bruta (Quartil)]+Dim_Quartil[Despesa (Quartil)]
+		formatString: #,0
+		lineageTag: 7e5aad5c-d2ad-4957-a531-75c717e67e72
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '%M.Liq (Quartil)' = DIVIDE([M.Liq (Quartil)],Dim_Quartil[Receita (Quartil)],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 51529518-8ca8-476f-8cb8-dad12d7f191d
+
+	measure '%M.Bruta (Quartil)' = DIVIDE([Margem_Bruta (Quartil)],Dim_Quartil[Receita (Quartil)],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 63aa3a24-870e-4ca4-b867-c8eb62110fd1
+
+	column Quartil
+		lineageTag: 728dbbb5-ff30-46d7-b7b5-b6ca7943d1f8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quartil]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Quartil = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Quartil", STRING,
+				    {
+				        {"Q1 ↑"},
+				        {"Q2"},
+				        {"Q3"},
+				        {"Q4 ↓"}
+				    }
+				)
+
+	annotation PBI_Id = 1c0bf38943bd4a8e894bae896df30f8b
+

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "VisualContainer9",
+  "position": {
+    "x": 206.41975308641977,
+    "y": 456.2962962962963,
+    "z": 6000,
+    "height": 30.617283950617285,
+    "width": 805.925925925926,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "(DEMONSTRA O RESULTADO DO TOTAL DE PEDIDOS EMITIDOS, ESCOADOS OU NÃO, DA RECEITA LÍQUIDA ATÉ A MARGEM BRUTA.)",
+                    "textStyle": {
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

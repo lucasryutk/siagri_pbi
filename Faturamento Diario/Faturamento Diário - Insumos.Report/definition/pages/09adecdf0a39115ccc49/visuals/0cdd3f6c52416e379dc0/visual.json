@@ -1,0 +1,629 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "0cdd3f6c52416e379dc0",
+  "position": {
+    "x": 255.86316043223528,
+    "y": 528.03974384504932,
+    "z": 18000,
+    "height": 192.32667092892854,
+    "width": 1024.3112429384453,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_produtos"
+                    }
+                  },
+                  "Property": "FABRICANTE"
+                }
+              },
+              "queryRef": "d_produtos.FABRICANTE",
+              "nativeQueryRef": "FABRICANTE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_filial"
+                    }
+                  },
+                  "Property": "regional_new"
+                }
+              },
+              "queryRef": "d_filial.regional_new",
+              "displayName": "REGIONAL"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_filial"
+                    }
+                  },
+                  "Property": "nome_filial_sap"
+                }
+              },
+              "queryRef": "d_filial.nome_filial_sap",
+              "displayName": "CANAL DE VENDA"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_consultor"
+                    }
+                  },
+                  "Property": "CONSULTOR"
+                }
+              },
+              "queryRef": "d_consultor.CONSULTOR"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_emitente"
+                    }
+                  },
+                  "Property": "id_matriz"
+                }
+              },
+              "queryRef": "d_emitente.id_matriz",
+              "displayName": "COD CLIENTE MATRIZ"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_emitente"
+                    }
+                  },
+                  "Property": "CLIENTE MATRIZ"
+                }
+              },
+              "queryRef": "d_emitente.CLIENTE MATRIZ"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_safra"
+                    }
+                  },
+                  "Property": "id_safra_aj"
+                }
+              },
+              "queryRef": "d_safra.id_safra_aj",
+              "nativeQueryRef": "SAFRA",
+              "displayName": "SAFRA"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_fat_diario_vendas"
+                    }
+                  },
+                  "Property": "Nº PEDIDO"
+                }
+              },
+              "queryRef": "f_ped_vda_emitido.Nº PEDIDO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_fat_diario_vendas"
+                    }
+                  },
+                  "Property": "tipo_pedido"
+                }
+              },
+              "queryRef": "vw_fat_diario_vendas.tipo_pedido",
+              "displayName": "TIPO PEDIDO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_condicao_pagamento"
+                    }
+                  },
+                  "Property": "condicao_pagamento"
+                }
+              },
+              "queryRef": "d_condicao_pagamento.condicao_pagamento",
+              "nativeQueryRef": "CONDIÇÃO PAGAMENTO",
+              "displayName": "CONDIÇÃO PAGAMENTO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_fat_diario_vendas"
+                    }
+                  },
+                  "Property": "tipo_desmembramento"
+                }
+              },
+              "queryRef": "vw_fat_diario_vendas.tipo_desmembramento",
+              "nativeQueryRef": "DESMEMBRAMENTO",
+              "displayName": "DESMEMBRAMENTO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_fat_diario_vendas"
+                    }
+                  },
+                  "Property": "cod_produto"
+                }
+              },
+              "queryRef": "f_ped_vda_emitido.cod_produto",
+              "displayName": "CODIGO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_produtos"
+                    }
+                  },
+                  "Property": "PRODUTO"
+                }
+              },
+              "queryRef": "d_produtos.PRODUTO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_fat_diario_vendas"
+                    }
+                  },
+                  "Property": "dt_emissao"
+                }
+              },
+              "queryRef": "vw_fat_diario_vendas.dt_emissao",
+              "nativeQueryRef": "DT EMISSAO",
+              "displayName": "DT EMISSAO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_data_vcto"
+                    }
+                  },
+                  "Property": "VCTO"
+                }
+              },
+              "queryRef": "d_data_vcto.VCTO",
+              "displayName": "DT VCTO"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "PREÇO VENDA"
+                }
+              },
+              "queryRef": "f_ped_vda_emitido.PREÇO VENDA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "QTDE PED EMITIDO"
+                }
+              },
+              "queryRef": "f_ped_vda_emitido.QTDE"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "CUSTO VENDA UNT"
+                }
+              },
+              "queryRef": "f_ped_vda_emitido.CUSTO VENDA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "VENDAS TOTAL"
+                }
+              },
+              "queryRef": "f_ped_vda_emitido.VENDAS TOTAL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "M.B. VENDAS"
+                }
+              },
+              "queryRef": "f_ped_vda_emitido.M.B. VENDAS"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MEDIDAS"
+                    }
+                  },
+                  "Property": "M.B. VENDAS (%)"
+                }
+              },
+              "queryRef": "f_ped_vda_emitido.M.B. VENDAS (%)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "d_emitente"
+                  }
+                },
+                "Property": "id_matriz"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#77A567'"
+                    }
+                  }
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#000000'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#000000'"
+                    }
+                  }
+                }
+              }
+            },
+            "urlIcon": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#475052'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "d_produtos.PRODUTO"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "64D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_produtos.ref"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "f_ped_vda_emitido.VOLUME"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "f_ped_vda_emitido.PREÇO VENDA"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "f_ped_vda_emitido.CUSTO VENDA"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "f_ped_vda_emitido.VENDAS TOTAL"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "f_ped_vda_emitido.M.B. VENDAS (%)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "f_ped_vda_emitido.M.B. VENDAS"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "d_produtos.cod_produto"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "d_filial.CANAL DE VENDA"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "d_consultor.CONSULTOR"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "43D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_data_vcto.VCTO.Variation.Hierarquia de Datas.Ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "71D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_data_vcto.VCTO.Variation.Hierarquia de Datas.Trimestre"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "68D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_data_vcto.VCTO.Variation.Hierarquia de Datas.Mês"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "32D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_data_vcto.VCTO.Variation.Hierarquia de Datas.Dia"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "d_data_vcto.VCTO"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ANALÍTICO'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,330 @@
+relationship 98a0024a-d03c-41c5-8a3f-8971e06dcebc
+	fromColumn: FATO_FATURAMENTO.id_data
+	toColumn: d_data.PERÍODO
+
+relationship 552515f0-0b1b-4d3f-8614-012763d5c810
+	fromColumn: FATO_FATURAMENTO.id_cta_ctbl
+	toColumn: d_conta_contabil_unificado.id_conta_contabil
+
+relationship 54e47dc7-633c-43c9-a0ad-51f1a7517511
+	fromColumn: vw_fat_diario_vendas.id_safra
+	toColumn: d_safra.id_safra
+
+relationship af7f401f-404d-40fc-a924-186503679795
+	fromColumn: FATO_FATURAMENTO.id_safra
+	toColumn: d_safra.id_safra
+
+relationship d5198c03-7661-4fa4-84ab-a88e4c508d43
+	fromColumn: vw_fat_diario_vendas.id_vendedor
+	toColumn: d_consultor.id_vendedor
+
+relationship 9b1287ed-ae6f-42f7-ba7c-cbd2e12aab33
+	fromColumn: FATO_FATURAMENTO.id_vendedor
+	toColumn: d_consultor.id_vendedor
+
+relationship 3f4cf85a-592e-41e2-811c-3d1e8021e254
+	fromColumn: vw_fat_diario_vendas.id_filial
+	toColumn: d_filial.id_filial
+
+relationship 31f18753-310d-4efe-b8cc-e7a8a77bd2a6
+	fromColumn: FATO_FATURAMENTO.id_filial
+	toColumn: d_filial.id_filial
+
+relationship 51146f95-130a-4c53-af29-ae84d6a8caa4
+	fromColumn: vw_fat_diario_vendas.id_emitente
+	toColumn: d_emitente.id_emitente
+
+relationship b92f5971-c30c-4ac3-92b2-3034087827e1
+	fromColumn: FATO_FATURAMENTO.id_emitente
+	toColumn: d_emitente.id_emitente
+
+relationship 532ccb20-f755-4f6b-bf57-c3d502b541f1
+	fromColumn: vw_fat_diario_pedidos.id_emitente
+	toColumn: d_emitente.id_emitente
+
+relationship a2932a68-caa2-405f-90d4-98c2604624e3
+	fromColumn: vw_fat_diario_pedidos.id_filial
+	toColumn: d_filial.id_filial
+
+relationship fb3ed804-8fe2-4713-bbe4-216eeca3357c
+	fromColumn: vw_fat_diario_pedidos.id_safra
+	toColumn: d_safra.id_safra
+
+relationship 7b2fc250-6b16-48d8-9bc0-d5980d690d53
+	fromColumn: FATO_FATURAMENTO.id_data_vcto
+	toColumn: d_data_vcto.VCTO
+
+relationship d1116f5a-b825-42f9-9a00-bcf9213fc3c8
+	fromColumn: vw_fat_diario_vendas.id_data
+	toColumn: d_data.PERÍODO
+
+relationship cdfad6a7-0767-4a4e-9266-65115fe652ec
+	fromColumn: vw_fat_diario_vendas.dt_emissao
+	toColumn: d_data_impl.PERÍODO
+
+relationship bba56997-4a3e-407c-ada4-8a3a0c215e61
+	fromColumn: vw_fat_diario_pedidos.surrogate_id_item_ref
+	toColumn: d_produtos.id_produto
+
+relationship 90e87c9f-57a6-488e-81bc-befca2ee7f53
+	fromColumn: FATO_FATURAMENTO.tipo_doc
+	toColumn: d_tipo_doc.tipo_doc
+
+relationship c10f0c08-6a71-4738-bd01-10e63eed1869
+	fromColumn: vw_fat_diario_vendas.dt_vcto
+	toColumn: d_data_vcto.VCTO
+
+relationship 133a6f0e-e7f4-49ca-a117-dcecd4dd3fdc
+	fromColumn: f_orc_insumos_2018.id_safra
+	toColumn: d_safra.id_safra
+
+relationship 6f54274d-e839-4dd0-ad03-085d3a4ac416
+	fromColumn: f_orc_insumos_2018.id_filial
+	toColumn: d_filial.id_filial
+
+relationship 30f4488f-dfc0-4c06-80fe-7f98c7fddaf7
+	fromColumn: f_orc_insumos_2018.id_centro_lucro
+	toColumn: d_c_lucro_sap.id_centro_lucro
+
+relationship 741a4bb4-4794-4422-b8b2-fd0080e7224b
+	fromColumn: f_orc_insumos_2018.id_data
+	toColumn: d_data.PERÍODO
+
+relationship 8c962c29-83f5-4ba0-b864-a8bd8dd46012
+	fromColumn: vpm_customers.'ID EMITENTE'
+	toColumn: d_emitente.id_emitente
+
+relationship bcb97da7-d352-417a-92a3-02ffe81894ea
+	fromColumn: f_metas.id_cta_ctbl
+	toColumn: d_conta_contabil_unificado.id_conta_contabil
+
+relationship 2eded176-5689-4528-8cb7-f6709d5c4d53
+	fromColumn: f_metas.id_filial
+	toColumn: d_filial.id_filial
+
+relationship 051baace-fb6b-4603-b151-c8e75d38e0a9
+	fromColumn: f_metas.id_vendedor
+	toColumn: d_consultor.id_vendedor
+
+relationship 0fe17f49-9ce7-428b-bbd2-9821eb47bfd5
+	fromColumn: f_metas.id_data
+	toColumn: d_data.PERÍODO
+
+relationship 5a6d21a9-2bd5-4b41-94a0-b099ee815fcb
+	fromColumn: vpm_customers.id_filial
+	toColumn: d_filial.id_filial
+
+relationship 1dbd2612-fad5-4258-9a0b-5a661b64dbe5
+	fromColumn: f_metas.id_centro_lucro
+	toColumn: d_c_lucro_sap.id_centro_lucro
+
+relationship b5b87a9c-b1dd-4293-9a10-d5cdc2510ea4
+	fromColumn: FATO_FATURAMENTO.id_data
+	toColumn: d_data_impl.PERÍODO
+
+relationship a0571e66-0bcc-4bfc-a12a-32ffec06ba37
+	fromColumn: f_orc_insumos_2018.id_data
+	toColumn: d_data_impl.PERÍODO
+
+relationship cc7e1550-151c-419d-b6b7-4aeef9f2c295
+	fromColumn: vw_fat_diario_pedidos.id_vendedor_new
+	toColumn: d_consultor.id_vendedor
+
+relationship 83f45f89-aa03-4b65-9b94-9fbab72f24ad
+	fromColumn: f_orc_insumos_2018.id_cenario
+	toColumn: d_cenario.id_cenario
+
+relationship 9b9601a9-198e-49da-9dfb-9ec2a57171dd
+	toCardinality: many
+	fromColumn: d_filial.id_filial_sap
+	toColumn: cost_center_filiais.chave_permissao
+
+relationship f16def40-4865-4e4d-ac9e-b19d229bef39
+	toCardinality: many
+	fromColumn: d_filial.id_regional
+	toColumn: cost_center_regionais.chave_permissao
+
+relationship 340fb76a-c5d1-405e-8a8c-1076b5736810
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: dim_customers.'ID EMITENTE'
+	toColumn: d_emitente.id_emitente
+
+	annotation PBI_IsFromSource = FS
+
+relationship 20e5499e-4079-44d0-b3c1-2dea1f1aeff0
+	fromColumn: vpm_customers.ID_VENDEDOR
+	toColumn: d_consultor.id_vendedor
+
+relationship c4abee3c-efdc-4f5f-9686-3379a45329bd
+	fromColumn: vpm_customers.id_data
+	toColumn: d_data.PERÍODO
+
+relationship 1cb0c642-6b31-4055-af49-11231067756f
+	fromColumn: Descarte|Rec_PRD.id_safra
+	toColumn: d_safra.id_safra
+
+relationship af920d9f-2abf-4a13-b3a9-73b24745ae76
+	fromColumn: Descarte|Rec_PRD.id_filial
+	toColumn: d_filial.id_filial
+
+relationship b126cec3-3b03-4206-8a5c-ef3674d40a92
+	fromColumn: Descarte|Rec_PRD.tipo_doc
+	toColumn: d_tipo_doc.tipo_doc
+
+relationship 457b779c-6c5f-490d-a4ba-771d8ba3d40b
+	fromColumn: Descarte|Rec_PRD.id_centro_lucro
+	toColumn: d_c_lucro_sap.id_centro_lucro
+
+relationship e25ed0e3-ebde-4560-8341-672205d4e754
+	fromColumn: vw_fat_diario_vendas.surrogate_id_item_ref
+	toColumn: d_produtos.id_produto
+
+relationship e82b34e8-2070-cc50-fd29-4f10f7e5c8f6
+	fromColumn: f_orc_insumos_2018.id_prod
+	toColumn: d_produtos.chave_item
+
+relationship 6b21f789-d059-b236-cf43-565eb59071ad
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: d_dosagem.cod_produto
+	toColumn: d_produtos.chave_item
+
+relationship 8e2388b9-001f-fb3f-29e8-2917d8e906da
+	fromColumn: FATO_FATURAMENTO.chave_item
+	toColumn: d_produtos.chave_item
+
+relationship ce258477-4cc6-bd62-9bda-52e270e6c001
+	fromColumn: vw_fat_diario_pedidos.dt_vcto
+	toColumn: d_data_vcto.VCTO
+
+relationship 5e6746a8-967f-f80a-0f5d-b095ad5c1da4
+	fromColumn: vw_fat_diario_pedidos.dt_emissao
+	toColumn: d_data_impl.PERÍODO
+
+relationship 6a6e0af9-5cd4-3f9d-0b34-f8d0d1205e9c
+	fromColumn: vw_fat_diario_pedidos.id_data
+	toColumn: d_data_movto.id_data
+
+relationship 6e2e0565-f199-ecc2-8578-ab45033cc4fa
+	fromColumn: vw_fat_diario_pedidos.istroca
+	toColumn: d_troca.istroca
+
+relationship 5fce698f-8219-b72b-0e30-4e3e05a9e9e0
+	fromColumn: FATO_FATURAMENTO.istroca
+	toColumn: d_troca.istroca
+
+relationship e1f7a174-1b2f-dacb-13c9-0d2cd659830e
+	fromColumn: vw_fat_diario_pedidos.cod_condicao_pagamento
+	toColumn: d_condicao_pagamento.id_cond_pagto
+
+relationship 12fb9eb7-67a4-97c0-01e0-3c4dd381103a
+	fromColumn: vw_fat_diario_vendas.cod_condicao_pagamento
+	toColumn: d_condicao_pagamento.id_cond_pagto
+
+relationship e8fd1335-d373-9587-2b07-94c9297340da
+	fromColumn: FATO_FATURAMENTO.COD_CONDICAO_PAGAMENTO
+	toColumn: d_condicao_pagamento.id_cond_pagto
+
+relationship b1fd6759-9a78-30a4-d4ae-d2cd08367c3c
+	fromColumn: vw_fat_diario_pedidos.id_centro_lucro
+	toColumn: d_c_lucro_sap.id_centro_lucro
+
+relationship 20b1f6d3-866f-a95e-44e7-f6f6aec9a3d7
+	fromColumn: vw_fat_diario_vendas.id_centro_lucro
+	toColumn: d_c_lucro_sap.id_centro_lucro
+
+relationship 2fc309f0-6d27-2f0c-cd7b-687265466414
+	fromColumn: FATO_FATURAMENTO.id_centro_lucro
+	toColumn: d_c_lucro_sap.id_centro_lucro
+
+relationship 0050130d-bae7-5bff-7141-c45e98e2a16b
+	fromColumn: RE_base.id_emitente
+	toColumn: d_emitente.id_emitente
+
+relationship d72e5671-5699-f5b9-50f9-a45d698b1f7c
+	fromColumn: RE_total_credito.id_canal_venda
+	toColumn: d_filial.id_filial
+
+relationship cc2c4138-9ef3-3d73-614f-3c0a7201cb8e
+	fromColumn: RE_total_credito.CodigoClienteSap
+	toColumn: d_emitente.id_emitente
+
+relationship 49bf490a-9b95-e87a-6fd8-c8d4f2b0f330
+	fromColumn: RE_base.id_canal_venda_aj
+	toColumn: d_filial.id_filial
+
+relationship d1f00074-db9d-9563-b937-2ec89fe7b4fd
+	fromColumn: f_expenses_belag.id_data
+	toColumn: d_data.PERÍODO
+
+relationship 63126086-248e-e735-e164-1e7cc17343c3
+	fromColumn: f_expenses_belag.id_cta_ctbl
+	toColumn: d_accounts.surrogate_id_cta_ctbl
+
+relationship 83783c10-3ec6-bf32-07ae-05060786db96
+	fromColumn: f_expenses_belag.id_divisao
+	toColumn: d_filial.id_filial
+
+relationship 392c5421-be34-7f6d-41f6-cfc7236b4436
+	isActive: false
+	fromColumn: d_emitente.id_vendedor
+	toColumn: d_consultor.id_vendedor
+
+relationship 755d5c71-77f7-0e54-de4c-e9a7a06bea88
+	fromColumn: f_expenses_belag.CHAVE_CTA_SEG
+	toColumn: 1501_d_cta_bu.CHAVE_CTA_BU
+
+relationship 8d29cf4d-acd8-e6f6-cfc9-d5c154eaa252
+	fromColumn: f_expenses_belag.id_c_custo_sap_aj
+	toColumn: 1502_d_cnt_cst_bu.ID_CENTRO_CUSTO
+
+relationship ccc51c7b-9e15-c20b-dcea-31ddd1679def
+	fromColumn: f_Percepcao_Conecta.MÊS
+	toColumn: d_data.PERÍODO
+
+relationship 66e0e8a7-e548-a783-f5ae-d5b0b6f0bfdf
+	fromColumn: f_Percepcao_Conecta.ID_SAFRA
+	toColumn: d_safra.id_safra
+
+relationship d34647ad-53d1-6f71-7e38-3ca1dc5ac80b
+	toCardinality: many
+	fromColumn: f_Percepcao_Conecta.FILIAL
+	toColumn: d_filial.nome_filial_sap
+
+relationship 1689b528-c7bb-40d2-e315-bd1c4e00d713
+	fromColumn: f_expenses_belag.COD_SEGMENTO_AJ
+	toColumn: d_segmento_aj_bu.id_segmento
+
+relationship 4efc6b38-ddbc-b9a6-fab8-4aaf17e2928b
+	toCardinality: many
+	fromColumn: FATO_TITULOS.CONSULTOR
+	toColumn: d_consultor.CONSULTOR
+
+relationship c8956426-2f70-40aa-097b-453f6647994f
+	toCardinality: many
+	fromColumn: FATO_TITULOS.'CANAL DE VENDA'
+	toColumn: d_filial.'CANAL DE VENDA'
+
+relationship 376c6ec0-2941-4dc2-93ba-0c3b1e07fbd3
+	fromColumn: FATO_TITULOS.COD_EMITENTE
+	toColumn: d_emitente.id_emitente
+
+relationship 38c5141f-cb69-1a88-4f11-3ef5631dd2da
+	fromColumn: FATO_TITULOS.DT_VENCIMENTO
+	toColumn: d_data.PERÍODO
+
+relationship 8b1e9144-4369-f7b5-7784-edc4a8b224b5
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_emitente.id_matriz
+	toColumn: RE_compra_insumos.COD_MATRIZ
+
+relationship 5c00d86e-3907-452c-2244-05ff8f18205e
+	toCardinality: many
+	fromColumn: Algoritmo_Forecast.MIX
+	toColumn: d_c_lucro_sap.nome_c_lucro
+
+relationship 656c0255-8ae7-38a8-82c6-fa18c80bb3bd
+	fromColumn: f_expenses_belag.id_cenario
+	toColumn: d_cenario.id_cenario
+

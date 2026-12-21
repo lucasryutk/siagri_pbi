@@ -1,0 +1,98 @@
+table 'DYNAMIC TABLE_SALDO PEN'
+	lineageTag: 00d4bc8a-e72c-4f13-922c-27f0389904aa
+
+	column CATEGORIA_NV_II
+		lineageTag: 4f4d01fd-1307-416c-b933-a9ac950b264e
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'ORDER II'
+
+		relatedColumnDetails
+			groupByColumn: ORIGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORIGEM
+		isHidden
+		lineageTag: 002761f4-8f81-421e-891b-05323f2573a8
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'ORDER II'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ORDER II'
+		isHidden
+		formatString: 0
+		lineageTag: 4c37d1a0-6d6b-496f-a0f3-d0b896c5ed2f
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIA_NV_I
+		lineageTag: a6d4b13f-dc57-4148-a29d-27d9098a645c
+		summarizeBy: none
+		sourceColumn: [Value4]
+		sortByColumn: 'ORDER I'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ORDER I'
+		formatString: 0
+		lineageTag: e4ce14dc-c560-4c3e-911d-07e603e35a8a
+		summarizeBy: sum
+		sourceColumn: [Value5]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DYNAMIC TABLE_SALDO PEN' = calculated
+		mode: import
+		source = ```
+				{
+				    ("REGIONAL", NAMEOF(d_filial[regional_new]),                            001,"FILIAL",1),
+				    ("FILIAL AGRUPADA", NAMEOF(d_filial[filial_agrupada]),                  002,"FILIAL",1),
+				    ("CANAL VENDA", NAMEOF(d_filial[CANAL DE VENDA]),                       003,"FILIAL",1),
+				    ("COD CANAL VENDA", NAMEOF(d_filial[id_filial]),                        004,"FILIAL",1),
+				
+				    ("CLIENTE EMISSOR", NAMEOF(d_emitente[nome_emitente]),                  011,"CLIENTE",2),
+				    ("COD CLIENTE EMISSOR", NAMEOF(d_emitente[id_emitente]),                012,"CLIENTE",2),
+				    ("CLIENTE MATRIZ", NAMEOF(d_emitente[CLIENTE MATRIZ]),                  013,"CLIENTE",2),
+				    ("COD CLIENTE MATRIZ", NAMEOF(d_emitente[id_matriz]),                   014,"CLIENTE",2),
+				
+				    ("CONSULTOR", NAMEOF(d_consultor[CONSULTOR]),                           021,"CONSULTOR",3),
+				    ("COD CONSULTOR", NAMEOF(d_consultor[id_vendedor]),                     022,"CONSULTOR",3),
+				
+				    ("SAFRA", NAMEOF(d_safra[id_safra_aj]),                                 031,"SAFRA",4),
+				
+				    ("PEDIDO", NAMEOF(vw_fat_diario_pedidos[id_ped_origem_dts]),            041,"DOCUMENTOS",5),
+				    ("TIPO ORDEM", NAMEOF(vw_fat_diario_pedidos[tipo_pedido]),              042,"DOCUMENTOS",5),
+				    ("TIPO PEDIDO", NAMEOF(vw_fat_diario_pedidos[istroca]),                 043,"DOCUMENTOS",5),
+				    ("CONDICAO PAGAMENTO", NAMEOF(d_condicao_pagamento[condicao_pagamento]),044,"DOCUMENTOS",5),
+				
+				    ("ANO FISCAL", NAMEOF(d_data_impl[ANO FISCAL]),                         051,"DATA",6),
+				    ("ANO SAFRA", NAMEOF(d_data_impl[ANO SAFRA]),                           052,"DATA",6),
+				    ("TRIMESTRE", NAMEOF(d_data_impl[trimestre abv]),                       053,"DATA",6),
+				    ("MÊS", NAMEOF(d_data_impl[MÊS]),                                       054,"DATA",6),
+				    ("DT EMISSÃO", NAMEOF(d_data_impl[PERÍODO]),                            055,"DATA",6),
+				    ("DT VCTO", NAMEOF(d_data_vcto[VCTO]),                                  056,"DATA",6),
+				
+				    ("MIX", NAMEOF(d_c_lucro_sap[nome_c_lucro]),                            061,"PRODUTO",7),
+				    ("CENTRO LUCRO", NAMEOF(d_c_lucro_sap[id_centro_lucro]),                062,"PRODUTO",7),
+				    ("SEGMENTO", NAMEOF(d_produtos[SEGMENTO_AJ]),                           063,"PRODUTO",7),
+				    ("PRODUTO", NAMEOF(d_produtos[PRODUTO]),                                064,"PRODUTO",7),
+				    ("COD PRODUTO", NAMEOF(d_produtos[CÓDIGO]),                             065,"PRODUTO",7),
+				    ("PRINCIPIO ATIVO", NAMEOF(d_produtos[PRINCIPIO ATIVO]),                066,"PRODUTO",7),
+				    ("UN", NAMEOF(d_produtos[un]),                                          067,"PRODUTO",7)
+				    
+				}
+				```
+
+	annotation PBI_Id = c41bf28e357c407c92e9e185733d8e8a
+

@@ -1,0 +1,184 @@
+table FATO_TITULOS
+	lineageTag: 584469fc-1364-4f49-a512-841fdee37e93
+
+	column TIPO_TITULOS
+		dataType: string
+		lineageTag: 15e80a4d-ce6f-4ceb-abce-007adbc8f1db
+		summarizeBy: none
+		sourceColumn: TIPO_TITULOS
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_TRANSACAO
+		dataType: string
+		lineageTag: d61f6872-4078-4e80-92b3-ff7e8d59587c
+		summarizeBy: none
+		sourceColumn: TIPO_TRANSACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_RAZAO_ESPECIAL
+		dataType: string
+		lineageTag: 9ae0cdef-773e-4646-8109-92cc462caeef
+		summarizeBy: none
+		sourceColumn: COD_RAZAO_ESPECIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column SURROGATE_ID_EMITENTE
+		dataType: int64
+		formatString: 0
+		lineageTag: c39deffe-734d-436e-b34e-66bf9356dd68
+		summarizeBy: sum
+		sourceColumn: SURROGATE_ID_EMITENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_EMITENTE
+		dataType: string
+		lineageTag: dd8f1397-46e2-4c97-bfcd-1b4570e862e9
+		summarizeBy: none
+		sourceColumn: COD_EMITENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SITUACAO_PAGAMENTO
+		dataType: string
+		lineageTag: 4836b5ef-5902-4761-82bf-5b40a798b347
+		summarizeBy: none
+		sourceColumn: SITUACAO_PAGAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUMERO_TITULO
+		dataType: string
+		lineageTag: b1781d9b-d2e8-47d6-983b-5e7513d7a776
+		summarizeBy: none
+		sourceColumn: NUMERO_TITULO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUMERO_TITULO_VINCULADO
+		dataType: string
+		lineageTag: f8d36270-af4b-46f2-829d-a5850a59c9ee
+		summarizeBy: none
+		sourceColumn: NUMERO_TITULO_VINCULADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ATRIBUICAO
+		dataType: string
+		lineageTag: ff609ca3-77d6-4764-8731-af7322621e1f
+		summarizeBy: none
+		sourceColumn: ATRIBUICAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOCUMENTO_REFERENCIA
+		dataType: string
+		lineageTag: f2f43c2c-b304-4b27-a34c-fa9c6259e36e
+		summarizeBy: none
+		sourceColumn: DOCUMENTO_REFERENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_ESPECIE
+		dataType: string
+		lineageTag: 734298db-9d46-465d-9fd2-cc4476404d24
+		summarizeBy: none
+		sourceColumn: COD_ESPECIE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_EMISSAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a5b18723-5010-4d30-8861-45560f921d61
+		summarizeBy: none
+		sourceColumn: DT_EMISSAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_VENCIMENTO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 19dbca6b-c221-4d68-8d3a-ddd6f41b069a
+		summarizeBy: none
+		sourceColumn: DT_VENCIMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_LIQUIDACAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c4e34d35-b87a-47f0-88dd-63ac32129adc
+		summarizeBy: none
+		sourceColumn: DT_LIQUIDACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR_ORIGINAL
+		dataType: double
+		lineageTag: 9e39e055-e17e-41c6-a190-3c2ab7ebe4a8
+		summarizeBy: sum
+		sourceColumn: VALOR_ORIGINAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DEBITO_CREDITO
+		dataType: string
+		lineageTag: 44ab0f59-aa7b-47f7-88c8-08ec727ab75f
+		summarizeBy: none
+		sourceColumn: DEBITO_CREDITO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORIGEM
+		dataType: string
+		lineageTag: 8f471cbc-b4dd-4ec6-a782-278cee7364f3
+		summarizeBy: none
+		sourceColumn: ORIGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_BAIXA
+		dataType: string
+		lineageTag: ab3a887e-6e98-42b8-b616-3bbfdad9ebb8
+		summarizeBy: none
+		sourceColumn: TIPO_BAIXA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONSULTOR
+		dataType: string
+		lineageTag: 288607e8-8df9-41ab-8e69-681bf3170662
+		summarizeBy: none
+		sourceColumn: CONSULTOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CANAL DE VENDA'
+		dataType: string
+		lineageTag: a6a0dac8-7ab6-4f16-bf6d-7c8c8f5a08eb
+		summarizeBy: none
+		sourceColumn: CANAL DE VENDA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FATO_TITULOS = m
+		mode: import
+		queryGroup: DataBases\DW
+		source =
+				let
+				    Fonte = Sql.Database("sqlbicc", "Datawarehouse", [Query="WITH MAIN AS (#(lf)SELECT#(lf)#(tab)TIPO_TITULOS#(lf)#(tab),TIPO_TRANSACAO#(lf)#(tab),COD_RAZAO_ESPECIAL#(lf)#(tab),SURROGATE_ID_EMITENTE #(lf)#(tab),COD_EMITENTE#(lf)#(tab),SITUACAO_PAGAMENTO#(lf)#(tab),A.NUMERO_TITULO#(lf)#(tab),NUMERO_TITULO_VINCULADO#(lf)#(tab),CASE WHEN COD_ESPECIE = 'ZB' THEN SUBSTRING(ATRIBUICAO, PATINDEX('%[^0]%', ATRIBUICAO), LEN(ATRIBUICAO)) ELSE ATRIBUICAO END AS ATRIBUICAO#(lf)#(tab),A.DOCUMENTO_REFERENCIA#(lf)#(tab),CASE #(lf)#(tab)#(tab)WHEN (COD_ESPECIE = 'ZW' AND (DOCUMENTO_REFERENCIA like ('%ACO%') or ATRIBUICAO like ('%ACO%') OR DESCRICAO_DOCUMENTO LIKE ('%ACO%'))) THEN 'AJ' #(lf)#(tab)#(tab)WHEN DEBITO_CREDITO = 'H' AND SITUACAO_PAGAMENTO = 'NORMAL' THEN 'A1'#(lf)#(tab)#(tab)ELSE COD_ESPECIE END AS COD_ESPECIE#(lf)#(tab),CASE #(lf)#(tab)#(tab)WHEN YEAR(DT_EMISSAO) >= 2060 OR YEAR(DT_EMISSAO) <= 1990 THEN DT_TRANSACAO #(lf)#(tab)#(tab)WHEN DT_TRANSACAO > GETDATE() THEN DT_EMISSAO #(lf)#(tab)#(tab)ELSE DT_TRANSACAO END AS DT_EMISSAO#(lf)#(tab),CASE WHEN YEAR(DT_VENCIMENTO) >= 2060 OR YEAR(DT_VENCIMENTO) <= 1990 THEN DT_TRANSACAO ELSE DT_VENCIMENTO END AS DT_VENCIMENTO#(lf)    ,DT_LIQUIDACAO#(lf)#(tab),SUM(VALOR_ORIGINAL) AS VALOR_ORIGINAL#(lf)#(tab),DEBITO_CREDITO#(lf)#(tab),ORIGEM#(lf)FROM (#(lf)#(tab)SELECT#(lf)#(tab)#(tab)TIPO_TITULOS#(lf)#(tab)#(tab),TIPO_TRANSACAO#(lf)#(tab)#(tab),COD_RAZAO_ESPECIAL#(lf)#(tab)#(tab),SURROGATE_ID_EMITENTE #(lf)#(tab)#(tab),COD_EMITENTE#(lf)#(tab)#(tab),SITUACAO_PAGAMENTO#(lf)#(tab)#(tab),A.NUMERO_TITULO#(lf)#(tab)#(tab),NUMERO_TITULO_VINCULADO#(lf)#(tab)#(tab),ATRIBUICAO#(lf)#(tab)#(tab),A.DOCUMENTO_REFERENCIA#(lf)#(tab)#(tab),COD_ESPECIE#(lf)#(tab)#(tab),DT_EMISSAO#(lf)#(tab)#(tab),CASE WHEN DT_TRANSACAO >= DT_TRANSACAO_MOVTO THEN DT_TRANSACAO ELSE DT_TRANSACAO_MOVTO END AS DT_TRANSACAO#(lf)#(tab)#(tab),DT_VENCIMENTO#(lf)#(tab)#(tab),DT_LIQUIDACAO#(lf)#(tab)#(tab),VALOR_ORIGINAL#(lf)#(tab)#(tab),DEBITO_CREDITO#(lf)#(tab)#(tab),DESCRICAO_DOCUMENTO#(lf)#(tab)#(tab),'FATO_TITULOS' AS ORIGEM#(lf)#(tab)from FATO_TITULOS A #(lf)#(tab)WHERE TIPO_TITULOS = 'TITULOS A RECEBER'  #(lf)#(tab)AND HOUVE_ESTORNO = 'NÃO'#(lf)#(tab)AND COD_EMPRESA = '1000'#(lf)#(tab)AND VALOR_ORIGINAL <> 0#(lf)#(tab)AND NUMERO_TITULO <> NUMERO_TITULO_VINCULADO#(lf)#(tab)AND DT_VENCIMENTO >= '2024-01-01'#(lf) #(lf)#(tab)UNION ALL#(lf) #(lf)#(tab)SELECT #(lf)#(tab)#(tab)TIPO_TITULOS#(lf)#(tab)#(tab),TIPO_TRANSACAO#(lf)#(tab)#(tab),COD_RAZAO_ESPECIAL#(lf)#(tab)#(tab),SURROGATE_ID_EMITENTE #(lf)#(tab)#(tab),COD_EMITENTE#(lf)#(tab)#(tab),SITUACAO_PAGAMENTO#(lf)#(tab)#(tab),A.NUMERO_TITULO#(lf)#(tab)#(tab),NUMERO_TITULO_VINCULADO#(lf)#(tab)#(tab),ATRIBUICAO#(lf)#(tab)#(tab),A.DOCUMENTO_REFERENCIA#(lf)#(tab)#(tab),COD_ESPECIE#(lf)#(tab)#(tab),DT_EMISSAO#(lf)#(tab)#(tab),CASE WHEN DT_TRANSACAO >= DT_TRANSACAO_MOVTO THEN DT_TRANSACAO ELSE DT_TRANSACAO_MOVTO END AS DT_TRANSACAO#(lf)#(tab)#(tab),DT_VENCIMENTO#(lf)#(tab)#(tab),DT_LIQUIDACAO#(lf)#(tab)#(tab),VALOR_ORIGINAL#(lf)#(tab)#(tab),DEBITO_CREDITO#(lf)#(tab)#(tab),DESCRICAO_DOCUMENTO#(lf)#(tab)#(tab),'FATO_TITULOS_HISTORICO' AS ORIGEM#(lf)#(tab)from FATO_TITULOS_HISTORICO A #(lf)#(tab)WHERE TIPO_TITULOS = 'TITULOS A RECEBER'   #(lf)#(tab)AND HOUVE_ESTORNO = 'NÃO'#(lf)#(tab)AND COD_EMPRESA = '1000'#(lf)#(tab)AND VALOR_ORIGINAL <> 0#(lf)#(tab)AND NUMERO_TITULO <> NUMERO_TITULO_VINCULADO#(lf)#(tab)AND DT_VENCIMENTO >= '2024-01-01'#(lf)#(tab)) A#(lf)#(tab)#(tab)WHERE SURROGATE_ID_EMITENTE IS NOT NULL#(lf)#(tab)#(tab)GROUP BY #(lf)#(tab)#(tab)#(tab)TIPO_TITULOS#(lf)#(tab)#(tab)#(tab),TIPO_TRANSACAO#(lf)#(tab)#(tab)#(tab),COD_RAZAO_ESPECIAL#(lf)#(tab)#(tab)#(tab),SURROGATE_ID_EMITENTE #(lf)#(tab)#(tab)#(tab),COD_EMITENTE#(lf)#(tab)#(tab)#(tab),SITUACAO_PAGAMENTO#(lf)#(tab)#(tab)#(tab),A.NUMERO_TITULO#(lf)#(tab)#(tab)#(tab),NUMERO_TITULO_VINCULADO#(lf)#(tab)#(tab)#(tab),CASE WHEN COD_ESPECIE = 'ZB' THEN SUBSTRING(ATRIBUICAO, PATINDEX('%[^0]%', ATRIBUICAO), LEN(ATRIBUICAO)) ELSE ATRIBUICAO END#(lf)#(tab)#(tab)#(tab),A.DOCUMENTO_REFERENCIA#(lf)#(tab)#(tab)#(tab),COD_ESPECIE#(lf)#(tab)#(tab)#(tab),DT_VENCIMENTO#(lf)#(tab)#(tab)    ,DT_LIQUIDACAO#(lf)#(tab)#(tab)#(tab),DEBITO_CREDITO#(lf)#(tab)#(tab)#(tab),ORIGEM#(lf)#(tab)#(tab)#(tab),CASE #(lf)#(tab)#(tab)#(tab)#(tab)WHEN (COD_ESPECIE = 'ZW' AND (DOCUMENTO_REFERENCIA like ('%ACO%') or ATRIBUICAO like ('%ACO%') OR DESCRICAO_DOCUMENTO LIKE ('%ACO%'))) THEN 'AJ' #(lf)#(tab)#(tab)#(tab)#(tab)WHEN DEBITO_CREDITO = 'H' AND SITUACAO_PAGAMENTO = 'NORMAL' THEN 'A1'#(lf)#(tab)#(tab)#(tab)#(tab)ELSE COD_ESPECIE END#(lf)#(tab)#(tab)#(tab),CASE #(lf)#(tab)#(tab)#(tab)#(tab)WHEN YEAR(DT_EMISSAO) >= 2060 OR YEAR(DT_EMISSAO) <= 1990 THEN DT_TRANSACAO #(lf)#(tab)#(tab)#(tab)#(tab)WHEN DT_TRANSACAO > GETDATE() THEN DT_EMISSAO #(lf)#(tab)#(tab)#(tab)#(tab)ELSE DT_TRANSACAO END#(lf)#(tab)#(tab)#(tab),CASE WHEN YEAR(DT_VENCIMENTO) >= 2060 OR YEAR(DT_VENCIMENTO) <= 1990 THEN DT_TRANSACAO ELSE DT_VENCIMENTO END)#(lf),#(lf)/* ===== TIPO BAIXA ===== */#(lf)TIPO_BAIXA AS (#(lf)SELECT#(lf)#(tab)A.*#(lf)FROM (#(lf)SELECT DISTINCT#(lf)#(tab)NUMERO_TITULO#(lf)#(tab),CASE #(lf)#(tab)#(tab)WHEN CONTA_CONTR = '0610110005' AND COD_ESPECIE NOT IN ('Z2','ZQ') THEN 'Perda'#(lf)#(tab)#(tab)WHEN (COD_ESPECIE = 'AJ' AND TIPO_TRANSACAO = '01 - Fatura' OR (COD_ESPECIE = 'ZW' AND TIPO_TRANSACAO = '01 - Fatura' AND (DESCRICAO_DOCUMENTO LIKE ('ACO%') OR ATRIBUICAO LIKE ('ACO%')))) THEN 'Acordo'#(lf)#(tab)#(tab)WHEN COD_ESPECIE IN ('Z2','ZQ') AND TIPO_TRANSACAO = '01 - Fatura' THEN 'Execucao'#(lf)#(tab)#(tab)WHEN COD_ESPECIE = 'ZW' AND TIPO_TRANSACAO = '01 - Fatura' AND (DESCRICAO_DOCUMENTO NOT LIKE ('ACO%') OR ATRIBUICAO NOT LIKE ('ACO%')) THEN 'Renegociacao'#(lf)#(tab)#(tab)END AS TIPO_BAIXA#(lf)from FATO_TITULOS A #(lf)WHERE TIPO_TITULOS = 'TITULOS A RECEBER'  #(lf)AND HOUVE_ESTORNO = 'NÃO'#(lf)AND COD_EMPRESA = '1000'#(lf)UNION -- union#(lf)SELECT DISTINCT#(lf)#(tab)NUMERO_TITULO#(lf)#(tab),CASE #(lf)#(tab)#(tab)WHEN CONTA_CONTR = '0610110005' AND COD_ESPECIE NOT IN ('Z2','ZQ') THEN 'Perda'#(lf)#(tab)#(tab)WHEN (COD_ESPECIE = 'AJ' AND TIPO_TRANSACAO = '01 - Fatura' OR (COD_ESPECIE = 'ZW' AND TIPO_TRANSACAO = '01 - Fatura' AND (DESCRICAO_DOCUMENTO LIKE ('ACO%') OR ATRIBUICAO LIKE ('ACO%')))) THEN 'Acordo'#(lf)#(tab)#(tab)WHEN COD_ESPECIE IN ('Z2','ZQ') AND TIPO_TRANSACAO = '01 - Fatura' THEN 'Execucao'#(lf)#(tab)#(tab)WHEN COD_ESPECIE = 'ZW' AND TIPO_TRANSACAO = '01 - Fatura' AND (DESCRICAO_DOCUMENTO NOT LIKE ('ACO%') OR ATRIBUICAO NOT LIKE ('ACO%')) THEN 'Renegociacao'#(lf)#(tab)#(tab)END AS TIPO_BAIXA#(lf)from FATO_TITULOS_HISTORICO A#(lf)WHERE HOUVE_ESTORNO = 'NÃO'#(lf)AND COD_EMPRESA = '1000') A#(lf)WHERE TIPO_BAIXA IS NOT NULL)#(lf)SELECT DISTINCT#(lf)#(tab)A.*#(lf)#(tab),B.TIPO_BAIXA#(lf)FROM MAIN A #(lf)LEFT JOIN TIPO_BAIXA B ON A.NUMERO_TITULO_VINCULADO = B.NUMERO_TITULO#(lf)WHERE COD_ESPECIE NOT IN ('II','IH','IQ','IJ','v1','v2','v3','v4','v5','v6','v7','v8','V9','CW','C7','V0','CF','C3','Z4','TR','IN','AB','C8','ZQ','Z2','Z1','Z0','DW','DG','CC','CP','IF','IL','rv','AJ')"]),
+				    #"Consultas Mescladas" = Table.NestedJoin(Fonte, {"COD_EMITENTE"}, d_emitente, {"id_emitente"}, "d_emitente", JoinKind.LeftOuter),
+				    #"d_emitente Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "d_emitente", {"CONSULTOR", "CANAL DE VENDA"}, {"CONSULTOR", "CANAL DE VENDA"})
+				in
+				    #"d_emitente Expandido"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

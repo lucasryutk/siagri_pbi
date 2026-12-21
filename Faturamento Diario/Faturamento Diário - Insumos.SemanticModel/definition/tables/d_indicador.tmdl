@@ -1,0 +1,38 @@
+table d_indicador
+	lineageTag: 140dacb5-64cf-414c-ab3e-a988cb9e0e40
+
+	column id_indicador
+		dataType: double
+		lineageTag: 979735e6-d2a7-4935-9deb-79e8e785d30c
+		summarizeBy: sum
+		sourceColumn: id_indicador
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nome_indicador
+		dataType: string
+		lineageTag: b6b090fe-7d3b-4808-9289-c72808f516cd
+		summarizeBy: none
+		sourceColumn: nome_indicador
+		sortByColumn: id_indicador
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_indicador-c72b53f1-6856-46b6-b80d-10fb37a11cba = m
+		mode: import
+		queryGroup: Factors
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("Rc5NCsIwEAXgqwwBQaEI/tvltB01kHRkktZF6Ak8hoseLBdzTBduvzfvMSmZnanMDeMg6KmPDOt3I25jpiqZvUZ+C40MEWFV6KD05GCjHTHP+cNFj6odhZZ1oMBJ4YXOUYTwQKGC599cAyx5xm65uyzF0TIItWQjFr7+2aPcyRetVXseOUDrrP5KwUzTFw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [id_indicador = _t, nome_indicador = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"id_indicador", type number}, {"nome_indicador", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,109 @@
+model Model
+	culture: pt-PT
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup DataBases
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Dimensions
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup SharePoint
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Factors
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup DataBases\DW
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup DataBases\CO
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup Dimensions\DW
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Dimensions\CO
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup DataBases\Despesas
+
+	annotation PBI_QueryGroupOrder = 2
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["FATO_FATURAMENTO","Descarte|Rec_PRD","d_filial","d_data","d_emitente","d_consultor","d_produtos","vw_fat_diario_pedidos","vw_fat_diario_vendas","d_safra","d_visao_fat","d_data_vcto","d_data_impl","d_tipo_doc","d_c_lucro_sap","d_conta_contabil_unificado","cost_center_filiais","f_orc_insumos_2018","vpm_customers","d_indicador","f_metas","d_descarte_sementes","d_cenario","cost_center_regionais","d_data_movto","dim_customers","d_dosagem","RE_base","RE_total_credito","RE_compra_insumos","MEDIDAS","d_troca","d_condicao_pagamento","f_nota_fiscal (servico)","f_royalties (franquias)","f_expenses_belag","d_accounts","d_segmento_aj_bu","f_expenses_budget","1501_d_cta_bu","1502_d_cnt_cst_bu","teste mercado rodado","f_Percepcao_Conecta","ITEM_PLANEJAMENTO","FATO_TITULOS","d_visao_liq","Tipo_Anailise","Algoritmo_Forecast","f_Meta_Consultor"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop"]
+
+ref table FATO_FATURAMENTO
+ref table d_filial
+ref table d_data
+ref table d_emitente
+ref table d_conta_contabil_unificado
+ref table d_consultor
+ref table d_produtos
+ref table vw_fat_diario_vendas
+ref table d_safra
+ref table d_visao_fat
+ref table vw_fat_diario_pedidos
+ref table d_data_vcto
+ref table d_data_impl
+ref table d_tipo_doc
+ref table d_c_lucro_sap
+ref table f_orc_insumos_2018
+ref table vpm_customers
+ref table d_indicador
+ref table f_metas
+ref table Descarte|Rec_PRD
+ref table d_descarte_sementes
+ref table d_cenario
+ref table cost_center_filiais
+ref table cost_center_regionais
+ref table d_data_movto
+ref table dim_customers
+ref table d_dosagem
+ref table MEDIDAS
+ref table 'DYNAMIC TABLE_APLICADO'
+ref table 'DYNAMIC TABLE_SALDO PEN'
+ref table d_troca
+ref table d_condicao_pagamento
+ref table 'f_nota_fiscal (servico)'
+ref table 'f_royalties (franquias)'
+ref table RE_base
+ref table RE_total_credito
+ref table RE_compra_insumos
+ref table f_expenses_belag
+ref table d_accounts
+ref table d_segmento_aj_bu
+ref table Dim_Quartil
+ref table 1501_d_cta_bu
+ref table 1502_d_cnt_cst_bu
+ref table 'teste mercado rodado'
+ref table f_Percepcao_Conecta
+ref table FATO_TITULOS
+ref table d_visao_liq
+ref table Tipo_Anailise
+ref table Algoritmo_Forecast
+
+ref role TOTAL
+ref role 'COST CENTER - FILIAIS'
+ref role 'COST CENTER - REGIONAIS'
+ref role 'TABELA FORNECEDOR'
+ref role 'TABELA ROYALTIES'
+
+ref cultureInfo pt-PT
+

@@ -1,0 +1,981 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "dbffda1b515a31f84d25",
+  "position": {
+    "x": 16.118518518518517,
+    "y": 839.11111111111109,
+    "z": 4000,
+    "height": 251.25925925925927,
+    "width": 1254.4,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RE_base"
+                    }
+                  },
+                  "Property": "nome_opcao"
+                }
+              },
+              "queryRef": "RE_base.nome_opcao",
+              "nativeQueryRef": "OPÇÃO",
+              "displayName": "OPÇÃO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RE_compra_insumos"
+                    }
+                  },
+                  "Property": "Priorização"
+                }
+              },
+              "queryRef": "RE_compra_insumos.Priorização",
+              "nativeQueryRef": "PRIORIZAÇÃO",
+              "displayName": "PRIORIZAÇÃO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_emitente"
+                    }
+                  },
+                  "Property": "CLIENTE MATRIZ"
+                }
+              },
+              "queryRef": "d_emitente.CLIENTE MATRIZ",
+              "nativeQueryRef": "CLIENTE MATRIZ"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_filial"
+                    }
+                  },
+                  "Property": "REGIONAL"
+                }
+              },
+              "queryRef": "d_filial.REGIONAL",
+              "nativeQueryRef": "REGIONAL"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_filial"
+                    }
+                  },
+                  "Property": "CANAL DE VENDA"
+                }
+              },
+              "queryRef": "d_filial.CANAL DE VENDA"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RE_base"
+                    }
+                  },
+                  "Property": "creation_date_time"
+                }
+              },
+              "queryRef": "RE_base.creation_date_time",
+              "nativeQueryRef": "DATA ASSINATURA",
+              "displayName": "DATA ASSINATURA"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RE_base"
+                    }
+                  },
+                  "Property": "completed_date_time"
+                }
+              },
+              "queryRef": "RE_base.completed_date_time",
+              "nativeQueryRef": "DATA \"COMPLETO\"",
+              "displayName": "DATA \"COMPLETO\""
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RE_base"
+                    }
+                  },
+                  "Property": "Fixed_Value General"
+                }
+              },
+              "queryRef": "RE_base.Fixed_Value General",
+              "nativeQueryRef": "R$ Iniciados",
+              "displayName": "R$ Iniciados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RE_base"
+                    }
+                  },
+                  "Property": "Fixed_Value Assigned"
+                }
+              },
+              "queryRef": "RE_base.Fixed_Value Assigned",
+              "nativeQueryRef": "R$ Assinados",
+              "displayName": "R$ Assinados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RE_base"
+                    }
+                  },
+                  "Property": "Fixed_Value Completed"
+                }
+              },
+              "queryRef": "RE_base.Fixed_Value Completed",
+              "nativeQueryRef": "R$ Completos",
+              "displayName": "R$ Completos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RE_base"
+                    }
+                  },
+                  "Property": "Fixed_Value General (nao apoiadores)"
+                }
+              },
+              "queryRef": "RE_base.Fixed_Value General (nao apoiadores)",
+              "nativeQueryRef": "R$ Não Apoiadores",
+              "displayName": "R$ Não Apoiadores"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RE_base"
+                    }
+                  },
+                  "Property": "Potencial_Faturamento_General"
+                }
+              },
+              "queryRef": "RE_base.Potencial_Faturamento_General",
+              "nativeQueryRef": "R$ Proj. Faturamento (Iniciados)",
+              "displayName": "R$ Proj. Faturamento (Iniciados)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RE_base"
+                    }
+                  },
+                  "Property": "Potencial_Faturamento_Assigned"
+                }
+              },
+              "queryRef": "RE_base.Potencial_Faturamento_Assigned",
+              "nativeQueryRef": "R$ Proj. Faturamento (Assinados)",
+              "displayName": "R$ Proj. Faturamento (Assinados)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RE_base"
+                    }
+                  },
+                  "Property": "Potencial_Faturamento_Completed"
+                }
+              },
+              "queryRef": "RE_base.Potencial_Faturamento_Completed",
+              "nativeQueryRef": "R$ Proj. Faturamento (Completos)",
+              "displayName": "R$ Proj. Faturamento (Completos)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {}
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "d_vendedor.CONSULTOR"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#ffffff'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 7,
+                      "Percent": -0.5
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "180D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "f_orc_insumos_2018.RECEITA LÍQUIDA ORÇADO"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_indicador.DESVIO_WS"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106.37848091120799D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_filial.CANAL DE VENDA"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "153D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_indicador.NUMBER_CUSTOMERS"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "121D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_indicador.WALLET SHARE META"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "132D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_indicador.NOVOS CLIENTES_CARD"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_visao_sld.Selected_Receita_Budget"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "186.24653325025994D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_emitente.CLIENTE MATRIZ"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "125.19922873246337D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_filial.REGIONAL"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "165.30232721830347D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "RE_base.nome_opcao"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "82.03772341515918D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "RE_base.Fixed_Value Assigned"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "81.22280284619254D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "RE_base.Fixed_Value Completed"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "78.75790101103172D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "RE_base.Fixed_Value General"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "71.37434657141165D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "RE_base.Fixed_Value General (nao apoiadores)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "79.54935946710113D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "RE_base.Potencial_Faturamento_General"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84.50652966928587D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "RE_base.Potencial_Faturamento_Assigned"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88.68552451447874D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "RE_base.Potencial_Faturamento_Completed"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "83.06274509803922D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "RE_compra_insumos.Priorização"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "82.27939629857269D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "RE_base.creation_date_time"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "81.50675053914651D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "RE_base.completed_date_time"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6E6E6'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "d_filial.CANAL DE VENDA"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'None'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 7,
+                      "Percent": -0.5
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ANALÍTICO'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "40D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ReportSection335a18b96387c4c91c39'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "dfcb3a5f7f3e3ef3e63b",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_emitente"
+              }
+            },
+            "Property": "CLIENTE MATRIZ"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "73b107cbd9256c7e108d",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_filial"
+              }
+            },
+            "Property": "REGIONAL"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "aa07f28a585c40d4964c",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "d_filial"
+              }
+            },
+            "Property": "CANAL DE VENDA"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b0ff80dcea1d431e5619",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "RE_base"
+              }
+            },
+            "Property": "nome_opcao"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "876ff0dc0808e336ce8a",
+        "ordinal": 4,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "RE_base"
+              }
+            },
+            "Property": "Fixed_Value General"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0f9c87f84efb76cfa94b",
+        "ordinal": 5,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "RE_base"
+              }
+            },
+            "Property": "Fixed_Value Assigned"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "32e633dc9401e7b6a0a4",
+        "ordinal": 6,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "RE_base"
+              }
+            },
+            "Property": "Fixed_Value Completed"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "fea575f3d224840fbf3f",
+        "ordinal": 7,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "RE_base"
+              }
+            },
+            "Property": "Fixed_Value General (nao apoiadores)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "33a6e9360009b8602902",
+        "ordinal": 8,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "RE_base"
+              }
+            },
+            "Property": "Potencial_Faturamento_General"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "80ba699020199e2e0b05",
+        "ordinal": 9,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "RE_base"
+              }
+            },
+            "Property": "Potencial_Faturamento_Assigned"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "46e5058547c4ce4de0d8",
+        "ordinal": 10,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "RE_base"
+              }
+            },
+            "Property": "Potencial_Faturamento_Completed"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "45d04bb760e22b3b0d10",
+        "ordinal": 11,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "RE_compra_insumos"
+              }
+            },
+            "Property": "Priorização"
+          }
+        },
+        "type": "Categorical"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

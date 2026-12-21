@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "313fffa908b307e37d96",
+  "position": {
+    "x": 248.0698967434472,
+    "y": 86,
+    "z": 3000,
+    "height": 631.7760127084988,
+    "width": 1025.71802340449,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "R. LÍQUIDA",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

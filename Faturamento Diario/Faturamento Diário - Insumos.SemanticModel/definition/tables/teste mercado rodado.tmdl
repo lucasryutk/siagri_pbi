@@ -1,0 +1,52 @@
+table 'teste mercado rodado'
+	lineageTag: ebf9eb72-df77-4b73-9014-579c40797ef9
+
+	column Name
+		dataType: string
+		lineageTag: eb395a71-43ff-4927-b68a-8db9136ff9f3
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 60be0af6-82e8-4c48-9144-d21c5f78e1d7
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kind
+		dataType: string
+		lineageTag: 5bd65822-5a7c-4b17-bed4-fcc357af007b
+		summarizeBy: none
+		sourceColumn: Kind
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hidden
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3ca16262-be4e-429c-b7de-6b553d61ec6e
+		summarizeBy: none
+		sourceColumn: Hidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'teste mercado rodado' = m
+		mode: import
+		queryGroup: SharePoint
+		source =
+				let
+				    Fonte = SharePoint.Files("https://belagricola.sharepoint.com/sites/controladoria/", [ApiVersion = 15]),
+				    #"Linhas Classificadas1" = Table.Sort(Fonte,{{"Date modified", Order.Descending}}),
+				    #"Percepção Mercado - Conecta xlsx_https://belagricola sharepoint com/sites/Controladoria/File Server/06 - DATABASE/BI - Faturamento Diário - Insumos/" = #"Linhas Classificadas1"{[Name="Percepção Mercado - Conecta.xlsx",#"Folder Path"="https://belagricola.sharepoint.com/sites/Controladoria/File Server/06 - DATABASE/BI - Faturamento Diário - Insumos/"]}[Content],
+				    #"Pasta de Trabalho Importada do Excel" = Excel.Workbook(#"Percepção Mercado - Conecta xlsx_https://belagricola sharepoint com/sites/Controladoria/File Server/06 - DATABASE/BI - Faturamento Diário - Insumos/")
+				in
+				    #"Pasta de Trabalho Importada do Excel"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

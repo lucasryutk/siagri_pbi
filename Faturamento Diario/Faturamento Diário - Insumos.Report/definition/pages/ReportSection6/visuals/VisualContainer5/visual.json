@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "VisualContainer5",
+  "position": {
+    "x": 575.80246913580254,
+    "y": 80,
+    "z": 4000,
+    "height": 48.395061728395063,
+    "width": 609.38271604938279,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "(DEMONSTRA O RESULTADO DAS VENDAS REALIZADAS (PRODUTOS ESCOADOS), BEM COMO O SALDO PENDENTE DE REALIZAÇÃO, DA RECEITA LÍQUIDA ATÉ A MARGEM BRUTA.)",
+                    "textStyle": {
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

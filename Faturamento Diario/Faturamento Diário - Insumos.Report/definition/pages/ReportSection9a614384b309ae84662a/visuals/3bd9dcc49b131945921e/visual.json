@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "3bd9dcc49b131945921e",
+  "position": {
+    "x": 2.1760916249105549,
+    "y": 331.8239765483861,
+    "z": 2000,
+    "height": 31.428571428571427,
+    "width": 102.85714285714285,
+    "tabOrder": 37000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Pend. Crédito",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "color": "#879092"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "parentGroupName": "7404ed15caea7b10bd0a"
+}

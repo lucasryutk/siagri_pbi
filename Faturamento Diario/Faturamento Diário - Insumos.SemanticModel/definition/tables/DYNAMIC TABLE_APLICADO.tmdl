@@ -1,0 +1,103 @@
+table 'DYNAMIC TABLE_APLICADO'
+	lineageTag: 6c61d4aa-ce9d-4fe7-876c-73d6e3c01914
+
+	column CATEGORIA_NV_II
+		lineageTag: 0fbdf9a5-ca07-4710-aab8-f847e81a25b7
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'ORDER II'
+
+		relatedColumnDetails
+			groupByColumn: ORIGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORIGEM
+		isHidden
+		lineageTag: eebdb9a7-84b1-41fc-8190-2757f07489a7
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'ORDER II'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ORDER II'
+		isHidden
+		formatString: 0
+		lineageTag: 3eed542e-38ee-4beb-97ab-ecced265dab3
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIA_NV_I
+		lineageTag: 591e0e08-b370-4428-81d0-4ae1641cdfd3
+		summarizeBy: none
+		sourceColumn: [Value4]
+		sortByColumn: 'ORDER I'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ORDER I'
+		formatString: 0
+		lineageTag: 647272bb-ef7a-4741-a2cf-c76422824ad0
+		summarizeBy: sum
+		sourceColumn: [Value5]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DYNAMIC TABLE_APLICADO' = calculated
+		mode: import
+		source =
+				{
+				    ("REGIONAL", NAMEOF(d_filial[regional_new]),                            001,"FILIAL",1),
+				    ("FILIAL AGRUPADA", NAMEOF(d_filial[filial_agrupada]),                  002,"FILIAL",1),
+				    ("CANAL VENDA", NAMEOF(d_filial[CANAL DE VENDA]),                       003,"FILIAL",1),
+				    ("COD CANAL VENDA", NAMEOF(d_filial[id_filial]),                        004,"FILIAL",1),
+				
+				    ("CLIENTE EMISSOR", NAMEOF(d_emitente[nome_emitente]),                  011,"CLIENTE",2),
+				    ("COD CLIENTE EMISSOR", NAMEOF(d_emitente[id_emitente]),                012,"CLIENTE",2),
+				    ("CLIENTE MATRIZ", NAMEOF(d_emitente[CLIENTE MATRIZ]),                  013,"CLIENTE",2),
+				    ("COD CLIENTE MATRIZ", NAMEOF(d_emitente[id_matriz]),                   014,"CLIENTE",2),
+				    ("PROPRIEDADE", NAMEOF(FATO_FATURAMENTO[DESCRICAO_PROPRIEDADE]),        015,"CLIENTE",2),
+				    ("COD PROPRIEDADE", NAMEOF(FATO_FATURAMENTO[COD_PROPRIEDADE]),          016,"CLIENTE",2),
+				
+				    ("CONSULTOR", NAMEOF(d_consultor[CONSULTOR]),                           021,"CONSULTOR",3),
+				    ("COD CONSULTOR", NAMEOF(d_consultor[id_vendedor]),                     022,"CONSULTOR",3),
+				
+				    ("SAFRA", NAMEOF(d_safra[id_safra_aj]),                                 031,"SAFRA",4),
+				
+				    ("DOC FATURAMENTO", NAMEOF(FATO_FATURAMENTO[DOC_FATURAMENTO]),          041,"DOCUMENTOS",5),
+				    ("CONTRATO", NAMEOF(FATO_FATURAMENTO[contrato]),                        042,"DOCUMENTOS",5),
+				    ("PEDIDO", NAMEOF(FATO_FATURAMENTO[ordem_venda]),                       043,"DOCUMENTOS",5),
+				    ("TIPO ORDEM", NAMEOF(d_tipo_doc[desc_doc]),                            044,"DOCUMENTOS",5),
+				    ("TIPO PEDIDO", NAMEOF(FATO_FATURAMENTO[istroca]),                      045,"DOCUMENTOS",5),
+				    ("NOTA FISCAL", NAMEOF(FATO_FATURAMENTO[NOTA FISCAL]),                  046,"DOCUMENTOS",5),
+				    ("CONDICAO PAGAMENTO", NAMEOF(d_condicao_pagamento[condicao_pagamento]),047,"DOCUMENTOS",5),
+				
+				    ("ANO FISCAL", NAMEOF(d_data[ANO FISCAL]),                              051,"DATA",6),
+				    ("ANO SAFRA", NAMEOF(d_data[ANO SAFRA]),                                052,"DATA",6),
+				    ("TRIMESTRE", NAMEOF(d_data[trimestre abv]),                            053,"DATA",6),
+				    ("MÊS", NAMEOF(d_data[MÊS]),                                            054,"DATA",6),
+				    ("PERÍODO", NAMEOF(d_data[PERÍODO]),                                    055,"DATA",6),
+				    ("DT VCTO", NAMEOF(d_data_vcto[VCTO]),                                  056,"DATA",6),
+				    ("DT EMISSAO", NAMEOF(FATO_FATURAMENTO[DT_EMISSAO]),                    057,"DATA",6),
+				
+				    ("MIX", NAMEOF(d_c_lucro_sap[nome_c_lucro]),                            061,"PRODUTO",7),
+				    ("CENTRO LUCRO", NAMEOF(d_c_lucro_sap[id_centro_lucro]),                062,"PRODUTO",7),
+				    ("SEGMENTO", NAMEOF(d_produtos[SEGMENTO_AJ]),                           063,"PRODUTO",7),
+				    ("PRODUTO", NAMEOF(d_produtos[PRODUTO]),                                064,"PRODUTO",7),
+				    ("COD PRODUTO", NAMEOF(d_produtos[CÓDIGO]),                             065,"PRODUTO",7),
+				    ("PRINCIPIO ATIVO", NAMEOF(d_produtos[PRINCIPIO ATIVO]),                066,"PRODUTO",7),
+				    ("UN", NAMEOF(d_produtos[un]),                                          067,"PRODUTO",7)
+				
+				}
+
+	annotation PBI_Id = 2d7a96f380e949b8951f4b871954c9b0
+

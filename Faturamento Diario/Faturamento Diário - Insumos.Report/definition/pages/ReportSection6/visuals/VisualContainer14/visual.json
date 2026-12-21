@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "VisualContainer14",
+  "position": {
+    "x": 184.78195488721803,
+    "y": 684.27067669172936,
+    "z": 7000,
+    "height": 55.819548872180448,
+    "width": 912.36090225563908,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "(DEMONSTRA O RESULTADO DAS VENDAS (PEDIDOS EMITIDOS) DO BELA$AFRA - FOTOGRAFIA DOS QUATRO DIAS DO EVENTO, DESCONSIDERADOS OS MOVIMENTOS DE CANCELAMENTOS DE VENDAS POSTERIORES).",
+                    "textStyle": {
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

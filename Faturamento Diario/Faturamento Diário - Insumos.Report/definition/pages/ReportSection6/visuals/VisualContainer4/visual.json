@@ -1,0 +1,208 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "VisualContainer4",
+  "position": {
+    "x": 15.80246913580247,
+    "y": 127.40740740740742,
+    "z": 1000,
+    "height": 311.11111111111114,
+    "width": 1169.3827160493827,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "INFORMAÇÕES GERAIS",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16px",
+                      "textDecoration": "underline"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "APLICADO:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16px"
+                    }
+                  },
+                  {
+                    "value": " Saldos referentes a notas fiscais de saída produtos escoados, diminuídos das devoluções de vendas.",
+                    "textStyle": {
+                      "fontSize": "16px"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "PENDENTE:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16px"
+                    }
+                  },
+                  {
+                    "value": " Saldos referentes a produtos constantes em pedidos de venda aprovados, porém ainda não escoados.",
+                    "textStyle": {
+                      "fontSize": "16px"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "TOTAL:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16px"
+                    }
+                  },
+                  {
+                    "value": " APLICADO + PENDENTE.",
+                    "textStyle": {
+                      "fontSize": "16px"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "DATA REFERÊNCIA:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16px"
+                    }
+                  },
+                  {
+                    "value": " Vendas - Data de emissão da NF.",
+                    "textStyle": {
+                      "fontSize": "16px"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\t\t\t\t\t\t\t   Devoluções - Data de transação (lançamento) da NF no sistema.",
+                    "textStyle": {
+                      "fontSize": "16px"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "CUSTOS:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16px"
+                    }
+                  },
+                  {
+                    "value": " Vendas Diretas e Remessas de Pedidos emitidos até 02/10/2016 - Custo Médio Contábil (marcado no momento da emissão da nota de venda direta ou da remessa).",
+                    "textStyle": {
+                      "fontSize": "16px"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\t\t\t   Vendas Diretas e Remessas de Peddos emitidos a partir de 03/10/2016 - Custo Médio Gerencial (marcado no momento da emissão do pedido).",
+                    "textStyle": {
+                      "fontSize": "16px"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "NÍVEIS DE CONSULTA (",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16px"
+                    }
+                  },
+                  {
+                    "value": "'dril down'",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontStyle": "italic",
+                      "fontSize": "16px"
+                    }
+                  },
+                  {
+                    "value": "):",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16px"
+                    }
+                  },
+                  {
+                    "value": " FATURAMENTO : Regional - Canal de Venda - Safra - Mix - Consultor - Cliente Matriz - Produto - Pedido (apenas no Saldo Pendente)",
+                    "textStyle": {
+                      "fontSize": "16px"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\t\t\t\t\t\t\t\t\t\t\t\t\t   TABELAS ANALI´TICAS: Regional - Canal de Venda - Safra - Data - Mix - Consultor - Cliente Matriz - Produto - Referência - NF/Pedido",
+                    "textStyle": {
+                      "fontSize": "16px"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "ANO SAFRA: ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": "Referente ao período de julho a junho, sempre que utilizar esse filtro, limpe o filtro de Ano Fiscal antes de selecionar o Ano Safra.",
+                    "textStyle": {
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

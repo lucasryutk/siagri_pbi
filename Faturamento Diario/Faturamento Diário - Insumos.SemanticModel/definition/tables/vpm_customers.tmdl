@@ -1,0 +1,183 @@
+table vpm_customers
+	lineageTag: 51f5634e-6463-43ef-b155-332d8c275e8b
+
+	measure vpm_analitico =
+			IF (
+			    SUM ( vpm_customers[VPM TOTAL] )
+			        = BLANK (),
+			    0,
+			    SUM ( vpm_customers[VPM TOTAL] )
+			)
+		formatString: 0%;-0%;0%
+		lineageTag: 89ff4afc-dab6-4c8d-9b53-824adcf16a85
+
+		changedProperty = IsHidden
+
+	column REGIONAL
+		dataType: string
+		lineageTag: 44a346ae-1b5a-4383-a71e-1c8835ac620e
+		summarizeBy: none
+		sourceColumn: REGIONAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_filial
+		dataType: string
+		lineageTag: e92f818b-5e1a-4900-8cf8-f75ba677289f
+		summarizeBy: none
+		sourceColumn: id_filial
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL
+		dataType: string
+		lineageTag: 8784b602-0ea4-431a-ac9c-152d3ba3acda
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID EMITENTE'
+		dataType: string
+		lineageTag: d3fd3a5b-5962-4834-a36e-e7c405a5a015
+		summarizeBy: none
+		sourceColumn: ID EMITENTE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOME EMITENTE'
+		dataType: string
+		lineageTag: 3370d212-41b3-45e1-af7d-f7592114a05b
+		summarizeBy: none
+		sourceColumn: NOME EMITENTE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'VPM TOTAL'
+		dataType: double
+		formatString: #,0
+		lineageTag: 4e12d69a-0d17-4ae3-aa37-52c2095de911
+		summarizeBy: sum
+		sourceColumn: VPM TOTAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_CLIENTES
+		dataType: int64
+		formatString: 0.00
+		lineageTag: 4988bd4a-91b6-4a8d-bc2d-d75201aed3d8
+		summarizeBy: sum
+		sourceColumn: NUM_CLIENTES
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_MATRIZ
+		dataType: string
+		lineageTag: ad88dc0e-d488-4450-b126-7044ff0b8e1d
+		summarizeBy: none
+		sourceColumn: ID_MATRIZ
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOME MATRIZ'
+		dataType: string
+		lineageTag: 2122c372-e63c-4ac3-a8a7-34cd212f7f30
+		summarizeBy: none
+		sourceColumn: NOME MATRIZ
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_VENDEDOR
+		dataType: string
+		lineageTag: 8322d23c-8931-4d5f-93f6-c793edc216a1
+		summarizeBy: none
+		sourceColumn: ID_VENDEDOR
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cd163d42-18c1-4fef-a018-d86d08033c38
+		summarizeBy: none
+		sourceColumn: id_data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ÁREA
+		dataType: int64
+		formatString: #,0.0
+		lineageTag: 31b5eff5-f99d-40a0-a67f-c92c1757d9c9
+		summarizeBy: sum
+		sourceColumn: ÁREA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEGMENTAÇÃO
+		dataType: string
+		lineageTag: ef368e09-1d8e-40cd-a2da-3cec41419e67
+		summarizeBy: none
+		sourceColumn: SEGMENTAÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vpm_customers-28297b0c-e5f2-4492-8592-4ecf4781035d = m
+		mode: import
+		queryGroup: SharePoint
+		source =
+				let
+				    Fonte = SharePoint.Files("https://belagricola.sharepoint.com/sites/Controladoria", [ApiVersion = 15]),
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each [Name] = "VPM - Customers.xlsx"),
+				    #"VPM - Customers xlsx_https://belagricola sharepoint com/sites/Controladoria/File Server/06 - DATABASE/BI - Faturamento Diário - Insumos/" = #"Linhas Filtradas"{[Name="VPM - Customers.xlsx",#"Folder Path"="https://belagricola.sharepoint.com/sites/Controladoria/File Server/06 - DATABASE/BI - Faturamento Diário - Insumos/"]}[Content],
+				    #"Excel Importado" = Excel.Workbook(#"VPM - Customers xlsx_https://belagricola sharepoint com/sites/Controladoria/File Server/06 - DATABASE/BI - Faturamento Diário - Insumos/"),
+				    #"VPM - Consolidado_Sheet" = #"Excel Importado"{[Item="VPM - Consolidado",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"VPM - Consolidado_Sheet", [PromoteAllScalars=true]),
+				    #"Cabeçalhos Promovidos1" = Table.PromoteHeaders(#"Cabeçalhos Promovidos", [PromoteAllScalars=true]),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos1",{{"ÁREA", Int64.Type}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Tipo Alterado2",{{"ID EMITENTE", type text}, {"VPM TOTAL", type number}, {"ID_VENDEDOR", type text}, {"NUM_CLIENTES", type number}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Tipo Alterado", {"ID EMITENTE"}, d_emitente, {"id_emitente"}, "d_emitente", JoinKind.LeftOuter),
+				    #"d_emitente Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "d_emitente", {"id_vendedor"}, {"d_emitente.id_vendedor"}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"d_emitente Expandido",{"REGIONAL", "id_filial", "FILIAL", "ID EMITENTE", "NOME EMITENTE", "ID_MATRIZ", "NOME MATRIZ", "ID_VENDEDOR", "d_emitente.id_vendedor", "CONSULTOR", "ID PLAN.", "NOME MATRIZ PLANEJAMENTO", "SEGMENTAÇÃO", "VPM TOTAL", "NUM_CLIENTES", "ÁREA"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Colunas Reordenadas",{"ID_VENDEDOR", "CONSULTOR"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"d_emitente.id_vendedor", "ID_VENDEDOR"}}),
+				    #"Colunas Reordenadas1" = Table.ReorderColumns(#"Colunas Renomeadas",{"REGIONAL", "id_filial", "FILIAL", "ID EMITENTE", "NOME EMITENTE", "ID PLAN.", "NOME MATRIZ PLANEJAMENTO", "ID_MATRIZ", "NOME MATRIZ", "ID_VENDEDOR", "SEGMENTAÇÃO", "VPM TOTAL", "NUM_CLIENTES", "ÁREA"}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Colunas Reordenadas1",{"ID_MATRIZ", "NOME MATRIZ"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Colunas Removidas1",{{"ID PLAN.", "ID_MATRIZ"}, {"NOME MATRIZ PLANEJAMENTO", "NOME MATRIZ"}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Renomeadas1",{{"id_data", type date}})
+				in
+				    #"Tipo Alterado1"
+
+	changedProperty = IsHidden
+
+	annotation PBI_QueryRelationships = {"columnCount":21,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/vpm_customers/Tipo Alterado.{REGIONAL,0}","Section1/vpm_customers/VPM - Customers_Sheet.{Column2,1}","Section1/vpm_customers/Tipo Alterado.{FILIAL,2}","Section1/vpm_customers/Tipo Alterado.{ID EMITENTE,3}","Section1/vpm_customers/Tipo Alterado.{NOME EMITENTE,4}","Section1/vpm_customers/Tipo Alterado.{ID_MATRIZ,5}","Section1/vpm_customers/Tipo Alterado.{NOME MATRIZ,6}","Section1/vpm_customers/VPM - Customers_Sheet.{Column8,7}","Section1/vpm_customers/Tipo Alterado.{CONSULTOR,8}","Section1/vpm_customers/Tipo Alterado.{ÁREA SOJA,9}","Section1/vpm_customers/Tipo Alterado.{VPM SOJA,10}","Section1/vpm_customers/Tipo Alterado.{ÁREA MILHO,11}","Section1/vpm_customers/Tipo Alterado.{VPM MILHO,12}","Section1/vpm_customers/Tipo Alterado.{ÁREA SAFRINHA,13}","Section1/vpm_customers/Tipo Alterado.{VPM SAFRINHA,14}","Section1/vpm_customers/Tipo Alterado.{ÁREA TRIGO,15}","Section1/vpm_customers/Tipo Alterado.{VPM TRIGO,16}","Section1/vpm_customers/Tipo Alterado.{ÁREA FEIJÃO,17}","Section1/vpm_customers/Tipo Alterado.{VPM FEIJÃO,18}","Section1/vpm_customers/Tipo Alterado.{VPM TOTAL,19}","Section1/vpm_customers/Tipo Alterado.{ÁREA TOTAL,20}"],"ColumnCount":21,"KeyColumnNames":[],"ColumnIdentities":["Section1/vpm_customers/Tipo Alterado.{REGIONAL,0}","Section1/vpm_customers/VPM - Customers_Sheet.{Column2,1}","Section1/vpm_customers/Tipo Alterado.{FILIAL,2}","Section1/vpm_customers/Tipo Alterado.{ID EMITENTE,3}","Section1/vpm_customers/Tipo Alterado.{NOME EMITENTE,4}","Section1/vpm_customers/Tipo Alterado.{ID_MATRIZ,5}","Section1/vpm_customers/Tipo Alterado.{NOME MATRIZ,6}","Section1/vpm_customers/VPM - Customers_Sheet.{Column8,7}","Section1/vpm_customers/Tipo Alterado.{CONSULTOR,8}","Section1/vpm_customers/Tipo Alterado.{ÁREA SOJA,9}","Section1/vpm_customers/Tipo Alterado.{VPM SOJA,10}","Section1/vpm_customers/Tipo Alterado.{ÁREA MILHO,11}","Section1/vpm_customers/Tipo Alterado.{VPM MILHO,12}","Section1/vpm_customers/Tipo Alterado.{ÁREA SAFRINHA,13}","Section1/vpm_customers/Tipo Alterado.{VPM SAFRINHA,14}","Section1/vpm_customers/Tipo Alterado.{ÁREA TRIGO,15}","Section1/vpm_customers/Tipo Alterado.{VPM TRIGO,16}","Section1/vpm_customers/Tipo Alterado.{ÁREA FEIJÃO,17}","Section1/vpm_customers/Tipo Alterado.{VPM FEIJÃO,18}","Section1/vpm_customers/Tipo Alterado.{VPM TOTAL,19}","Section1/vpm_customers/Tipo Alterado.{ÁREA TOTAL,20}"],"RelationshipInfo":[]}
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

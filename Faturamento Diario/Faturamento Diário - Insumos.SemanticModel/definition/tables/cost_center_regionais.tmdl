@@ -1,0 +1,140 @@
+table cost_center_regionais
+	lineageTag: 2c5ad6f2-f071-4d87-a0e6-d963034f7ad3
+
+	column chave_permissao
+		dataType: int64
+		formatString: 0
+		lineageTag: 9affb638-58c7-4c9d-a034-3fc5f3869cc6
+		summarizeBy: none
+		sourceColumn: chave_permissao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_mail
+		dataType: string
+		lineageTag: 605d78cd-18a0-467b-b950-e04073be0152
+		summarizeBy: none
+		sourceColumn: user_mail
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_chave_permissao
+		dataType: string
+		lineageTag: a4938b1e-8dae-4b08-ba45-79129cd0462e
+		summarizeBy: none
+		sourceColumn: nome_chave_permissao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_divisao
+		dataType: string
+		lineageTag: b1e1daf0-e083-4424-a423-55fe20de8a41
+		summarizeBy: none
+		sourceColumn: id_divisao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_filial_sap
+		dataType: string
+		lineageTag: 85a72a2e-a341-4aa8-acd2-b06c7454f8bb
+		summarizeBy: none
+		sourceColumn: nome_filial_sap
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_regional_sap
+		dataType: string
+		lineageTag: fa107c79-eec0-46ae-8e06-a9e31e2e790d
+		summarizeBy: none
+		sourceColumn: nome_regional_sap
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cargo_colaborador
+		dataType: string
+		lineageTag: 9879c814-72cd-4b06-b48a-aa46bc53d181
+		summarizeBy: none
+		sourceColumn: cargo_colaborador
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_colaborador
+		dataType: string
+		lineageTag: a68d69ed-54df-41cd-9f35-9f77eb5c0f36
+		summarizeBy: none
+		sourceColumn: nome_colaborador
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_inicio
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 53bda334-a867-4513-8bf9-7ee2d8c409ec
+		summarizeBy: none
+		sourceColumn: dt_inicio
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_acesso
+		dataType: string
+		lineageTag: 3809edd9-85ce-4af9-91b1-751c7c07f8d8
+		summarizeBy: none
+		sourceColumn: tipo_acesso
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_painel_bi
+		dataType: string
+		lineageTag: 294c8e52-beb2-4f86-b604-179c03dd120c
+		summarizeBy: none
+		sourceColumn: nome_painel_bi
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column filial_polo
+		dataType: string
+		lineageTag: a893fef1-72f7-47c1-b287-9996d335a9c5
+		summarizeBy: none
+		sourceColumn: filial_polo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cost_center_regionais-abbdef2e-0992-453c-9380-cca838060ce7 = m
+		mode: import
+		queryGroup: Dimensions\CO
+		source =
+				let
+				    Fonte = Sql.Database("sqlbicc", "Controladoria"),
+				    dbo_cost_center_permissions = Fonte{[Schema="dbo",Item="cost_center_permissions"]}[Data],
+				    #"Linhas Filtradas" = Table.SelectRows(dbo_cost_center_permissions, each ([nome_painel_bi] = "FAT DIARIO - INSUMOS") and ([tipo_acesso] = "REGIONAL")),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Linhas Filtradas",{{"chave_permissao", Int64.Type}}),
+				    #"Erros Removidos" = Table.RemoveRowsWithErrors(#"Tipo Alterado")
+				in
+				    #"Erros Removidos"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

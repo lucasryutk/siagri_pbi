@@ -1,0 +1,853 @@
+table d_emitente
+	lineageTag: 84f9e91f-6e20-45bb-a4b2-62a573f0cc20
+
+	column id_emitente
+		dataType: string
+		lineageTag: 230ce862-3d4c-4d13-9342-7bd35df3542d
+		summarizeBy: none
+		sourceColumn: id_emitente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_emit_abrev
+		dataType: string
+		lineageTag: 59c067b6-ca9a-43c2-88fc-7a825655fd02
+		summarizeBy: none
+		sourceColumn: nome_emit_abrev
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_emitente
+		dataType: string
+		lineageTag: 1fa65aee-4aa1-4129-9c8b-53722670bfe5
+		summarizeBy: none
+		sourceColumn: nome_emitente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_grupo_cliente
+		dataType: string
+		lineageTag: f6fbb683-3cf3-45c7-b269-3b82994c5dae
+		summarizeBy: none
+		sourceColumn: id_grupo_cliente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_cliente
+		dataType: string
+		lineageTag: d791d434-1651-4e5d-bafa-62bd964638aa
+		summarizeBy: none
+		sourceColumn: grupo_cliente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column matriz
+		dataType: string
+		lineageTag: e495121a-6564-4cdd-995e-d9b0c1a9a914
+		summarizeBy: none
+		sourceColumn: matriz
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_matriz
+		dataType: string
+		lineageTag: 3c5c1393-caf0-4f11-a640-ee5dd679f05b
+		summarizeBy: none
+		sourceColumn: id_matriz
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CLIENTE MATRIZ'
+		dataType: string
+		lineageTag: 37c3ac65-62fa-4304-8515-64d77d1a48ab
+		summarizeBy: none
+		sourceColumn: CLIENTE MATRIZ
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: bd56da43-077d-44bf-a760-7edd25915a6d
+		summarizeBy: none
+		sourceColumn: cidade
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: 0446c950-1870-4a34-8c26-87d34e78d640
+		summarizeBy: none
+		sourceColumn: uf
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating
+		dataType: string
+		lineageTag: 366399dc-64d4-4483-ad43-2931cf914793
+		summarizeBy: none
+		sourceColumn: rating
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_vendedor
+		dataType: string
+		lineageTag: 8074bd43-8811-49fb-89b1-33a58d4f01cc
+		summarizeBy: none
+		sourceColumn: id_vendedor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column canal_venda
+		dataType: string
+		lineageTag: 47ab9916-596a-422b-912b-21543a7e0d55
+		summarizeBy: none
+		sourceColumn: canal_venda
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_emit_san
+		dataType: string
+		lineageTag: e79267eb-2e9a-4990-9051-e38450aba03b
+		summarizeBy: none
+		sourceColumn: id_emit_san
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_emit_dts
+		dataType: string
+		lineageTag: 0c311c20-e8a3-43c8-9000-9669bf632c8e
+		summarizeBy: none
+		sourceColumn: id_emit_dts
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_fornecedor
+		dataType: string
+		lineageTag: d6a504c6-c0f3-4bc2-9833-eeb54a27227f
+		summarizeBy: none
+		sourceColumn: grupo_fornecedor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CGC
+		dataType: string
+		lineageTag: d25a4eea-41d3-448e-a081-5f05da29fc16
+		summarizeBy: none
+		sourceColumn: CGC
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_implantacao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fa611d8c-f9b2-49ea-81f3-40ede429db99
+		summarizeBy: none
+		sourceColumn: dt_implantacao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_fim
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: dfc45f56-4357-4867-aadf-1a9ee87fbc9f
+		summarizeBy: none
+		sourceColumn: dt_fim
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem
+		dataType: string
+		lineageTag: e1b65889-1c7d-4072-b3f2-e754be75aee6
+		summarizeBy: none
+		sourceColumn: origem
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor
+		dataType: string
+		lineageTag: dd08cbcc-07c6-4692-bcce-65a6b4462a86
+		summarizeBy: none
+		sourceColumn: vendor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Cliente Verão MB' =
+			VAR SF2122 =
+			    CALCULATE (
+			        [MB SF-26/27],
+			        d_descarte_sementes[DESCARTE SEMENTES] = "NÃO",
+			        ( d_c_lucro_sap[nome_c_lucro] = "ADUBO FOLIAR"
+			            || d_c_lucro_sap[nome_c_lucro] = "FERTILIZANTES"
+			            || d_c_lucro_sap[nome_c_lucro] = "F. ESPECIAIS"
+			            || d_c_lucro_sap[nome_c_lucro] = "DEFENSIVOS"
+			            || d_c_lucro_sap[nome_c_lucro] = "SEMENTES" ),
+			        ALLEXCEPT (
+			            d_emitente,
+			            d_emitente[id_matriz]
+			        )
+			    )
+			VAR SF2021 =
+			    CALCULATE (
+			        [MB SF-25/26],
+			        d_descarte_sementes[DESCARTE SEMENTES] = "NÃO",
+			        ( d_c_lucro_sap[nome_c_lucro] = "ADUBO FOLIAR"
+			            || d_c_lucro_sap[nome_c_lucro] = "FERTILIZANTES"
+			            || d_c_lucro_sap[nome_c_lucro] = "F. ESPECIAIS"
+			            || d_c_lucro_sap[nome_c_lucro] = "DEFENSIVOS"
+			            || d_c_lucro_sap[nome_c_lucro] = "SEMENTES" ),
+			        ALLEXCEPT (
+			            d_emitente,
+			            d_emitente[id_matriz]
+			        )
+			    )
+			RETURN
+			    IF (
+			        AND (
+			            SF2122 > 0,
+			            SF2021
+			                = BLANK ()
+			        ),
+			        "Nova Venda",
+			        IF (
+			            SF2122 > SF2021,
+			            "Aumento de Venda",
+			            IF (
+			                OR (
+			                    SF2122 = 0,
+			                    SF2122
+			                        = BLANK ()
+			                ),
+			                "Ainda não Comprou",
+			                IF (
+			                    SF2122 < SF2021,
+			                    "Redução de Venda",
+			                    IF (
+			                        SF2122 = SF2021,
+			                        "Mantido"
+			                    )
+			                )
+			            )
+			        )
+			    )
+		lineageTag: c3c204e1-ab8b-49fa-93b5-cae4cc31cde0
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Cliente Inverno MB' =
+			VAR SF2121 =
+			    CALCULATE (
+			        [MB SF-26/26],
+			        d_descarte_sementes[DESCARTE SEMENTES] = "NÃO",
+			        ( d_c_lucro_sap[nome_c_lucro] = "ADUBO FOLIAR"
+			            || d_c_lucro_sap[nome_c_lucro] = "FERTILIZANTES"
+			            || d_c_lucro_sap[nome_c_lucro] = "F. ESPECIAIS"
+			            || d_c_lucro_sap[nome_c_lucro] = "DEFENSIVOS"
+			            || d_c_lucro_sap[nome_c_lucro] = "SEMENTES" ),
+			        ALLEXCEPT (
+			            d_emitente,
+			            d_emitente[id_matriz]
+			        )
+			    )
+			VAR SF2020 =
+			    CALCULATE (
+			        [MB SF-25/25],
+			        d_descarte_sementes[DESCARTE SEMENTES] = "NÃO",
+			        ( d_c_lucro_sap[nome_c_lucro] = "ADUBO FOLIAR"
+			            || d_c_lucro_sap[nome_c_lucro] = "FERTILIZANTES"
+			            || d_c_lucro_sap[nome_c_lucro] = "F. ESPECIAIS"
+			            || d_c_lucro_sap[nome_c_lucro] = "DEFENSIVOS"
+			            || d_c_lucro_sap[nome_c_lucro] = "SEMENTES" ),
+			        ALLEXCEPT (
+			            d_emitente,
+			            d_emitente[id_matriz]
+			        )
+			    )
+			RETURN
+			    IF (
+			        AND (
+			            SF2121 > 0,
+			            SF2020
+			                = BLANK ()
+			        ),
+			        "Nova Venda",
+			        IF (
+			            SF2121 > SF2020,
+			            "Aumento de Venda",
+			            IF (
+			                OR (
+			                    SF2121 = 0,
+			                    SF2121
+			                        = BLANK ()
+			                ),
+			                "Ainda não Comprou",
+			                IF (
+			                    SF2121 < SF2020,
+			                    "Redução de Venda"
+			                )
+			            )
+			        )
+			    )
+		lineageTag: c41890af-8710-4493-81e7-0c871edba9d9
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Cliente Verão RL' =
+			VAR SF2122 =
+			    CALCULATE (
+			        [RL SF-26/27],
+			        d_descarte_sementes[DESCARTE SEMENTES] = "NÃO",
+			        ( d_c_lucro_sap[nome_c_lucro] = "ADUBO FOLIAR"
+			            || d_c_lucro_sap[nome_c_lucro] = "FERTILIZANTES"
+			            || d_c_lucro_sap[nome_c_lucro] = "F. ESPECIAIS"
+			            || d_c_lucro_sap[nome_c_lucro] = "DEFENSIVOS"
+			            || d_c_lucro_sap[nome_c_lucro] = "SEMENTES" ),
+			        ALLEXCEPT (
+			            d_emitente,
+			            d_emitente[id_matriz]
+			        )
+			    )
+			VAR SF2021 =
+			    CALCULATE (
+			        [RL SF-25/26],
+			        d_descarte_sementes[DESCARTE SEMENTES] = "NÃO",
+			        ( d_c_lucro_sap[nome_c_lucro] = "ADUBO FOLIAR"
+			            || d_c_lucro_sap[nome_c_lucro] = "FERTILIZANTES"
+			            || d_c_lucro_sap[nome_c_lucro] = "F. ESPECIAIS"
+			            || d_c_lucro_sap[nome_c_lucro] = "DEFENSIVOS"
+			            || d_c_lucro_sap[nome_c_lucro] = "SEMENTES" ),
+			        ALLEXCEPT (
+			            d_emitente,
+			            d_emitente[id_matriz]
+			        )
+			    )
+			RETURN
+			    IF (
+			        AND (
+			            SF2122 > 0,
+			            SF2021
+			                = BLANK ()
+			        ),
+			        "Nova Venda",
+			        IF (
+			            SF2122 > SF2021,
+			            "Aumento de Venda",
+			            IF (
+			                OR (
+			                    SF2122 = 0,
+			                    SF2122
+			                        = BLANK ()
+			                ),
+			                "Ainda não Comprou",
+			                IF (
+			                    SF2122 < SF2021,
+			                    "Redução de Venda",
+			                    IF (
+			                        SF2122 = SF2021,
+			                        "Mantido"
+			                    )
+			                )
+			            )
+			        )
+			    )
+		lineageTag: e89d0622-d192-4d8d-be6c-5659f029e113
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Cliente Inverno RL' =
+			VAR SF2121 =
+			    CALCULATE (
+			        [RL SF-26/26],
+			        d_descarte_sementes[DESCARTE SEMENTES] = "NÃO",
+			        ( d_c_lucro_sap[nome_c_lucro] = "ADUBO FOLIAR"
+			            || d_c_lucro_sap[nome_c_lucro] = "FERTILIZANTES"
+			            || d_c_lucro_sap[nome_c_lucro] = "F. ESPECIAIS"
+			            || d_c_lucro_sap[nome_c_lucro] = "DEFENSIVOS"
+			            || d_c_lucro_sap[nome_c_lucro] = "SEMENTES" ),
+			        ALLEXCEPT (
+			            d_emitente,
+			            d_emitente[id_matriz]
+			        )
+			    )
+			VAR SF2020 =
+			    CALCULATE (
+			        [RL SF-25/25],
+			        d_descarte_sementes[DESCARTE SEMENTES] = "NÃO",
+			        ( d_c_lucro_sap[nome_c_lucro] = "ADUBO FOLIAR"
+			            || d_c_lucro_sap[nome_c_lucro] = "FERTILIZANTES"
+			            || d_c_lucro_sap[nome_c_lucro] = "F. ESPECIAIS"
+			            || d_c_lucro_sap[nome_c_lucro] = "DEFENSIVOS"
+			            || d_c_lucro_sap[nome_c_lucro] = "SEMENTES" ),
+			        ALLEXCEPT (
+			            d_emitente,
+			            d_emitente[id_matriz]
+			        )
+			    )
+			RETURN
+			    IF (
+			        AND (
+			            SF2121 > 0,
+			            SF2020
+			                = BLANK ()
+			        ),
+			        "Nova Venda",
+			        IF (
+			            SF2121 > SF2020,
+			            "Aumento de Venda",
+			            IF (
+			                OR (
+			                    SF2121 = 0,
+			                    SF2121
+			                        = BLANK ()
+			                ),
+			                "Ainda não Comprou",
+			                IF (
+			                    SF2121 < SF2020,
+			                    "Redução de Venda",
+			                    IF (
+			                        SF2121 = SF2020,
+			                        "Mantido"
+			                    )
+			                )
+			            )
+			        )
+			    )
+		lineageTag: 4cd21475-1875-447e-97f3-33e837a4628f
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Cliente Verão QTDE' =
+			VAR SF2223 =
+			    CALCULATE (
+			        [QTDE SF-26/27],
+			        d_descarte_sementes[DESCARTE SEMENTES] = "NÃO",
+			        ( d_c_lucro_sap[nome_c_lucro] = "ADUBO FOLIAR"
+			            || d_c_lucro_sap[nome_c_lucro] = "FERTILIZANTES"
+			            || d_c_lucro_sap[nome_c_lucro] = "F. ESPECIAIS"
+			            || d_c_lucro_sap[nome_c_lucro] = "DEFENSIVOS"
+			            || d_c_lucro_sap[nome_c_lucro] = "SEMENTES" ),
+			        ALLEXCEPT (
+			            d_emitente,
+			            d_emitente[id_matriz]
+			        )
+			    )
+			VAR SF2122 =
+			    CALCULATE (
+			        [QTDE SF-25/26],
+			        d_descarte_sementes[DESCARTE SEMENTES] = "NÃO",
+			        ( d_c_lucro_sap[nome_c_lucro] = "ADUBO FOLIAR"
+			            || d_c_lucro_sap[nome_c_lucro] = "FERTILIZANTES"
+			            || d_c_lucro_sap[nome_c_lucro] = "F. ESPECIAIS"
+			            || d_c_lucro_sap[nome_c_lucro] = "DEFENSIVOS"
+			            || d_c_lucro_sap[nome_c_lucro] = "SEMENTES" ),
+			        ALLEXCEPT (
+			            d_emitente,
+			            d_emitente[id_matriz]
+			        )
+			    )
+			RETURN
+			    IF (
+			        AND (
+			            SF2223 > 0,
+			            SF2122
+			                = BLANK ()
+			        ),
+			        "Nova Venda",
+			        IF (
+			            SF2223 > SF2122,
+			            "Aumento de Venda",
+			            IF (
+			                OR (
+			                    SF2223 = 0,
+			                    SF2223
+			                        = BLANK ()
+			                ),
+			                "Ainda não Comprou",
+			                IF (
+			                    SF2223 < SF2122,
+			                    "Redução de Venda",
+			                    IF (
+			                        SF2122 = SF2223,
+			                        "Mantido"
+			                    )
+			                )
+			            )
+			        )
+			    )
+		lineageTag: fe3ee0b5-e0ed-41da-a55a-dc35e3e5d4db
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Cliente Inverno QTDE' =
+			VAR SF2222 =
+			    CALCULATE (
+			        [QTDE SF-26/26],
+			        d_descarte_sementes[DESCARTE SEMENTES] = "NÃO",
+			        ( d_c_lucro_sap[nome_c_lucro] = "ADUBO FOLIAR"
+			            || d_c_lucro_sap[nome_c_lucro] = "FERTILIZANTES"
+			            || d_c_lucro_sap[nome_c_lucro] = "F. ESPECIAIS"
+			            || d_c_lucro_sap[nome_c_lucro] = "DEFENSIVOS"
+			            || d_c_lucro_sap[nome_c_lucro] = "SEMENTES" ),
+			        ALLEXCEPT (
+			            d_emitente,
+			            d_emitente[id_matriz]
+			        )
+			    )
+			VAR SF2121 =
+			    CALCULATE (
+			        [QTDE SF-25/25],
+			        d_descarte_sementes[DESCARTE SEMENTES] = "NÃO",
+			        ( d_c_lucro_sap[nome_c_lucro] = "ADUBO FOLIAR"
+			            || d_c_lucro_sap[nome_c_lucro] = "FERTILIZANTES"
+			            || d_c_lucro_sap[nome_c_lucro] = "F. ESPECIAIS"
+			            || d_c_lucro_sap[nome_c_lucro] = "DEFENSIVOS"
+			            || d_c_lucro_sap[nome_c_lucro] = "SEMENTES" ),
+			        ALLEXCEPT (
+			            d_emitente,
+			            d_emitente[id_matriz]
+			        )
+			    )
+			RETURN
+			    IF (
+			        AND (
+			            SF2222 > 0,
+			            SF2121
+			                = BLANK ()
+			        ),
+			        "Nova Venda",
+			        IF (
+			            SF2222 > SF2121,
+			            "Aumento de Venda",
+			            IF (
+			                OR (
+			                    SF2222 = 0,
+			                    SF2222
+			                        = BLANK ()
+			                ),
+			                "Ainda não Comprou",
+			                IF (
+			                    SF2222 < SF2121,
+			                    "Redução de Venda",
+			                    IF (
+			                        SF2222 = SF2121,
+			                        "Mantido"
+			                    )
+			                )
+			            )
+			        )
+			    )
+		lineageTag: 3dc593f1-1652-44a2-922e-029bf9d2e709
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_MATRIZ_PLAN
+		dataType: string
+		lineageTag: a18984f6-4941-4abc-81d6-4ed460e1cf76
+		summarizeBy: none
+		sourceColumn: ID_MATRIZ_PLAN
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOME_MATRIZ_PLAN
+		dataType: string
+		lineageTag: a92f5176-19bb-4489-97e7-93f0ca84db2b
+		summarizeBy: none
+		sourceColumn: NOME_MATRIZ_PLAN
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_IMP_MATRIZ =
+			VAR NOME = d_emitente[id_matriz]
+			RETURN
+			    MINX (
+			        FILTER (
+			            d_emitente,
+			            d_emitente[id_matriz] = NOME
+			        ),
+			        d_emitente[dt_implantacao]
+			    )
+		formatString: General Date
+		lineageTag: 74b33b36-4d85-4192-9b86-6dccd4e3ce40
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Cliente Verão A.TRAT' =
+			
+			VAR SF2223 =
+			    CALCULATE (
+			        [AREA TRAT SF-26/27],
+			        d_descarte_sementes[DESCARTE SEMENTES] = "NÃO",
+			        ( d_c_lucro_sap[nome_c_lucro] = "ADUBO FOLIAR"
+			            || d_c_lucro_sap[nome_c_lucro] = "FERTILIZANTES"
+			            || d_c_lucro_sap[nome_c_lucro] = "F. ESPECIAIS"
+			            || d_c_lucro_sap[nome_c_lucro] = "DEFENSIVOS"
+			            || d_c_lucro_sap[nome_c_lucro] = "SEMENTES" ),
+			        ALLEXCEPT (
+			            d_emitente,
+			            d_emitente[id_matriz]
+			        )
+			    )
+			VAR SF2122 =
+			    CALCULATE (
+			        [AREA TRAT SF-25/26],
+			        d_descarte_sementes[DESCARTE SEMENTES] = "NÃO",
+			        ( d_c_lucro_sap[nome_c_lucro] = "ADUBO FOLIAR"
+			            || d_c_lucro_sap[nome_c_lucro] = "FERTILIZANTES"
+			            || d_c_lucro_sap[nome_c_lucro] = "F. ESPECIAIS"
+			            || d_c_lucro_sap[nome_c_lucro] = "DEFENSIVOS"
+			            || d_c_lucro_sap[nome_c_lucro] = "SEMENTES" ),
+			        ALLEXCEPT (
+			            d_emitente,
+			            d_emitente[id_matriz]
+			        )
+			    )
+			RETURN
+			    IF (
+			        AND (
+			            SF2223 > 0,
+			            SF2122
+			                = BLANK ()
+			        ),
+			        "Nova Venda",
+			        IF (
+			            SF2223 > SF2122,
+			            "Aumento de Venda",
+			            IF (
+			                OR (
+			                    SF2223 = 0,
+			                    SF2223
+			                        = BLANK ()
+			                ),
+			                "Ainda não Comprou",
+			                IF (
+			                    SF2223 < SF2122,
+			                    "Redução de Venda",
+			                    IF (
+			                        SF2122 = SF2223,
+			                        "Mantido"
+			                    )
+			                )
+			            )
+			        )
+			    )
+		lineageTag: 3088b87c-52a9-48ec-8f32-348789d59573
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Cliente Inverno A.TRAT' =
+			
+			
+			VAR SF2222 =
+			    CALCULATE (
+			        [AREA TRAT SF-26/26],
+			        d_descarte_sementes[DESCARTE SEMENTES] = "NÃO",
+			        ( d_c_lucro_sap[nome_c_lucro] = "ADUBO FOLIAR"
+			            || d_c_lucro_sap[nome_c_lucro] = "FERTILIZANTES"
+			            || d_c_lucro_sap[nome_c_lucro] = "F. ESPECIAIS"
+			            || d_c_lucro_sap[nome_c_lucro] = "DEFENSIVOS"
+			            || d_c_lucro_sap[nome_c_lucro] = "SEMENTES" ),
+			        ALLEXCEPT (
+			            d_emitente,
+			            d_emitente[id_matriz]
+			        )
+			    )
+			VAR SF2121 =
+			    CALCULATE (
+			        [AREA TRAT SF-25/25],
+			        d_descarte_sementes[DESCARTE SEMENTES] = "NÃO",
+			        ( d_c_lucro_sap[nome_c_lucro] = "ADUBO FOLIAR"
+			            || d_c_lucro_sap[nome_c_lucro] = "FERTILIZANTES"
+			            || d_c_lucro_sap[nome_c_lucro] = "F. ESPECIAIS"
+			            || d_c_lucro_sap[nome_c_lucro] = "DEFENSIVOS"
+			            || d_c_lucro_sap[nome_c_lucro] = "SEMENTES" ),
+			        ALLEXCEPT (
+			            d_emitente,
+			            d_emitente[id_matriz]
+			        )
+			    )
+			RETURN
+			    IF (
+			        AND (
+			            SF2222 > 0,
+			            SF2121
+			                = BLANK ()
+			        ),
+			        "Nova Venda",
+			        IF (
+			            SF2222 > SF2121,
+			            "Aumento de Venda",
+			            IF (
+			                OR (
+			                    SF2222 = 0,
+			                    SF2222
+			                        = BLANK ()
+			                ),
+			                "Ainda não Comprou",
+			                IF (
+			                    SF2222 < SF2121,
+			                    "Redução de Venda",
+			                    IF (
+			                        SF2222 = SF2121,
+			                        "Mantido"
+			                    )
+			                )
+			            )
+			        )
+			    )
+		lineageTag: 835100a2-1812-42c5-af2c-3c296a70f393
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column matriz_re = ISBLANK(LOOKUPVALUE(RE_base[cliente_matriz],RE_base[id_emitente],d_emitente[id_matriz]))
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c8cafd9b-fa3f-4fea-8800-3751e50e86f7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'APOIADOR RE' =
+			
+			var assinado = CALCULATE(sum(RE_base[total_value]),RE_base[file_type]="SUPPORTING_CREDITOR",RE_base[apoiador]=TRUE(),RE_base[nivel]=1)
+			var assinado_II = CALCULATE(SUMX(RE_base,CALCULATE(sum(RE_base[total_value]),RE_base[file_type]="SUPPORTING_CREDITOR",RE_base[apoiador]=TRUE(),RE_base[nivel]=1)),ALLEXCEPT(d_emitente,d_emitente[id_matriz]))
+			
+			return
+			
+			IF(d_emitente[CLIENTE RE] = BLANK(), "FORA",
+			IF(assinado_II > 0,"SIM"
+			,"NÃO"
+			))
+		lineageTag: 9553e811-4722-4ed4-addb-4c75c69d5dde
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CLIENTE RE' =
+			CALCULATE(
+			    FIRSTNONBLANK(RE_total_credito[COD_MATRIZ], 1),
+			    FILTER(RE_total_credito, RE_total_credito[COD_MATRIZ] = d_emitente[id_matriz])
+			)
+		lineageTag: d10843a2-d06c-4e10-8f16-31484964fefe
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONSULTOR
+		dataType: string
+		lineageTag: b537f8bd-8856-4342-a6bf-5ea5d4691bf1
+		summarizeBy: none
+		sourceColumn: CONSULTOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CANAL DE VENDA'
+		dataType: string
+		lineageTag: 8149fd7f-27b2-47f4-baf8-8a33377bfdfa
+		summarizeBy: none
+		sourceColumn: CANAL DE VENDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEGMENTAÇÃO
+		dataType: string
+		lineageTag: e8879404-8605-406d-98fd-e7fab4b9625d
+		summarizeBy: none
+		sourceColumn: SEGMENTAÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_emitente-8e8ffc4a-e519-4545-9745-990a78872037 = m
+		mode: import
+		queryGroup: Dimensions\DW
+		source =
+				let
+				    Origem = Sql.Database("SQLBICC", "Datawarehouse", [Query="WITH EMITENTE AS (#(lf)SELECT DISTINCT ID_EMITENTE,ID_EMITENTE_SAN, DT_FIM FROM DIM_EMITENTE #(lf)WHERE ORIGEM = 'DTS'#(lf)and ID_EMITENTE <>'40913'#(lf)#(tab) AND DT_FIM IS NULL #(lf)UNION #(lf)#(lf)SELECT ID_EMITENTE,ID_EMITENTE_SAN,MAX(DT_FIM) AS DT_FIM FROM DIM_EMITENTE #(lf)WHERE ORIGEM = 'DTS' AND DT_FIM IS NOT NULL#(lf) GROUP BY  ID_EMITENTE,ID_EMITENTE_SAN#(lf)#(lf)UNION#(lf)#(lf) SELECT DISTINCT ID_EMITENTE,ID_EMITENTE_SAN, DT_FIM FROM DIM_EMITENTE #(lf)WHERE ORIGEM = 'SAP' AND DT_FIM IS NULL #(lf)), #(lf)EMITENTE_ATUAL AS (SELECT ID_EMITENTE,NOME_EMITENTE FROM DIM_EMITENTE WHERE DT_FIM IS NULL AND ORIGEM = 'SAP')#(lf)#(lf)SELECT#(lf) DE.id_emitente#(lf),NOME_ABREVIADO_EMITENTE#(tab)#(tab)#(tab) AS nome_emit_abrev#(lf),CASE#(lf)#(tab)WHEN A.ID_EMITENTE = 'TN03' THEN 'BELAGRICOLA COMERCIO E REPRESENTACOES DE PRODUTOS'#(lf)#(tab)ELSE DE.nome_emitente END#(tab)#(tab) AS nome_emitente#(lf),COD_GRUPO_CLIENTE#(tab)#(tab)#(tab)#(tab)#(tab) AS id_grupo_cliente#(lf),grupo_cliente#(lf),NOME_MATRIZ_COMPLETO#(tab)#(tab)#(tab)#(tab) AS matriz#(lf),COD_MATRIZ#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab) AS id_matriz#(lf),CASE#(lf)#(tab)WHEN A.ID_EMITENTE = 'TN03' THEN 'BELAGRICOLA COMERCIO E REPRESENTACOES DE PRODUTOS'#(lf)#(tab)ELSE nome_matriz END#(tab)#(tab)#(tab) AS nome_matriz#(lf),CIDADE_EMITENTE#(tab)#(tab)#(tab)#(tab)#(tab) AS cidade#(lf),ESTADO_EMITENTE#(tab)#(tab)#(tab)#(tab)#(tab) AS uf#(lf),rating#(lf),COD_REPRESENTANTE#(tab)#(tab)#(tab)#(tab)#(tab) AS id_vendedor#(lf),COD_CANAL_VENDA#(tab)#(tab)#(tab)#(tab)#(tab) AS canal_venda#(lf),DE.ID_EMITENTE_SAN#(tab)#(tab)#(tab)#(tab)#(tab) AS id_emit_san#(lf),ID_EMITENTE_DATASUL#(tab)#(tab)#(tab)#(tab) AS id_emit_dts#(lf),COD_GRUPO_FORNECEDOR#(tab)#(tab)#(tab)#(tab) AS grupo_fornecedor#(lf),CGC#(lf),DATA_IMPLANTACAO_EMITENTE#(tab)#(tab)#(tab) AS dt_implantacao#(lf),DE.dt_fim#(lf),origem#(lf),a.ID_EMITENTE+' - '+b.NOME_EMITENTE AS vendor#(lf)#(lf)FROM EMITENTE A#(lf)LEFT JOIN EMITENTE_ATUAL B#(lf)#(tab)ON A.ID_EMITENTE_SAN = B.ID_EMITENTE#(lf)RIGHT JOIN DIM_EMITENTE DE#(lf)#(tab)ON A. id_emitente = DE.id_emitente#(lf)#(lf)WHERE DE.ORIGEM IN('DTS', 'SAP')"]),
+				    #"Colunas com Nome Mudado" = Table.RenameColumns(Origem,{{"nome_matriz", "CLIENTE MATRIZ"}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Colunas com Nome Mudado", {"id_emitente"}, dim_customers, {"ID EMITENTE"}, "dim_customers", JoinKind.LeftOuter),
+				    #"dim_customers Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "dim_customers", {"ID_MATRIZ_PLAN", "NOME MATRIZ PLANEJAMENTO", "SEGMENTAÇÃO"}, {"dim_customers.ID_MATRIZ_PLAN", "dim_customers.NOME MATRIZ PLANEJAMENTO", "SEGMENTAÇÃO"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"dim_customers Expandido", {"id_emitente"}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Duplicatas Removidas", "ID_MATRIZ_PLAN", each if [dim_customers.ID_MATRIZ_PLAN] = null then [id_matriz] else [dim_customers.ID_MATRIZ_PLAN]),
+				    #"Coluna Condicional Adicionada1" = Table.AddColumn(#"Coluna Condicional Adicionada", "NOME_MATRIZ_PLAN", each if [dim_customers.NOME MATRIZ PLANEJAMENTO] = null then [CLIENTE MATRIZ] else [dim_customers.NOME MATRIZ PLANEJAMENTO]),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Coluna Condicional Adicionada1",{"dim_customers.ID_MATRIZ_PLAN", "dim_customers.NOME MATRIZ PLANEJAMENTO"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Removidas",{{"ID_MATRIZ_PLAN", type text}, {"NOME_MATRIZ_PLAN", type text}}),
+				    #"Consultas Mescladas1" = Table.NestedJoin(#"Tipo Alterado", {"id_vendedor"}, d_consultor, {"id_vendedor"}, "d_consultor", JoinKind.LeftOuter),
+				    #"d_consultor Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas1", "d_consultor", {"CONSULTOR"}, {"CONSULTOR"}),
+				    #"Consultas Mescladas2" = Table.NestedJoin(#"d_consultor Expandido", {"canal_venda"}, d_filial, {"id_filial"}, "d_filial", JoinKind.LeftOuter),
+				    #"d_filial Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas2", "d_filial", {"CANAL DE VENDA"}, {"CANAL DE VENDA"}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"d_filial Expandido",null,"SEM CLASSIFICAÇÃO",Replacer.ReplaceValue,{"SEGMENTAÇÃO"})
+				in
+				    #"Valor Substituído"
+
+	annotation PBI_QueryRelationships = {"columnCount":20,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/d_emitente/Origem.{id_emitente,0}","Section1/d_emitente/Origem.{nome_emit_abrev,1}","Section1/d_emitente/Origem.{nome_emitente,2}","Section1/d_emitente/Origem.{id_grupo_cliente,3}","Section1/d_emitente/Origem.{grupo_cliente,4}","Section1/d_emitente/Origem.{tipo_pessoa,5}","Section1/d_emitente/Origem.{matriz,6}","Section1/d_emitente/Origem.{id_matriz,7}","Section1/d_emitente/Origem.{nome_matriz,8}","Section1/d_emitente/Origem.{cidade,9}","Section1/d_emitente/Origem.{uf,10}","Section1/d_emitente/Origem.{inicial_emit,11}","Section1/d_emitente/Origem.{rating,12}","Section1/d_emitente/Origem.{id_vendedor,13}","Section1/d_emitente/Origem.{canal_venda,14}","Section1/d_emitente/Origem.{id_emit_san,15}","Section1/d_emitente/Origem.{id_emit_dts,16}","Section1/d_emitente/Origem.{grupo_fornecedor,17}","Section1/d_emitente/Origem.{CGC,18}","Section1/d_emitente/Origem.{dt_implantacao,19}"],"ColumnCount":20,"KeyColumnNames":[],"ColumnIdentities":["Section1/d_emitente/Origem.{id_emitente,0}","Section1/d_emitente/Origem.{nome_emit_abrev,1}","Section1/d_emitente/Origem.{nome_emitente,2}","Section1/d_emitente/Origem.{id_grupo_cliente,3}","Section1/d_emitente/Origem.{grupo_cliente,4}","Section1/d_emitente/Origem.{tipo_pessoa,5}","Section1/d_emitente/Origem.{matriz,6}","Section1/d_emitente/Origem.{id_matriz,7}","Section1/d_emitente/Origem.{nome_matriz,8}","Section1/d_emitente/Origem.{cidade,9}","Section1/d_emitente/Origem.{uf,10}","Section1/d_emitente/Origem.{inicial_emit,11}","Section1/d_emitente/Origem.{rating,12}","Section1/d_emitente/Origem.{id_vendedor,13}","Section1/d_emitente/Origem.{canal_venda,14}","Section1/d_emitente/Origem.{id_emit_san,15}","Section1/d_emitente/Origem.{id_emit_dts,16}","Section1/d_emitente/Origem.{grupo_fornecedor,17}","Section1/d_emitente/Origem.{CGC,18}","Section1/d_emitente/Origem.{dt_implantacao,19}"],"RelationshipInfo":[]}
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

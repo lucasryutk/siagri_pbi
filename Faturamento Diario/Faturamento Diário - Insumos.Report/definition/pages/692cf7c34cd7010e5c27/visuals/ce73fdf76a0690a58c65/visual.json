@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "ce73fdf76a0690a58c65",
+  "position": {
+    "x": 925.45761893262488,
+    "y": 684.97464380584393,
+    "z": 25000,
+    "height": 29.673991789422843,
+    "width": 340.01448925380339,
+    "tabOrder": 27000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Critério (margem líquida): < 1,0%: vermelho",
+                    "textStyle": {
+                      "fontSize": "10px"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

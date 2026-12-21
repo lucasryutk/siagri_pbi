@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "b9935495cd54a5b733ac",
+  "displayName": "TabelaAnalítica_Royalties",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "97eac873379487bc41dc",
+    "type": "Default",
+    "parameters": [],
+    "acceptsFilterContext": "None"
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "90D"
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'1Artboard-2-1.jpg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "1Artboard-2-15832437221854578.jpg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "5f975ae94695311ddbb0",
+      "target": "b7158e4e9a938074a356",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5f975ae94695311ddbb0",
+      "target": "28827ff118d9deb4adaa",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5f975ae94695311ddbb0",
+      "target": "6c603396ebe7f8119069",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5f975ae94695311ddbb0",
+      "target": "1b5f00d7f9cda3fe8d86",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5f975ae94695311ddbb0",
+      "target": "f318c0e146c90ca41e28",
+      "type": "NoFilter"
+    }
+  ]
+}

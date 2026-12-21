@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "e364ef090e6c0c4400e0",
+  "position": {
+    "x": 681.25619834710744,
+    "y": 153.38842975206612,
+    "z": 18000,
+    "height": 31.735537190082646,
+    "width": 210.51239669421489,
+    "tabOrder": 18000
+  },
+  "visualGroup": {
+    "displayName": "BOTÕES 1",
+    "groupMode": "ScaleMode"
+  }
+}

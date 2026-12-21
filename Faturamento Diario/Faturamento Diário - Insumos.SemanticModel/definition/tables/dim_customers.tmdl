@@ -1,0 +1,66 @@
+table dim_customers
+	excludeFromModelRefresh
+	lineageTag: 04e297e1-dc0c-4700-8505-fa8f33c2fdbb
+
+	column 'ID EMITENTE'
+		dataType: string
+		lineageTag: af7dde15-974b-46c7-86f3-92aea1e955ab
+		summarizeBy: none
+		sourceColumn: ID EMITENTE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_MATRIZ_PLAN
+		dataType: string
+		lineageTag: c8d0b35f-6a7e-451e-8d4a-9ad519231d5d
+		summarizeBy: none
+		sourceColumn: ID_MATRIZ_PLAN
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOME MATRIZ PLANEJAMENTO'
+		dataType: string
+		lineageTag: 1e2bbf9c-e4c8-4118-ae74-153b0d497e1f
+		summarizeBy: none
+		sourceColumn: NOME MATRIZ PLANEJAMENTO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEGMENTAÇÃO
+		dataType: string
+		lineageTag: 620d1ca1-955e-4904-bb1b-bdc42dfbf403
+		summarizeBy: none
+		sourceColumn: SEGMENTAÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customers-69c351f7-6075-4456-aaae-d4b41795a940 = m
+		mode: import
+		queryGroup: SharePoint
+		source =
+				let
+				    Fonte = SharePoint.Files("https://belagricola.sharepoint.com/sites/Controladoria", [ApiVersion = 15]),
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each [Name] = "VPM - Customers.xlsx"),
+				    #"VPM - Customers xlsx_https://belagricola sharepoint com/sites/Controladoria/File Server/06 - DATABASE/BI - Faturamento Diário - Insumos/" = #"Linhas Filtradas"{[Name="VPM - Customers.xlsx",#"Folder Path"="https://belagricola.sharepoint.com/sites/Controladoria/File Server/06 - DATABASE/BI - Faturamento Diário - Insumos/"]}[Content],
+				    #"Excel Importado" = Excel.Workbook(#"VPM - Customers xlsx_https://belagricola sharepoint com/sites/Controladoria/File Server/06 - DATABASE/BI - Faturamento Diário - Insumos/"),
+				    #"VPM - Customers 2022_Sheet" = #"Excel Importado"{[Item="VPM - Consolidado",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos1" = Table.PromoteHeaders(#"VPM - Customers 2022_Sheet", [PromoteAllScalars=true]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Cabeçalhos Promovidos1", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID EMITENTE", type text}, {"VPM TOTAL", Int64.Type}, {"ID_VENDEDOR", type text}, {"NUM_CLIENTES", type number}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"ID EMITENTE", "ID PLAN.", "NOME MATRIZ PLANEJAMENTO", "SEGMENTAÇÃO"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas"),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Duplicatas Removidas",{{"ID PLAN.", "ID_MATRIZ_PLAN"}}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Colunas Renomeadas", each ([SEGMENTAÇÃO] <> null))
+				in
+				    #"Linhas Filtradas1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

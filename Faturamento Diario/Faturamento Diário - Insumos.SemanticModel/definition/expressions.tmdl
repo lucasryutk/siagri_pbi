@@ -1,0 +1,44 @@
+expression f_expenses_budget =
+		let
+		    Fonte = Sql.Database("sqlbicc", "Datawarehouse", [Query="SELECT#(lf)    COD_EMPRESA              AS cod_empresa,#(lf)    -- Condicionalmente definir o valor de id_filial#(lf)    CASE#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B076' /*AND DT_TRANSACAO >= '2026-07-01'*/#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B200' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B078' /*AND DT_TRANSACAO >= '2026-07-01'*/#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B201' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B027' /*AND DT_TRANSACAO >= '2026-07-01'*/#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B202' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B064' /*AND DT_TRANSACAO >= '2026-07-01'*/#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B203' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B031' /*AND DT_TRANSACAO >= '2026-07-01'*/#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B204' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B006' /*AND DT_TRANSACAO >= '2026-07-01'*/#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B205' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B106' /*AND DT_TRANSACAO >= '2026-07-01'*/#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B206' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)        WHEN COD_FILIAL = ''#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN '0001'#(lf)        WHEN COD_FILIAL IS NULL#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN '0001'#(lf)        WHEN COD_FILIAL = 'BO01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN '0001'#(lf)        WHEN COD_FILIAL = 'B128'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN '0001'#(lf)        WHEN COD_CENTRO_CUSTO IN ('10I07602', '10I07603', '10I01106', '10I06106', '10I12806', '10I12906')   THEN '0001'#(lf)        ELSE COD_FILIAL#(lf)    END                     AS id_filial,#(lf)    -- Condicionalmente definir o valor de id_divisao#(lf)    CASE#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B076' /*AND DT_TRANSACAO >= '2026-07-01'*/#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B200' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B078' /*AND DT_TRANSACAO >= '2026-07-01'*/#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B201' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B027' /*AND DT_TRANSACAO >= '2026-07-01'*/#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B202' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B064' /*AND DT_TRANSACAO >= '2026-07-01'*/#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B203' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B031' /*AND DT_TRANSACAO >= '2026-07-01'*/#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B204' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B006' /*AND DT_TRANSACAO >= '2026-07-01'*/#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B205' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)#(tab)#(tab)WHEN COD_DIVISAO = 'B106' /*AND DT_TRANSACAO >= '2026-07-01'*/#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B206' --FILIAL FICTICIA PARA AGRUPAMENTO DE FILIAL (POLOS)#(lf)        WHEN COD_DIVISAO = ''#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B001'#(lf)        WHEN COD_DIVISAO IS NULL#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B001'#(lf)        WHEN COD_DIVISAO = 'BO01'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B001'#(lf)        WHEN COD_DIVISAO = 'B128'#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)THEN 'B001'#(lf)        WHEN COD_CENTRO_CUSTO IN ('10I07602', '10I07603', '10I01106', '10I06106', '10I12806', '10I12906')#(tab)THEN 'B001'#(lf)        ELSE COD_DIVISAO#(lf)    END                     AS id_divisao,#(lf)    COD_CENTRO_LUCRO        AS id_centro_lucro,#(lf)    COD_CONTA_CONTABIL      AS surrogate_id_cta_ctbl,#(lf)    COD_CONTA_CONTABIL      AS id_cta_ctbl,#(lf)    COD_VISAO               AS id_visao,#(lf)    COD_CENTRO_CUSTO        AS surrogate_id_c_custo,#(lf)    COD_CENTRO_CUSTO_SAN    AS id_c_custo_sap,#(lf)    COD_EMITENTE            AS id_emitente,#(lf)    DT_TRANSACAO            AS id_data,#(lf)    VALOR_LANCTO            AS ft_valor,#(lf)    HISTORICO               AS historico,#(lf)    MODULO                  AS modulo,#(lf)    COD_ESPECIE             AS especie,#(lf)    DEPOSITO                AS deposito,#(lf)    COD_SEGMENTO            AS id_segmento,#(lf)    COD_GRUPO_MIX           AS id_mix,#(lf)    COD_CENARIO             AS id_cenario,#(lf)    ORDEM_INTERNA           AS ordem_interna,#(lf)    ORDEM_INTERNA           AS ordem_origem,#(lf)    -- ORIGEM                AS gmd#(lf)    ''                      AS id_doc,#(lf)    ''                      AS origem,#(lf)    ''                      AS Pedido,#(lf)    ''                      AS comentarios_pedido,#(lf)    ''                      AS seq_doc,#(lf)    ''                      AS centro_custo_ordem,#(lf)    ''                      AS tipo_lancto,#(lf)    ''                      AS num_solicitacao,#(lf)    ''                      AS CRIADO_POR#(lf)#(lf)FROM Controladoria.prm.ORCAMENTO_DESPESA#(tab)#(lf)WHERE ANO_ORCAMENTO IN (2026,2027,2028)#(lf)and COD_CENARIO IN (2,34)"]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"id_cta_ctbl", Int64.Type}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: b8adaefe-8b87-49c5-a7e2-a58b363f53ac
+	queryGroup: DataBases\Despesas
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression ITEM_PLANEJAMENTO =
+		let
+		    Fonte = Sql.Database("sqlbicc", "Datawarehouse", [Query="SELECT * FROM ITEM_PLANEJAMENTO"])
+		in
+		    Fonte
+	lineageTag: 4721c5bf-52ff-4622-9c85-de9d7a2dbe25
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression f_Meta_Consultor =
+		let
+		    // Novo arquivo de metas, pois arquivo do dw (fato_meta_consultor) deu problema de atualização. Alinhado com TI de usar excel
+		    Fonte = SharePoint.Files("https://belagricola.sharepoint.com/sites/controladoria/", [ApiVersion = 15]),
+		    #"Caminho" = Fonte{[Name="META_CONSULTOR.xlsx",#"Folder Path"="https://belagricola.sharepoint.com/sites/Controladoria/File Server/06 - DATABASE/BI - Faturamento Diário - Insumos/"]}[Content],
+		    #"Pasta de Trabalho Importada do Excel" = Excel.Workbook(#"Caminho"),
+		    Sheet = #"Pasta de Trabalho Importada do Excel"{[Item="Planilha1",Kind="Sheet"]}[Data],
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"id_cta_ctbl", Int64.Type}}),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"id_data", "id_cta_ctbl", "id_filial", "ft_valor", "id_vendedor", "id_centro_lucro"}),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Outras Colunas Removidas",{{"ft_valor", type number}, {"id_data", type date}})
+		in
+		    #"Tipo Alterado1"
+	lineageTag: fbac9dd7-9214-497a-88c7-341341c1cab3
+	queryGroup: SharePoint
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

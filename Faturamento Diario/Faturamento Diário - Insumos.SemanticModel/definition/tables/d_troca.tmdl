@@ -1,0 +1,35 @@
+table d_troca
+	lineageTag: 03283359-e1f0-4c32-8598-297a771687a5
+
+	column istroca
+		dataType: string
+		lineageTag: 66ff7604-cdb9-41cc-a033-49b7e1bb5c7c
+		summarizeBy: none
+		sourceColumn: istroca
+
+		annotation SummarizationSetBy = Automatic
+
+	column istroca_II
+		dataType: string
+		lineageTag: b1a36030-877c-4934-bc03-0a2124b01fb1
+		summarizeBy: none
+		sourceColumn: istroca_II
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_troca = m
+		mode: import
+		queryGroup: Dimensions\CO
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCnJ19AxW0lFyCvJRitWJVgoJ8nd2BPEdg0Jcg5RiYwE=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [istroca = _t, istroca_II = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"istroca", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

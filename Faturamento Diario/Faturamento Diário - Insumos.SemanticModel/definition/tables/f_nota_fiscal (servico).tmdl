@@ -1,0 +1,439 @@
+table 'f_nota_fiscal (servico)'
+	isHidden
+	lineageTag: 6fc60d42-6305-4c05-b69d-0847615ca329
+
+	column id_emitente
+		dataType: string
+		isHidden
+		lineageTag: 96c0a428-e320-4957-a499-b7e9c5d09a4f
+		summarizeBy: none
+		sourceColumn: id_emitente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOTA FISCAL'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8d767027-47d1-4f62-8355-9034d3170f2e
+		summarizeBy: sum
+		sourceColumn: NOTA FISCAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_data
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: ff13c200-4956-4761-a419-2d54446a56a3
+		summarizeBy: none
+		sourceColumn: id_data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_data_vcto
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 305e330e-3767-4a25-bfee-cd1a75d58bac
+		summarizeBy: none
+		sourceColumn: id_data_vcto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_safra
+		dataType: string
+		isHidden
+		lineageTag: 3c67ea0a-dcf5-459e-90a6-2165679d052e
+		summarizeBy: none
+		sourceColumn: id_safra
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column familia_com
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3df0038a-a594-4ca6-8e46-5da4acbab6ff
+		summarizeBy: sum
+		sourceColumn: familia_com
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_prod
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e142a29a-60f1-43c5-b955-cadff631e0ce
+		summarizeBy: sum
+		sourceColumn: id_prod
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_produto
+		dataType: string
+		isHidden
+		lineageTag: 703e9eb8-c29f-42bc-9ac2-06512d8d65a0
+		summarizeBy: none
+		sourceColumn: cod_produto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column referencia
+		dataType: string
+		isHidden
+		lineageTag: 3fd1461d-870d-4d30-a73e-e8253cc089b3
+		summarizeBy: none
+		sourceColumn: referencia
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ft_qtde
+		dataType: double
+		isHidden
+		lineageTag: f471b26e-4dd5-4b67-ac4c-a6c453c8ebb8
+		summarizeBy: sum
+		sourceColumn: ft_qtde
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_vendedor
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c3f60bc0-8bec-40d2-af53-2452744ec42e
+		summarizeBy: sum
+		sourceColumn: id_vendedor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cta_ctbl
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d0398253-2f3b-4fe2-b487-b63f20cb149a
+		summarizeBy: sum
+		sourceColumn: id_cta_ctbl
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_filial
+		dataType: string
+		isHidden
+		lineageTag: d05ee316-41b9-4bf2-9dff-e7515480b80f
+		summarizeBy: none
+		sourceColumn: id_filial
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ft_valor
+		dataType: double
+		isHidden
+		lineageTag: db7c1372-2c75-4c1b-91ff-0b569bcc6d27
+		summarizeBy: sum
+		sourceColumn: ft_valor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INCENTIVO_PRD
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aead023e-829b-4c18-a892-ef9364ec136f
+		summarizeBy: sum
+		sourceColumn: INCENTIVO_PRD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_deposito
+		dataType: string
+		isHidden
+		lineageTag: 3c33372a-945f-4f9a-a5bb-fc99ec4d2fcd
+		summarizeBy: none
+		sourceColumn: nome_deposito
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordem_venda
+		dataType: string
+		isHidden
+		lineageTag: 0cd6a348-f2ef-46b8-ad1a-a9d0ab898b19
+		summarizeBy: none
+		sourceColumn: ordem_venda
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_pedido
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 28527866-4813-4b7f-9e24-5d6170a26259
+		summarizeBy: sum
+		sourceColumn: tipo_pedido
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column contrato
+		dataType: string
+		isHidden
+		lineageTag: 1afff966-d7a0-4f5a-9cf3-a3f230e40e1b
+		summarizeBy: none
+		sourceColumn: contrato
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_centro_lucro
+		dataType: string
+		isHidden
+		lineageTag: 247e67f3-cffc-44f2-8c3d-f631e18d82e6
+		summarizeBy: none
+		sourceColumn: id_centro_lucro
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column istroca
+		dataType: string
+		isHidden
+		lineageTag: 72573fd8-0233-4598-9cfb-812fcb945cfc
+		summarizeBy: none
+		sourceColumn: istroca
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_doc
+		dataType: string
+		isHidden
+		lineageTag: 1343276a-f8ec-464e-9d74-40ac88951eb0
+		summarizeBy: none
+		sourceColumn: tipo_doc
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_FATURAMENTO
+		dataType: string
+		isHidden
+		lineageTag: 8f7af686-1a54-4808-ad0c-76078433e097
+		summarizeBy: none
+		sourceColumn: GRUPO_FATURAMENTO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_EMPRESA
+		dataType: string
+		isHidden
+		lineageTag: 5a084819-a2f5-42cc-a6de-f0dd08b4e349
+		summarizeBy: none
+		sourceColumn: COD_EMPRESA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column preco_combinado_zprc
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2595c691-f7a9-4b05-86de-1cbb141644f9
+		summarizeBy: sum
+		sourceColumn: preco_combinado_zprc
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZPRC_TOTAL
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3bc18605-f321-4ff9-81ff-32d1c728f58b
+		summarizeBy: sum
+		sourceColumn: ZPRC_TOTAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOC_FATURAMENTO
+		dataType: string
+		isHidden
+		lineageTag: 002fbcde-f491-4ffc-97b8-afd8d09f391a
+		summarizeBy: none
+		sourceColumn: DOC_FATURAMENTO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_EMISSAO
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 409c893f-c707-4fe2-aa92-6b580fc4b33b
+		summarizeBy: none
+		sourceColumn: DT_EMISSAO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SURROGATE_ID_EMITENTE
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 48170ab1-9420-4561-855d-2f684210357d
+		summarizeBy: sum
+		sourceColumn: SURROGATE_ID_EMITENTE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SURROGATE_ID_VENDEDOR
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 65a7ce58-cc36-49d9-9b67-56006e0b66d5
+		summarizeBy: sum
+		sourceColumn: SURROGATE_ID_VENDEDOR
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUMERO_LOTE
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e20b199f-e0e4-48e0-b33e-948365e662e0
+		summarizeBy: sum
+		sourceColumn: NUMERO_LOTE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_PROPRIEDADE
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2804efa1-c58f-4be0-b1c0-4b21e10ef757
+		summarizeBy: sum
+		sourceColumn: COD_PROPRIEDADE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRICAO_PROPRIEDADE
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e8bbb01f-f569-45dc-b9ef-a71c0af0cc89
+		summarizeBy: sum
+		sourceColumn: DESCRICAO_PROPRIEDADE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUMERO_PLANEJAMENTO
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0efb778c-a3b5-4569-983e-3e1532e8f879
+		summarizeBy: sum
+		sourceColumn: NUMERO_PLANEJAMENTO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHAVE_DE_ACESSO
+		dataType: string
+		isHidden
+		lineageTag: 4d592fec-67d8-4175-8147-033f41836983
+		summarizeBy: none
+		sourceColumn: CHAVE_DE_ACESSO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_CONDICAO_PAGAMENTO
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ac3e2f8e-d774-43bb-9aa3-070c982fecfd
+		summarizeBy: sum
+		sourceColumn: COD_CONDICAO_PAGAMENTO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'f_nota_fiscal (servico)' = m
+		mode: import
+		queryGroup: DataBases\DW
+		source =
+				let
+				    Fonte = Sql.Database("sqlbicc", "Datawarehouse", [Query="select#(lf) COD_EMITENTE as id_emitente#(lf),null as [NOTA FISCAL]#(lf),DT_DOCTO as id_data#(lf),isnull(DATA_VENCIMENTO_FATURA, DT_PAGAMENTO) as id_data_vcto#(lf),id_safra#(lf),null as familia_com#(lf),a.SURROGATE_ID_ITEM_REF as id_prod#(lf),/*COD_ITEM*/ '000000000002511792' as cod_produto#(lf),'' as referencia#(lf),case when CFOP in('2102AA','1102AA') then QUANTIDADE else -QUANTIDADE end as ft_qtde#(lf),null as id_vendedor#(lf),'0510104001' as id_cta_ctbl#(lf),'Z001' as id_filial#(lf),case when CFOP in('2102AA','1102AA') then VALOR_TOTAL_NOTA else -VALOR_TOTAL_NOTA end as ft_valor#(lf),null INCENTIVO_PRD#(lf),COD_DEPOSITO as nome_deposito#(lf),a.NUMERO_PEDIDO as ordem_venda#(lf),null as tipo_pedido#(lf),NUMERO_CONTRATO as contrato#(lf),'IN100006' as id_centro_lucro --d.CENTRO_LUCRO#(lf),'REAIS' as istroca#(lf),'ZSEO' as tipo_doc#(lf),'CUSTO' as GRUPO_FATURAMENTO#(lf),a.COD_EMPRESA#(lf),null as preco_combinado_zprc#(lf),null as ZPRC_TOTAL#(lf),NUMERO_DOCUMENTO_CONTABIL as DOC_FATURAMENTO#(lf),DT_EMISSAO#(lf),a.SURROGATE_ID_EMITENTE#(lf),SURROGATE_ID_VENDEDOR#(lf),null as NUMERO_LOTE#(lf),null as COD_PROPRIEDADE#(lf),null as DESCRICAO_PROPRIEDADE#(lf),null as NUMERO_PLANEJAMENTO#(lf),CHAVE_DE_ACESSO#(lf),null as COD_CONDICAO_PAGAMENTO#(lf)#(lf)from FATO_NOTA_FISCAL a#(lf)#(tab)left join DIM_EMITENTE b on a.COD_EMITENTE = b.ID_EMITENTE and b.ORIGEM = 'SAP'#(lf)#(tab)left join (select NUMERO_PEDIDO, ID_SAFRA, max(DT_PAGAMENTO) DT_PAGAMENTO from FATO_PEDIDO_COMPRA group by NUMERO_PEDIDO, ID_SAFRA) c on a.NUMERO_PEDIDO COLLATE Latin1_General_CI_AS = c.NUMERO_PEDIDO#(lf)#(tab)left join DIM_ITEM_REFERENCIA d on a.COD_ITEM = d.ID_ITEM and d.COD_EMPRESA = 1000#(lf)#(lf)where#(lf)#(tab)COD_EMITENTE in(#(lf)#(tab) '4000021558' --IBRA MEGALAB MARINGA LTDA#(lf)#(tab),'4000021416' --GM AGROINSIGHT LTDA#(lf)#(tab),'4000001907' --BASF SA#(lf)#(tab))#(lf)and DT_DOCTO >= '2025-01-01'"]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"id_cta_ctbl", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

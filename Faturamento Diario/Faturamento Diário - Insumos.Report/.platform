@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Faturamento Diário - Insumos"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b43a8e32-558d-b5a4-4abb-79452e78373c"
+  }
+}

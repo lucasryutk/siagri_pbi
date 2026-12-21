@@ -1,0 +1,72 @@
+table Algoritmo_Forecast
+	excludeFromModelRefresh
+	lineageTag: ee11b874-c239-446b-8ae3-f3318cb15725
+
+	column MIX
+		dataType: string
+		lineageTag: 91ea80ef-93ce-40fd-ab4a-ef8bce3a7280
+		summarizeBy: none
+		sourceColumn: MIX
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4cf2ade8-52ff-43a5-b9cd-2d95709c7eb6
+		summarizeBy: none
+		sourceColumn: DIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ALGORITMO
+		dataType: int64
+		formatString: 0
+		lineageTag: 38b904f7-0b41-4af4-9dcd-0d0476a2eb32
+		summarizeBy: sum
+		sourceColumn: ALGORITMO
+
+		annotation SummarizationSetBy = Automatic
+
+	column INDICE
+		dataType: double
+		lineageTag: 8eb70320-4f4c-498f-a393-3bdb6977118c
+		summarizeBy: sum
+		sourceColumn: INDICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ACUMULADO
+		dataType: double
+		lineageTag: 96cd7c45-e8e8-4fc2-a1c9-363922d67b00
+		summarizeBy: sum
+		sourceColumn: ACUMULADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Algoritmo_Forecast = m
+		mode: import
+		queryGroup: SharePoint
+		source =
+				let
+				    Fonte = SharePoint.Files("https://belagricola.sharepoint.com/sites/Controladoria", [ApiVersion = 15]),
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each [Name] = "Algoritmo_Forecast.xlsx"),
+				    #"VPM - Customers xlsx_https://belagricola sharepoint com/sites/Controladoria/File Server/06 - DATABASE/BI - Faturamento Diário - Insumos/" = #"Linhas Filtradas"{[Name="Algoritmo_Forecast.xlsx",#"Folder Path"="https://belagricola.sharepoint.com/sites/Controladoria/File Server/06 - DATABASE/BI - Faturamento Diário - Insumos/"]}[Content],
+				    #"Excel Importado" = Excel.Workbook(#"VPM - Customers xlsx_https://belagricola sharepoint com/sites/Controladoria/File Server/06 - DATABASE/BI - Faturamento Diário - Insumos/"),
+				    #"VPM - Customers 2022_Sheet" = #"Excel Importado"{[Item="Algoritmo",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"VPM - Customers 2022_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"MIX", type text}, {"DIA", type date}, {"ALGORITMO", Int64.Type}, {"INDICE", type number}, {"ACUMULADO", type number}, {"01/01/2026", type date}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"MIX", "DIA", "ALGORITMO", "INDICE", "ACUMULADO"})
+				in
+				    #"Outras Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

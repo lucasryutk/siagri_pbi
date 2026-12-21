@@ -1,0 +1,96 @@
+table d_data_movto
+	lineageTag: 755039e0-9cdb-4e94-9707-c0107b46d6d3
+
+	column id_data
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d92e7ed0-b0a8-42d4-8821-47b874d3d43f
+		summarizeBy: none
+		sourceColumn: id_data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: string
+		lineageTag: 56cfb37c-7884-4b4f-9704-91c257155108
+		summarizeBy: none
+		sourceColumn: mes
+		sortByColumn: id_mes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_mes
+		dataType: double
+		lineageTag: 56474bc8-a5bc-412e-b6fd-4ec062bd0f76
+		summarizeBy: none
+		sourceColumn: id_mes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mes_abv
+		dataType: string
+		lineageTag: 27b878cd-87a4-43d3-afac-b985ce4436ca
+		summarizeBy: none
+		sourceColumn: mes_abv
+		sortByColumn: id_mes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		dataType: int64
+		lineageTag: 08245fc3-1e37-4c27-97c9-0d3f564de442
+		summarizeBy: none
+		sourceColumn: ano
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MES_ABV_ptbr = LEFT(d_data_movto[mes],3)
+		lineageTag: aebc3f34-e2f0-4722-9279-dab4bf271fb7
+		summarizeBy: none
+		sortByColumn: id_mes
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_data_movto-6961bcb4-e344-4582-bcff-b679fc4b7d1e = m
+		mode: import
+		queryGroup: Dimensions\CO
+		source = ```
+				let
+				    Fonte = Sql.Database("sqlbicc", "Controladoria", [Query="
+				select
+				 id_data
+				,mes
+				,id_mes
+				,ano
+				from d_data
+				where id_data between '2019-01-01' and getdate()    
+				    "]),
+				    #"Primeiros Caracteres Inseridos" = Table.AddColumn(Fonte, "mes_abv", each Text.Start([mes], 3), type text)
+				in
+				    #"Primeiros Caracteres Inseridos"
+				```
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+
